@@ -1658,13 +1658,21 @@ def occupied(price,a,b,c):
 def volume_cost(a,e,f,h):
     if a>=h:
         return 0
-    v=radial(-a,e,h,True)
+    pair=radial(-a,e,h,True)
     e1,f1=max(0,e),max(0,f)
     r2=3*(e1**2+f1**2+(e1+f1)**2)
-    v=min(v,divup(43871*W*(h+isqrt(r2)//2+1)**3,10**6*h**3))
+    v=min(pair,divup(43871*W*(h+isqrt(r2)//2+1)**3,10**6*h**3))
+    # When the apex is nearest, every ray moves outward.
+    t=-a+e+f
+    if max(-a,e,f)+t<=0:
+        m=max(0,4*h*h-3*(a*a+e*e+f*f+t*t))
+        bound=isqrt(m)+1
+        v=min(v,divup(43871*W*bound**3,10**6*(2*h)**3))
+    # Inclusion-exclusion starts from the two-plane volume alone.
     if e>=0 and f>=0:
-        v=min(v,v+radial(-a,f,h,True)+radial(-e,-f,h,True)
+        v=min(v,pair+radial(-a,f,h,True)+radial(-e,-f,h,True)
               -(2*h**3-3*a*h*h+a**3)*W//(4*h**3))
+    require(v>=0)
     return v
 
 
@@ -1824,6 +1832,9 @@ def packing():
     require(W==10**7 and C==10**8)
     require((3*B-Q(1,2))/2 < Q(".043871"))
     omega=(3*A-Q(1,2))/2
+    # Regression case: the three-plane vertex is at the center.
+    for h0 in (C//4,75*C//100,80*C//100):
+        require(Q(volume_cost(0,0,0,h0),W)>=(3*B-Q(1,2))/2)
     # Test I about the shifted vertex.
     price=[(118*C//100,814),(177*C//100,1642),(212*C//100,2519),(240*C//100,2136)]
     pay,small,credit=1965,161,1000
