@@ -1655,7 +1655,20 @@ def occupied(price,a,b,c):
     return sum(k*surface(a,b,c,H) for H,k in price)
 
 
-def other_bodies(price,h,pay,extra=0):
+def volume_cost(a,e,f,h):
+    if a>=h:
+        return 0
+    v=radial(-a,e,h,True)
+    e1,f1=max(0,e),max(0,f)
+    r2=3*(e1**2+f1**2+(e1+f1)**2)
+    v=min(v,divup(43871*W*(h+isqrt(r2)//2+1)**3,10**6*h**3))
+    if e>=0 and f>=0:
+        v=min(v,v+radial(-a,f,h,True)+radial(-e,-f,h,True)
+              -(2*h**3-3*a*h*h+a**3)*W//(4*h**3))
+    return v
+
+
+def other_bodies(price,h,pay,extra=0,small=0):
     H=price[-1][0]
     stack=[([0 if extra else 359*C//10566,-h,-h],[h,H,H])]
     count=0
@@ -1674,27 +1687,21 @@ def other_bodies(price,h,pay,extra=0):
         if extra:
             q=max(0,b+c-d,a-e-f)
             xys=max(0,b,-e)**2+max(0,c,-f)**2
+            if 3*(a*a+xys+q*q)*10000<=4*(76*C)**2:
+                bonus+=105*W
             if 3*(a*a+xys+q*q)*10000>4*(144*C)**2:
                 bonus=0
-        v=radial(-a,e,h,True)
-        if occupied(price,d,b,c)>=pay*v+bonus:
-            continue
-        if e>=0 and f>=0:
-            v+=radial(-a,f,h,True)+radial(-e,-f,h,True)
-            v-=(2*h**3-3*a*h*h+a**3)*W//(4*h**3)
-            if occupied(price,d,b,c)>=pay*v+bonus:
-                continue
-        # Trihedral region contained in a cone from its vertex.
-        d2=3*((a+abs(e)+abs(f))**2+a*a+e*e+f*f)
-        v=divup(43871*W*(h+isqrt(d2)//2+1)**3,10**6*h**3)
-        if occupied(price,d,b,c)>=pay*v+bonus:
+        need=pay*volume_cost(a,e,f,h)+bonus
+        if small:
+            need+=small*volume_cost(a,e,f,C//4)
+        if occupied(price,d,b,c)>=need:
             continue
         require(count<=350000)
         stack.extend(halve(lo,hi))
     print('Nonedge checks',count,flush=True)
 
 
-def affected_edges(price,h,mt,pay,credit,extra=0):
+def affected_edges(price,h,mt,pay,credit,extra=0,small=0):
     H=price[-1][0]
     stack=[([-C,-C,0],[0,C,2*C])]
     count=0
@@ -1722,11 +1729,13 @@ def affected_edges(price,h,mt,pay,credit,extra=0):
         q=816*Z//1000-divup(X+Y,2)
         v=radial(X,Y,h,True)
         need=pay*v+divup(credit*W*L,2*C)
+        if small and X>-C//4:
+            need+=small*radial(X,Y,C//4,True)
         if extra and Z<=144*C//100:
             need+=extra*W
         if occupied(price,-x,y,q)>=need:
             continue
-        require(count<=650000)
+        require(count<=850000)
         if q>=H:
             stack.extend([(l+[w],u+[L]) for l,u in halve([x,y],[X,Y])])
         else:
@@ -1816,12 +1825,12 @@ def packing():
     require((3*B-Q(1,2))/2 < Q(".043871"))
     omega=(3*A-Q(1,2))/2
     # Test I about the shifted vertex.
-    price=[(118*C//100,755),(177*C//100,1831),(212*C//100,1666),(240*C//100,2826)]
-    pay,credit=2015,1000
+    price=[(118*C//100,814),(177*C//100,1642),(212*C//100,2519),(240*C//100,2136)]
+    pay,small,credit=1965,161,1000
     H,h,mt=price[-1][0],75*C//100,2*C
     require(price==sorted(price) and all(k>0 and r>3*h//2 for r,k in price))
-    other_bodies(price,h,pay)
-    affected_edges(price,h,mt,pay,credit)
+    other_bodies(price,h,pay,small=small)
+    affected_edges(price,h,mt,pay,credit,small=small)
     # Test II at a void point. Use the same sign convention as test I.
     price2=[(r*C//100,k) for r,k in [(122,410),(160,2000),(188,1280),
             (215,3210),(236,1320),(251,3330),(268,1480)]]
@@ -1853,7 +1862,9 @@ def packing():
     require(3*T*rho<Q('.816') and 3*Q('1.90')*outer<Q('.816'))
     require(trim>=Q('1.1666')*outer and outer>Rmax)
     require(D+1<mt and (H+D)*rmax<Q(".816"))
-    A0=numerator(price,pay)/1000
+    vsmall=owner(C//4)
+    print("Inner owner upper billionths",int(vsmall*10**9)+1)
+    A0=(numerator(price,pay)-small*(1-vsmall))/1000
     require(A0>0)
     print("Upper cost in billionths",int(A0/g*10**9)+1)
     total,prev=0,Q(0)
@@ -1880,6 +1891,17 @@ def packing():
     require(penalty<allowance)
     print("Cost and allowance, outward millionths",
           int(penalty*10**6)+1,int(allowance*10**6))
+    # Additional vertex credit at the shorter distance.
+    dsmall=(D+Q(1,4))*rmax
+    require(dsmall==Q(3,4)*rho and mt2-1>Q(".76"))
+    reserve=Q(105,10000)
+    cone=sum(Q(k,10000)*omega*max(0,1-dsmall/(Q(R,C)*rho))**2 for R,k in price2)
+    require(cone>bonus+reserve)
+    cost=eps*(4*scale)**3*2*Q(small,1000)/g*3*rmax
+    allowed=L*reserve/(1+lam2)
+    require(cost<allowed)
+    print("Extra cost and allowance, outward millionths",
+          int(cost*10**6)+1,int(allowed*10**6))
     error=lam2*eps/(t*h2)**3*2*outer/Q(".135")
     print("Convolution error over L, upper millionths",int(error/L*10**6)+1)
     require(Q("1.414214")**2>2)
@@ -1887,7 +1909,7 @@ def packing():
     print("Packing deficit in units of 1e-12, rounded down:",
           int(10**12*beta/(1+beta)))
     print("Reciprocal deficit, upper thousandths",int(1000*(1+beta)/beta)+1)
-    ceiling=Q(17753,17754)
+    ceiling=Q(17656,17657)
     require(1/(1+beta)<=ceiling)
     print(json.dumps({"interval":["4000/4671",str(ceiling)]}))
 
