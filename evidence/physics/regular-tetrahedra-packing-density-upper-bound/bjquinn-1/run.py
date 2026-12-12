@@ -1676,7 +1676,7 @@ def volume_cost(a,e,f,h):
     return v
 
 
-def other_bodies(price,h,pay,extra=0,small=0):
+def other_bodies(price,h,pay,extra=0,small=0,broad=0):
     H=price[-1][0]
     stack=[([0 if extra else 359*C//10566,-h,-h],[h,H,H])]
     count=0
@@ -1692,6 +1692,9 @@ def other_bodies(price,h,pay,extra=0,small=0):
             continue
         count+=1
         bonus=extra*W
+        # A broad face is certified throughout the box.
+        if broad and d<=11*C//100 and b>=215*C//1000:
+            bonus-=broad*W
         if extra:
             q=max(0,b+c-d,a-e-f)
             xys=max(0,b,-e)**2+max(0,c,-f)**2
@@ -1709,7 +1712,7 @@ def other_bodies(price,h,pay,extra=0,small=0):
     print('Nonedge checks',count,flush=True)
 
 
-def affected_edges(price,h,mt,pay,credit,extra=0,small=0):
+def affected_edges(price,h,mt,pay,credit,extra=0,small=0,broad=0):
     H=price[-1][0]
     stack=[([-C,-C,0],[0,C,2*C])]
     count=0
@@ -1737,6 +1740,8 @@ def affected_edges(price,h,mt,pay,credit,extra=0,small=0):
         q=816*Z//1000-divup(X+Y,2)
         v=radial(X,Y,h,True)
         need=pay*v+divup(credit*W*L,2*C)
+        if broad and -x<=11*C//100 and y>=215*C//1000:
+            need-=broad*W
         if small and X>-C//4:
             need+=small*radial(X,Y,C//4,True)
         if extra and Z<=144*C//100:
@@ -1836,12 +1841,19 @@ def packing():
     for h0 in (C//4,75*C//100,80*C//100):
         require(Q(volume_cost(0,0,0,h0),W)>=(3*B-Q(1,2))/2)
     # Test I about the shifted vertex.
-    price=[(118*C//100,814),(177*C//100,1642),(212*C//100,2519),(240*C//100,2136)]
-    pay,small,credit=1965,161,1000
+    # At most one broad face per shifted vertex.
+    d0=Q(359,3522)
+    require(3*d0**2<Q('.215')**2)
+    require(Q('.110')**2<3*d0**2*Q('.624')**2)
+    require(Q('.781')**2+Q('.624')**2<1 and Q('1.414')**2<2)
+    require((2*Q('1.414')*Q('.781')-Q('.624'))/3>Q(110,215))
+    require(2*Q('.816')-1>Q('.215'))
+    price=[(118*C//100,8920),(177*C//100,14525),(212*C//100,24197),(240*C//100,23480)]
+    pay,small,credit,broad=20060,1186,10000,65
     H,h,mt=price[-1][0],75*C//100,2*C
     require(price==sorted(price) and all(k>0 and r>3*h//2 for r,k in price))
-    other_bodies(price,h,pay,small=small)
-    affected_edges(price,h,mt,pay,credit,small=small)
+    other_bodies(price,h,pay,small=small,broad=broad)
+    affected_edges(price,h,mt,pay,credit,small=small,broad=broad)
     # Test II at a void point. Use the same sign convention as test I.
     price2=[(r*C//100,k) for r,k in [(122,410),(160,2000),(188,1280),
             (215,3210),(236,1320),(251,3330),(268,1480)]]
@@ -1854,7 +1866,7 @@ def packing():
     # Test III for the convolution error. More than one edge can contribute.
     expanded_edges(190*C//100,11666*C//10000,135)
     H,h,mt=Q(H,C),Q(h,C),Q(mt,C)
-    lam,g=Q(pay,1000),Q(credit,1000)
+    lam,g=Q(pay,10000),Q(credit,10000)
     mt2,T,G=Q(mt2,C),Q(price2[-1][0],C),Q(credit2,10000)
     h2,lam2=Q(h2,C),Q(pay2,10000)
     D=Q(".359")*scale
@@ -1875,7 +1887,7 @@ def packing():
     require(D+1<mt and (H+D)*rmax<Q(".816"))
     vsmall=owner(C//4)
     print("Inner owner upper billionths",int(vsmall*10**9)+1)
-    A0=(numerator(price,pay)-small*(1-vsmall))/1000
+    A0=(numerator(price,pay)-small*(1-vsmall)+broad)/10000
     require(A0>0)
     print("Upper cost in billionths",int(A0/g*10**9)+1)
     # Affine on either side of the trim crossing. For a - b*j,
@@ -1912,7 +1924,7 @@ def packing():
     reserve=Q(105,10000)
     cone=sum(Q(k,10000)*omega*max(0,1-dsmall/(Q(R,C)*rho))**2 for R,k in price2)
     require(cone>bonus+reserve)
-    cost=eps*(4*scale)**3*2*Q(small,1000)/g*3*rmax
+    cost=eps*(4*scale)**3*2*Q(small,10000)/g*3*rmax
     allowed=L*reserve/(1+lam2)
     require(cost<allowed)
     print("Extra cost and allowance, outward millionths",
@@ -1924,7 +1936,7 @@ def packing():
     print("Packing deficit in units of 1e-12, rounded down:",
           int(10**12*beta/(1+beta)))
     print("Reciprocal deficit, upper thousandths",int(1000*(1+beta)/beta)+1)
-    ceiling=Q(17651,17652)
+    ceiling=Q(17638,17639)
     require(1/(1+beta)<=ceiling)
     print(json.dumps({"interval":["4000/4671",str(ceiling)]}))
 
