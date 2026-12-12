@@ -3,10 +3,10 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{17656}{17657}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{17651}{17652}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/17657$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/17652$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
 ## Method and sources
 
@@ -606,10 +606,10 @@ The fifth estimate applies individually to every further non-tip piece entering 
 
 ## 5. Global charge to edge length
 
-Work with a finite packing of $N$ regular unit tetrahedra. Count edge length separately per body, including when edges coincide. Put $t=.87$, $\sigma=500/587$, $D=.359\sigma=359/1174$. For $j=1,\ldots,4050$ use
+Work with a finite packing of $N$ regular unit tetrahedra. Count edge length separately per body, including when edges coincide. Put $t=.87$, $\sigma=500/587$, $D=.359\sigma=359/1174$. For $j=1,\ldots,4050000$ use
 
 $$
- r_j=j/50000,\qquad R_j=\sigma r_j,\qquad
+ r_j=j/50000000,\qquad R_j=\sigma r_j,\qquad
  m_j=\max(m_*,2r_j),\qquad m_*=2.10\rho_*,\qquad \rho_*=tR_* .
 $$
 
@@ -778,6 +778,12 @@ $$
 
 where $dx$ is edge length. Each increment is counted on precisely the survivors of that level.
 
+The sum $S_0$ has an exact short evaluation. Put $d=50000000$ and $n=4050000$. Up to and including $i=\lfloor m_*d/2\rfloor=3151341$, the length $\ell_j$ has the form $a-bj$ with $a=6-12m_*$ and $b=8A_0/(gd)$. Above that index take $a=6$ and add $24/d$ to $b$. On either range use
+$$
+ P_{a,b}(u)=au^3-b\left(u^4-\left(\frac{u(u-1)}{2}\right)^2\right).
+$$
+Indeed $P_{a,b}(j)-P_{a,b}(j-1)=(a-bj)(j^3-(j-1)^3)$ by expansion. Sum from $1$ to $i$ and from $i+1$ to $n$ separately and multiply by $(\sigma/d)^3$. Since $\ell_j$ decreases and $\ell_n>0$, every term is positive. The checker obtains $S_0>.0006571070$. This is a finite sum and needs no limiting approximation.
+
 ### 5.6. Sharing the cost of overlapping measurements
 
 Let $\mathcal V$ be the complement of the finite union of the closed bodies and write $B(y,r)$ for the open ball. Set $\rho=\rho_*$, $\lambda_2=.303$, $h_2=.80$, $G=.191$. For a void point $y$ put
@@ -856,12 +862,12 @@ $$
 $$
 In particular $E/L<.00351$. The argument allows void to be highly clustered. There is no independence or uniformity assumption about the positions of the gaps.
 
-Dividing by occupied volume $N\sqrt2/12$ gives a lower bound $\beta$ on the void-to-occupied ratio, using outward rounding in the program. The resulting empty fraction $\beta/(1+\beta)$ is greater than $1/17657$.
+Dividing by occupied volume $N\sqrt2/12$ gives a lower bound $\beta$ on the void-to-occupied ratio, using outward rounding in the program. The resulting empty fraction $\beta/(1+\beta)$ is greater than $1/17652$.
 
 For an infinite packing take the finite subfamily meeting a ball of radius $A$. Finiteness follows from positive volume and bounded diameter. Its whole volume and all the void charged for this subfamily lie inside radius $A+1+r'$. Only emptiness relative to the finite subfamily is needed for this comparison. Thus the original occupied volume inside radius $A$ is at most the enlarged ball's volume divided by $1+\beta$. The enlargement factor tends to 1 uniformly in the center. The same argument works for cubes. Taking the upper limit and supremum gives the claimed upper bound.
 
 ## 6. Reproduction and rounding
 
-I selected the test measures by floating-point numerical optimization. The verifier checks the three-piece comparison on intervals of two line distances and a face offset. It takes the measures as rational witnesses and checks the two-variable inequalities over the entire threshold regions. It then checks the derivative estimates, the five radii, the ray bounds for tips, the joint entry ranges of the early neighbors, the joint surface and volume inequality, the three-plane cases, the five box checks, the owner’s two shell sums, every trimming level, the cost of active corners, the convolution error and the final ratio. In addition to the arctangent calculation of Section 3.5, I use alternating series for Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$ and cosine for the dihedral angle. Square roots are bounded by integer square roots or by squaring nonnegative bounds. The upper endpoint is rounded outward.
+I selected the test measures by floating-point numerical optimization. The verifier checks the three-piece comparison on intervals of two line distances and a face offset. It takes the measures as rational witnesses and checks the two-variable inequalities over the entire threshold regions. It then checks the derivative estimates, the five radii, the ray bounds for tips, the joint entry ranges of the early neighbors, the joint surface and volume inequality, the three-plane cases, the five box checks, the owner’s two shell sums, the sum over all trimming levels, the cost of active corners, the convolution error and the final ratio. In addition to the arctangent calculation of Section 3.5, I use alternating series for Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$ and cosine for the dihedral angle. Square roots are bounded by integer square roots or by squaring nonnegative bounds. The upper endpoint is rounded outward.
 
 The program checks the arithmetic. The continuum arguments, geometry and passage to arbitrary packings require mathematical review.

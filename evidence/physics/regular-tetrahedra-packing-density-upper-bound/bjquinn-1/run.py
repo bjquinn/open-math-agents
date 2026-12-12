@@ -1848,8 +1848,8 @@ def packing():
     h2,lam2=Q(h2,C),Q(pay2,10000)
     D=Q(".359")*scale
     require(D==Q(359,1174))
-    last=4050
-    rmax=Q(last,50000)
+    last,den=4050000,50000000
+    rmax=Q(last,den)
     Rmax=scale*rmax
     rho=t*Rmax
     trim=mt2*rho
@@ -1867,16 +1867,20 @@ def packing():
     A0=(numerator(price,pay)-small*(1-vsmall))/1000
     require(A0>0)
     print("Upper cost in billionths",int(A0/g*10**9)+1)
-    total,prev=0,Q(0)
-    for j in range(1,last+1):
-        r=Q(j,50000)
-        R=scale*r
-        m=max(trim,mt*r)
-        require(R<Q(".816")*m and 4*R<Q(".816"))
-        length=6*(1-2*m)-8*r*A0/g
-        require(length>0)
-        total+=length*(R**3-prev**3)
-        prev=R
+    # Affine on either side of the trim crossing. For a - b*j,
+    # sum (a-b*j)*(j^3-(j-1)^3) by telescoping the first moments.
+    split=int(trim*den/mt)
+    require(0<split<last and mt*split<=trim*den<mt*(split+1))
+    require(0<scale<Q(".816")*mt and 4*Rmax<Q(".816"))
+    require(6*(1-2*mt*rmax)-8*rmax*A0/g>0)
+    def primitive(a,b,n):
+        return a*n**3-b*(n**4-(n*(n-1)//2)**2)
+    mid=8*A0/(g*den)
+    end=mid+12*mt/den
+    total=(scale/den)**3*(primitive(6-12*trim,mid,split)
+            +primitive(6,end,last)-primitive(6,end,split))
+    print("Trim crossing and level count",split,last)
+    print("Survival sum, lower trillionths",int(total*10**12))
     # An active vertex reserves extra area in test II.
     d=(h+D)*rmax
     require(2*d<1 and d+T*rho<Q(".816"))
@@ -1909,7 +1913,7 @@ def packing():
     print("Packing deficit in units of 1e-12, rounded down:",
           int(10**12*beta/(1+beta)))
     print("Reciprocal deficit, upper thousandths",int(1000*(1+beta)/beta)+1)
-    ceiling=Q(17656,17657)
+    ceiling=Q(17651,17652)
     require(1/(1+beta)<=ceiling)
     print(json.dumps({"interval":["4000/4671",str(ceiling)]}))
 
