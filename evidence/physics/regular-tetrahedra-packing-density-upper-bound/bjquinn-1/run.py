@@ -1383,6 +1383,112 @@ def fan_check():
     print("Central triangle and five-step fan constants checked")
 
 
+def paired_edge_boxes(price,amax,boost,ep):
+    # Unit rho, first majorant with full chord, second with short weights.
+    n,d=435,1174
+    u,v=n*n,d*d
+    m,l=580,1761
+    g,h=m*m,l*l
+    cap=C//4
+    minz=76*C//100
+    stack=[([-amax,-amax,minz],[0,amax,380*C//100])]
+    count=0
+    while stack:
+        (x,y,z),(X,Y,Z)=stack.pop()
+        y=max(x,y)
+        X=min(X,Y)
+        if x>X or y>Y:continue
+        r2=(8*X*X+max(0,x+3*y,-X-3*Y)**2)//8
+        if r2>=amax**2:continue
+        a=u*Z*Z-(v-u)*r2
+        if a<0:continue
+        b=1+isqrt(C*C-r2)
+        ba=1+isqrt(amax**2-r2)
+        rr=d*(1+isqrt(a))
+        s,t=(v*z-rr)//(v-u),divup(v*Z+rr,v-u)
+        def span(k):
+            left=max(z-k,s)
+            right=min(Z+k,t)
+            w=4*max(0,right-max(left,210*C//100))
+            w+=max(0,min(right,159*C//100)-max(left,122*C//100))
+            return min(w,8*k)
+        ww=span(ba)
+        if not ww: continue
+        w=min(8*b*10000-520*C,span(b)*10000+boost*ww)
+        count+=1
+        w2=0
+        a1=g*Z*Z-(h-g)*r2
+        if r2<cap**2 and a1>=0:
+            R=l*(1+isqrt(a1))
+            b1=1+isqrt(cap*cap-r2)
+            i=max(z-b1,(h*z-R)//(h-g),0)
+            j=min(Z+b1,divup(h*Z+R,h-g))
+            if i<j:
+                low=mx=0
+                for cut,rate in ep:
+                    hi=cut*C//100
+                    if hi>i:mx=max(mx,rate)
+                    w2+=rate*max(0,min(hi,j)-max(low,i))
+                    low=hi
+                w2=min(w2,2*b1*mx)
+        q=81649658*z//C-divup(X+Y,2)
+        Q1=divup(81649659*Z,C)-(x+y)//2
+        V=volume_cost(-X,Y,Q1,80*C//100)
+        req=3030*V+divup(1910*W*w,8*C*10000)+divup(W*w2,2*cap)
+        if z*z+r2<=(143*C//100)**2:req+=50*W
+        if occupied(price,-x,y,q)>=req:continue
+        if max(X-x,Y-y,Z-z)<3 or count>1250000:
+            raise ArithmeticError((x,y,z,X,Y,Z,count))
+        stack.extend(halve([x,y,z],[X,Y,Z]))
+    print("Full and short chord tests",count,flush=True)
+
+
+def opposed_chords(price,scale,t,rmax,rho,eps,L,lam2,penalty,cost,A0,A1,last,den,trim,a,b):
+    # Nominal weights for the first family. Keep the old second family.
+    lo=Q('.5085')
+    hi=Q('.51')
+    alpha=hi**3/lo**3
+    require(1<alpha< Q('1.009'))
+    require(last==4050000 and den==50000000 and Q(last,den)==rmax)
+    k1,k2=int(lo*last),int(hi*last)
+    require(lo*last==k1 and hi*last==k2)
+    require(Q('.038')*den<k1 and hi*rmax*2<trim)
+    # A short measurement implies a missing part of the full chord.
+    q=t*scale
+    D=Q(359,1174)
+    f=Q('.975')
+    require(q==Q(435,587) and rho==q*rmax and f**2>2*hi**2)
+    require(q*q+(D+(1-D)*hi/f)**2<1)
+    require(1-f-2*hi*Q('.009')>Q('.013'))
+    require(1-hi**2>Q('.86')**2 and Q('1.59')+hi<=Q('2.1'))
+    require(Q('.86')>Q('.013')+Q('1.009')*Q('.37')/4)
+    # Endpoint and sphere restrictions in the short chord test.
+    require(Q('.578')**2>Q(1,3))
+    require((Q('.866')-q/2)*Q('1.22')>hi)
+    require((1-q/2)*Q('1.22')>Q('.76'))
+    require(Q('.816')*Q('.76')>Q('.578')*hi)
+    require((D+Q('.75'))*rmax<Q('1.43')*rho)
+    require(Q('.816')*Q('3.8')-Q('.578')*hi>Q('2.68'))
+    require(Q('3.8')*rho<Q('.5') and Q('2.8')*q/2>1)
+    require(hi< b/(2*rmax) and hi<Q('.821'))
+    # Upper rates on both vertex errors rounded up even at the plateau.
+    mult=1+(alpha-1)*lo
+    require(penalty*mult<L*Q('.005')/(1+lam2))
+    require(cost*mult<L*Q('.0105')/(1+lam2))
+    # The 3D endpoint tests are local to the part where the weight changes.
+    paired_edge_boxes(price,51*C//100,90,[(254,137),(349,40),(1000,19)])
+    # The survival envelope drops at least 8*A1/den per level in this
+    # initial range, by monotonicity of the trim and of the mixed price.
+    require(0<A1<A0)
+    n=k1*(k1+1)//2
+    m=(k2-1)*k2//2
+    area=(alpha-1)*n*n+(k2-k1-1)*k2**3-(m*m-n*n)
+    gain=area*(scale/den)**3*8*A1/den
+    require(gain>Q(153800,10**12))
+    print("Short radius increments, lower trillionths",int(10**12*gain))
+    return gain
+
+
 def packing():
     angles()
     scale=Q(500,587)
@@ -1568,11 +1674,12 @@ def packing():
     total+=factor*S2
     fan_check()
     total+=central_gain(price,more,price2,rho,L,cost_per_half,eps,t,scale)
+    total+=opposed_chords(price2,scale,t,rmax,rho,eps,L,lam2,penalty,cost,A0,A1,last,den,trim,a,b)
     beta=total*(4*P/3)*eps*12/(Q("1.414214")*(L+error))
     print("Packing deficit in units of 1e-12, rounded down:",
           int(10**12*beta/(1+beta)))
     print("Reciprocal deficit, upper thousandths",int(1000*(1+beta)/beta)+1)
-    ceiling=Q(17150,17151)
+    ceiling=Q(17146,17147)
     require(1/(1+beta)<=ceiling)
     print(json.dumps({"interval":["4000/4671",str(ceiling)]}))
 

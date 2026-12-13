@@ -3,12 +3,14 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{17150}{17151}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{17146}{17147}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/17151$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/17147$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Section 5.12 strengthens the payment for a failed face. If an edge projects above the interior of the face, two sizes of ball give a choice between an estimate using the nearby plane and savings from the vertex tests. The resulting unrestricted empty fraction improves from $1/17165$ to $1/17151$. There is no assumption on the distribution of orientations.
+**Update.** Section 5.13 uses the positions of two points on the same edge. When a corner forces a small ball at a third point, the two larger measurements cannot both contribute at the same location in the outer part of a chord. Counting that loss allows a higher weight at small radii. This improves the proposed unrestricted empty fraction from $1/17151$ to $1/17147$. The arithmetic checks support the argument. Independent review of the geometry is still needed.
+
+**Two scales over a face.** Section 5.12 strengthens the payment for a failed face. If an edge projects above the interior of the face, two sizes of ball give a choice between an estimate using the nearby plane and savings from the vertex tests. The resulting unrestricted empty fraction improves from $1/17165$ to $1/17151$. There is no assumption on the distribution of orientations.
 
 **Face matching.** Sections 5.10 and 5.11 use whole faces in addition to edge measurements. A central triangle can be spanned by one nearly parallel neighbor, but five successive reciprocal matches are impossible. Each failed face has a cost even when a nearby vertex prevents a local ball measurement. This strengthens the proposed unrestricted empty fraction from $1/17166$ to $1/17165$. The geometry still requires mathematical review.
 
@@ -1390,8 +1392,90 @@ $$
 $$
 Using the same finite-family and limit argument gives an empty fraction greater than $1/17151$ for the unrestricted problem.
 
+### 5.13. When a short radius rules out two simultaneous contributions
+
+This section increases the credit of the **first** family without changing the measuring balls. The second family, the face arguments and the denominator of (15) all stay in use. Write $n=4050000$, $q=t\sigma=435/587$, $\rho=qr_*$ as before, and set
+$$
+ a=.51,\quad a_0=.5085,\quad f=.975,\quad
+ k_1=a_0 n,\quad k_2=a n,\quad \mu=(a/a_0)^3<1.009 .
+$$
+Here $k_1=2059425$ and $k_2=2065500$ are level indices. These symbols are local to this section. Replace the cubic weights $R_j^3$ of Section 5.5 by
+$$
+ T_j=
+ \begin{cases}
+ \mu R_j^3 & j\le k_1,\\
+ R_{k_2}^3 & k_1<j\le k_2,\\
+ R_j^3 & k_2<j\le n .
+ \end{cases}
+$$
+They are nondecreasing, and $T_0=0$. For a surviving edge point $x$, multiply $c_x$ of Section 5.6 by $T_{J(x)}/R_{J(x)}^3$. Use $\widetilde C$ for the weighted integral of these new contributions. We must pay for a factor up to $1.009$ when the original measuring radius is less than $a\rho$.
+
+#### A pair of points on the same edge
+
+Fix a void point $y$ and use units $\rho$ on an edge line with origin the projection of $y$. Let $d$ be the distance to the line in these units. A point at coordinate $z$ contributes only if
+$$
+ u=\sqrt{z^2+d^2}\le J/n.
+$$
+Suppose a point $x$ on the **main interval** with $J(x)<k_2$ contributes to $y$. Then $d<a$ and $|x|<a$. Its endpoint distances exceed $2ar_*$ in physical units since $2.10q>2a$. It therefore failed the shifted vertex test at level $k_2$. Choose a vertex witnessing the failure.
+
+For each $f\le u\le1$ consider both possible positions $\pm b$ with $b=\sqrt{u^2-d^2}$. We have $b>a$ since $f^2>2a^2$. At most one of the two positions contributes. To see this, return temporarily to physical units and move the chosen vertex to its shifted position $p$ at radius parameter $ur_*$, even when this is between grid levels. Its distance to the physical point corresponding to $x$ is at most
+$$
+ (a+D(u-a))r_* \le .670u r_* .
+$$
+Here $D=359/1174$ and $u\ge f$. Express $x$ as a convex combination of the positions at $\pm b$ on the line. With those weights, the mean squared distance of the two positions from $p$ is
+$$
+ |x_{\rm phys}-p|^2+(b^2-x^2)\rho^2
+ \le (.670^2+q^2)(u r_*)^2<(u r_*)^2.
+$$
+Thus one of the positions lies inside the forbidden ball at this parameter. All later forbidden balls for this vertex contain it by nesting. To contribute, the position would have to survive through a parameter at least $ur_*$. The argument still holds if one position is already outside the allowed part of the physical edge, since the comparison uses the whole line.
+
+Consequently the length of contributing coordinates in the full chord, in units $\rho$, is at most
+$$
+ 2B-\left(B-\sqrt{f^2-d^2}\right)\le2B-(1-f),
+ \qquad B=\sqrt{1-d^2}.
+$$
+Indeed each positive coordinate between $\sqrt{f^2-d^2}$ and $B$ has a negative partner, and at most one counts. The difference of the two square roots is at least $1-f$ by rationalizing it. Only coordinates of total length at most $2a$ can receive the extra factor. The weighted contribution is at most $2B-.013$ since $1-f-.009(2a)>.013$.
+
+If there are short contributions only from the **band**, orient the coordinate from the nearby physical endpoint. The projection of $y$ is no farther than $1.59+a=2.10$ from that end, so the main interval can contribute at most $B$. There is only one band in the chord and it contributes at most $1.009(.37)/4$. Since $B>.86$ the same upper bound $2B-.013$ holds. This case uses no vertex witness.
+
+#### A second bound accounting for the ends
+
+Let $w_a$ be the contribution to $w$ in (11) restricted to the ball of radius $a$ in the units of Section 5.9. For each body use a new main term $\widetilde w$ in place of $w$ in (11). If no short contribution occurs, take $\widetilde w=w$. Otherwise take
+$$
+ \widetilde w=\min\{2B-.013,\ w+.009w_a\}. \tag{21}
+$$
+All statements using a contribution can equivalently be made using positive integrated length on the indicated set. The shorter interval bound above needs only one short contributing point, and the second bound follows from $c_x\le1$ before reweighting. Thus $\widetilde C\le\rho\sum_i\widetilde w_i$.
+
+In (21) the relevant edge is unique for both measurements on the body. An adjacent main or band center at distance $s$ from the common endpoint has distance at least $.866s$ from the first line and radius at most $\kappa s$. This is impossible because $(.866-\kappa)1.22>a$. An adjacent second-family contribution is impossible by applying the same argument in reverse with distance $.25$ from that other line, as in Section 5.9. Opposite edges are again too far away.
+
+Let $z$ now denote the projection coordinate from the nearer endpoint as in Section 5.9. We have $z\ge1.22(1-\kappa)>.76$, and $d<a$. The end margin $q_{\rm end}=\sqrt{2/3}\,z-(x+y)/2$ in the incident margin notation there is positive since $.816(.76)>.578a$. The other end margin exceeds $2.68$. The only possible vertex cost is $.005$, requiring $z^2+d^2\le1.43^2$ since $(D+.75)r_*<1.43\rho$. The two endpoints are the only candidate vertices by the distances to the other two vertices. For $z\ge3.8$ both end margins exceed $2.68$, the full chords are eligible in the central ranges, and the second weight is constant. One can therefore check $z=3.8$ in place of larger values.
+
+The function **paired_edge_boxes** checks (11) with (21) on $-a\le x\le0,\ x\le y\le a,\ .76\le z\le3.8$. It uses the same outward bounds for line distance, four margins, second length, volumes and sphere fractions as **second_layer**. For the two ordinary lengths intersect the endpoint condition from Section 5.3 with the chord of radius one or $a$, respectively. In the code **span** returns an upper bound in units of $1/(4C)$, adding four times the main length to the band length. It can also use four times the full chord length. In those units with an additional factor $10000$, subtracting $520C$ corresponds to subtracting $.013$ from the ordinary full chord. A box with no short length needs no new check. As before, unresolved boxes are bisected along a longest side. The run checks 752,626 nonempty boxes.
+
+#### The numerator and the error terms
+
+Use differences $T_j-T_{j-1}$ in place of $\Delta_j$ only in the first measurement. Division by $1+\lambda_2 U$ and the bound on the integrated error still work with $\widetilde C$ and the new remainders in (11), for the following reasons.
+
+* The section on overlapping measurements uses the volume of a charged ball in Section 5.8 through its **total** contribution. On the main part $T_j\le R_*^3$. On the band a change occurs only for $j<k_2$, where $T_j\le a^3R_*^3$ and $a<b_* /(2r_*)$. Therefore both bounds for the enlarged ball are unchanged.
+* The second option of Section 5.7 uses only the ordinary full chord for the first measurement. Equation (21) preserves that upper bound. Where there is no short contribution the original test still applies. Thus (15) holds with the new weights and the adjusted first vertex costs.
+* For the two first-family vertex costs $P_0,P_s$ multiply the **original** rates by $1+(\mu-1)a_0$. Indeed the upper estimate using $3r_j^2(r_j-r_{j-1})$ produces a constant per level. At most the first $k_1$ levels have a larger increment, with factor $\mu$. Both new rates fit the previous allowances. The second family uses its original rates.
+* Section 5.12 uses the deletion terms only up to $.038<a_0r_*$. Those increments only increase. The prism and clear-ball terms use positions at projected depth at least $.838\rho$ over a face. As in Section 5.11 an edge outside the face cannot reach a contributing position there, and a side in the face is farther than $a\rho$. The old remainder estimates in those regions are unchanged.
+
+It remains to quantify the increase. Let $\ell'_j$ denote the survival lower envelope of Section 5.5 including the band and mixed deletion tests. For $1\le j<k_2$,
+$$
+ \ell'_j-\ell'_{j+1}\ \ge\ 8A_1/50000000.
+$$
+The trim losses are nondecreasing, the deletion cost per unit radius is nondecreasing since the fraction of the cheaper test IA only falls, and even the smaller cost is at least $A_1$. The level price is the one used by the checker, with $A_1$ computed from the outward owner bounds. Taking the difference between the two weighted sums and collecting coefficients of $T_j-R_j^3$ gives an increase of at least
+$$
+ \frac{8A_1}{50000000}\left(\frac{\sigma}{50000000}\right)^3
+ \left((\mu-1)\sum_{j=1}^{k_1}j^3+
+       \sum_{j=k_1+1}^{k_2-1}(k_2^3-j^3)\right)
+ >\frac{153800}{10^{12}} .
+$$
+The end term vanishes since the cubic weights agree at $n$. The checker evaluates both sums using the square of a triangular number. This is an increase in the quantity on the left of (15) **inside** the common factor $NP$. The resulting empty fraction exceeds $1/17147$ by the same finite-family and limiting argument. No assumption about a contact frequency has been made.
+
 ## 6. Reproduction and rounding
 
-I selected the test measures by floating-point numerical optimization. The verifier checks the three-piece comparison on intervals of two line distances and a face offset. It takes the measures as rational witnesses and checks the two-variable inequalities over the entire threshold regions. It then checks the derivative estimates, the five radii, the ray bounds for tips, the joint entry ranges of the early neighbors, the joint surface and volume inequality, the three-plane cases, the box checks including the extra end bands, the owner’s two shell sums, the sum over all trimming levels, the cost of active corners, the two alternatives for the convolution error, the combined cost of both measurements, the numerical bounds for the five transitions, the face reserves, the two cap scales, the projected margin constraints and the final ratio. In addition to the arctangent calculation of Section 3.5, I use alternating series for Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$ and cosine for the dihedral angle. Square roots are bounded by integer square roots or by squaring nonnegative bounds. The upper endpoint is rounded outward.
+I selected the test measures by floating-point numerical optimization. The verifier checks the three-piece comparison on intervals of two line distances and a face offset. It takes the measures as rational witnesses and checks the two-variable inequalities over the entire threshold regions. It then checks the derivative estimates, the five radii, the ray bounds for tips, the joint entry ranges of the early neighbors, the joint surface and volume inequality, the three-plane cases, the box checks including the extra end bands, the owner’s two shell sums, the sum over all trimming levels, the cost of active corners, the two alternatives for the convolution error, the combined cost of both measurements, the numerical bounds for the five transitions, the face reserves, the two cap scales, the projected margin constraints, the loss for opposite chord positions, the two endpoint length bounds, the revised level sum and the final ratio. In addition to the arctangent calculation of Section 3.5, I use alternating series for Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$ and cosine for the dihedral angle. Square roots are bounded by integer square roots or by squaring nonnegative bounds. The upper endpoint is rounded outward.
 
 The program checks the arithmetic. The continuum arguments, geometry and passage to arbitrary packings require mathematical review.
