@@ -3,12 +3,14 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{17165}{17166}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{17164}{17165}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/17166$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/17165$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Sections 5.7 and 5.8 use the area left over from one sphere test when estimating the error of another. This improves the unrestricted proposed empty fraction from $1/17173$ to $1/17166$. The estimate requires no frequency assumption about local configurations.
+**Update.** Sections 5.10 and 5.11 now use whole faces in addition to edge measurements. A central triangle can be spanned by one nearly parallel neighbor, but five successive reciprocal matches are impossible. Each failed face has a cost even when a nearby vertex prevents a local ball measurement. This strengthens the proposed unrestricted empty fraction from $1/17166$ to $1/17165$. The geometry still requires mathematical review.
+
+**Previous overlap improvement.** Sections 5.7 and 5.8 use the area left over from one sphere test when estimating the error of another. This improves the unrestricted proposed empty fraction from $1/17173$ to $1/17166$. The estimate requires no frequency assumption about local configurations.
 
 **Two measurements.** Section 5.9 uses a second family of smaller balls along all six edges, with the most weight near their ends. One inequality limits the total claimed by both measurements even where they overlap. The base estimate in Section 5.8 is retained as an intermediate result. The full argument remains subject to mathematical review.
 
@@ -1099,8 +1101,177 @@ $$
 $$
 where $S_0$ includes the improvement from test IA. The second family lies in the same neighborhood $\Omega$. Use the same infinite-packing limit as in Section 5.8. With this larger numerator the certified lower bound on empty fraction exceeds $1/17166$.
 
+### 5.10. Some central triangles must lack a partner
+
+This part uses the same finite family of $N$ tetrahedra. We can assume strictly positive distances between them. For a general finite family dilate the centers alone about the origin by $1+\delta$, with $\delta>0$, leaving each body unchanged relative to its center. Every separating projection gap strictly increases, since the two support distances from the centers add to a positive number. For the last density comparison take $\delta$ tending to zero. All estimates are independent of the separation.
+
+Put $u=.066$. On any face $F$ of any body let $F_u$ consist of points at planar distance at least $u$ from all three sides. A face succeeds if an actual face $G$ of another body projects orthogonally onto a region containing $F_u$, its outward normal is within $.00001$ radians of the negative of the outward normal of $F$, and over $F_u$ the height of $G$ in the outward direction of $F$ lies in $[0,.000011]$. There is no requirement that this region be unobstructed. Choose one such $G$ on each successful face, making a directed link.
+
+We first prove that at least $2N/5$ of the $4N$ faces fail. Failure will be priced separately in Section 5.11.
+
+#### Geometry of a link
+
+Let $n,n'$ be the two outward normals and $\alpha$ the angle between $n$ and $-n'$. Reflect in the plane of equality of the signed outward distances to the two planes. Write $B$ for this reflection. It carries the plane of $G$ onto the plane of $F$, and $n'$ onto $n$. Compared with orthogonal projection onto $F$, a point at height $h$ moves tangentially by $|h|\tan(\alpha/2)$ under this reflection. Thus the coplanar triangle $B(G)$ contains $F_u$ up to an error of $10^{-8}$, meaning every point of $F_u$ is within this distance of $B(G)$. Put $d$ equal to the distance between the centroids of $F$ and $B(G)$. Put $\gamma\in[0,\pi/3]$ equal to the smallest absolute spin of a planar rotation aligning the centered triangles.
+
+The common inradius of the two faces is $a=1/\sqrt{12}$. In any of the three outward side normals of $B(G)$ the support of the centered inset of $F$ is
+$$
+ (a-u)(\cos\gamma+\sqrt3\sin\gamma).
+$$
+Indeed the nearest of the three vertex directions makes angle $\pi/3-\gamma$ with the normal, and the inset circumradius is $2(a-u)$. In particular each side normal has dot product with the vector from the second centroid to the first at most
+$$
+ T=a+10^{-8}-(a-u)(\cos\gamma+\sqrt3\sin\gamma).
+$$
+Thus $T\ge0$ by summing, and $d\le 2T\le 2(u+10^{-8})$. The centroids of the actual faces are less than $.133$ apart. For the latter assertion the plane of $G$ is within $.000011$ in height over the centroid of $F$ and has slope at most $.000011$. The height of the centroid of $G$ therefore has absolute value below $.00003$ using the unit diameter. Its distance to the reflected image is bounded by $.00003/\cos(\alpha/2)$.
+
+There is at most one linked neighbor at any face, counting links in either direction. Indeed, $.001$ outward along its centroid normal gives a point interior to the neighboring body. Relative to the neighboring face it has inward depth between $.0009$ and $.0011$ by the bounds on the angle and the relative heights of the two centroids (in reverse the height bound increases by at most $.133\alpha$). Its projection lies within $.134$ of that centroid. All other inward margins are positive since they are at least $\sqrt{8/9}(a-.134)-.0011$. This common point excludes two neighboring bodies. Two different faces of one neighbor cannot have nearly the same outward normal. Thus each link whose target succeeds is reciprocal, with the very same two faces. At most one nonreciprocal link ends at each failed face.
+
+For a reciprocal link use the reverse containment and apply $B$ to it. We also bound the dot products of the same centroid difference with the negatives of the first triangle's side normals by $T$. The largest angular spacing in the union of the two triples is $\pi/3+\gamma$. Consequently
+$$
+ d\cos(\pi/6+\gamma/2)\le T,\qquad
+ \gamma<.183,\qquad d+.39\gamma<.0763. \tag{12}
+$$
+For the numerical implications the support factor is increasing up to $\pi/3$. At $.183$ use $\cos x\ge1-x^2/2$ and $\sin x\ge x-x^3/6$ to see $T<0$. For $0\le\gamma\le.183$ these bounds yield $T\le .06600001-.363\gamma$ and $\cos(\pi/6+\gamma/2)\ge.866-.274\gamma$. Substituting $d=.0763-.39\gamma$ already exceeds the bound on $T$. The checker uses $.288675<a<.288676$.
+
+#### Five transitions cannot fit
+
+Use states consisting of an exit face and a chosen edge on it. A transition is allowed only across a reciprocal link. The least spin in (12) gives an unambiguous correspondence after the reflection $B$. Carry the edge across, then choose the other incident face as the new exit. The reverse correspondence is the inverse by reflection, and the new exit and edge recover the entrance. This is a partial injection on $12N$ states.
+
+Suppose five consecutive transitions exist. Compare the actual six bodies to six ideal copies obtained by exact successive reflections, starting at the same body. The ideal copies share an edge and their cross sections are consecutive sectors of angle $\theta=\arccos(1/3)$. Let $X_j$ be the ideal centers, $C_j$ the ideal exit face centroids, and $L_j$ the rigid motions from ideal to actual respecting the carried labels, starting with the identity. In the coordinates of body $j$, the next motion $L_j^{-1}L_{j+1}$ has form
+$$
+ B S R_F=(B R_F) S ,
+$$
+where $R_F$ reflects across the exit face and $S$ is the least spin about its centroid normal followed by the slide carrying that face to $B(G)$, preserving normal height. The fourth vertex goes to the prescribed side. The two reflections compose to an isometry with rotation angle $\alpha_j$, moving $C_j$ by at most $.00003$. In fact the distance of $C_j$ to the reflecting plane of $B$ is the absolute signed distance to the plane of $G$ divided by $|n-n'|$.
+
+Compare consecutive images of the *same* point $X_5$. For $k=4-j$ write $\ell_k$ for its distance to the normal line through $C_j$. In the perpendicular section the centers and face centroids have radii $1/\sqrt8$ and $1/\sqrt{12}$, with angular separation $(k+1/2)\theta$. Put $P_k=\cos((k+1/2)\theta)/\sqrt{2/3}$. Then
+$$
+ P_0=1,\quad P_1=-1/3,\quad P_{k+1}=2P_k/3-P_{k-1},\qquad
+ \ell_k=|1-P_k|/\sqrt{12},\quad |X_5-C_j|^2=1/8+1/12-P_k/6.
+$$
+Thus $|X_5-C_j|<.642$ and we can bound $\ell_k$ in increasing index order by $(0,.385,.642,.428,.029)$. Since $\cos(5\theta)=241/243$, the ideal first and last centers differ by less than $.04537$. Since each reflection fixes the two edge endpoints and swaps the roles of the two free vertices in the next sector, the last ideal body as a set is the first rotated about the common edge by an angle of magnitude below $.13$ modulo a full turn. This does not require that all labels agree.
+
+The distance $D_c$ of the actual terminal and initial centers therefore satisfies
+$$
+ D_c\le .04537+\sum_{j=0}^4(d_j+\ell_{4-j}\gamma_j+.642\alpha_j+.00003).
+$$
+Here $S$ moves $X_5$ by at most $d_j+\ell_{4-j}\gamma_j$, and we use the isometry $B R_F$ to compare its images before adding the motion of $X_5$ under $B R_F$ itself. Using (12) and $\Gamma=\sum\gamma_j$ gives both
+$$
+ D_c<.408+.12,\qquad D_c+.16\Gamma<.408+.16(1.099). \tag{13}
+$$
+For each coefficient $b=0,.16$ bound $d_j+(\ell_{4-j}+b)\gamma_j$ by $.0763+.183\max(0,\ell_{4-j}+b-.39)$.
+
+If the two bodies are distinct, use a separating unit direction. In each body's frame let $\sigma_i$ be the angle from the support direction (opposite choices for the two bodies) to a nearest outward face normal. Always $\sigma_i\le\theta$. Indeed the convex hull of the four unit normals contains the ball of radius $1/3$ by their pairwise dot products. The support from the center is at least
+$$
+ r_{\rm in}\cos\sigma_i+a\sin\sigma_i
+ \ \ge\ r_{\rm in}+\min(.12,.16\sigma_i),\qquad r_{\rm in}=1/\sqrt{24}.
+$$
+Use the incircle on that face. For the second inequality use concavity on $[0,.75]$ and $[.75,\theta]$, checking the endpoints with $.204<r_{\rm in}<.205$. After translations the last body is a rotation of the first through an angle at most $.13+5(.00001)+\Gamma$. The angle between any two normals in one body is at most $\pi-\theta$. Thus
+$$
+ \sigma_1+\sigma_2\ge\theta-.13-.00005-\Gamma>1.099-\Gamma
+$$
+since $\theta>1.23$. The sum of the two supports cannot exceed $D_c$, contradicting (13).
+
+It remains to exclude return to the *same* physical body. If the entrance on return equals the initial exit, reciprocity makes body 4 equal body 1. This yields a three-step return from body 1. Its returning entrance cannot be its first exit, since that would make bodies 2 and 3 identical across a link. Thus there is a cyclic list of $m=3$ or $5$ exits with each entrance distinct from its exit, including at closure.
+
+Write $n_j$ for the actual outward exit normals in this list. Consecutive dot products are at least $1/3-.00001$ by the entrance normal bound. With $c_m=\cos(2\pi/m)$ and $s=|\sum n_j|$,
+$$
+ m(1/3-.00001)\le \sum n_j\cdot n_{j+1}\le m c_m+(1-c_m)s^2/m .
+$$
+Subtract the mean and use the symmetric average of the two cyclic shifts on each coordinate. Its eigenvalues on the vectors of $m$th roots of unity to the powers $k$ are $\cos(2\pi k/m)$, at most $c_m$ off the constant mode. This gives the upper estimate. On the other hand each actual center increment differs from $2r_{\rm in} n_j$ by at most $.0763+.00003+r_{\rm in}(.00001)<.07634$, by (12) and the face centroid and normal bounds. Closure requires $.408s<m(.07634)$. Substitution contradicts the lower bound using $c_3=-1/2$ and $c_5=(\sqrt5-1)/4<.30902$.
+
+This proves the five-transition exclusion. If $M$ faces have reciprocal links there are $3M$ transitions, and $12N-3M$ paths including length-zero paths, with no cycles. Hence $3M\le4(12N-3M)$. With $f$ failed faces, injectivity gives $4N-2f\le M$. Therefore
+$$
+ f\ge 2N/5. \tag{14}
+$$
+
+### 5.11. Paying for a failed face
+
+We keep two sets of nonnegative remainders in the previous argument. Use units in which the common prefactor $P=(4\pi/3)\varepsilon$ is removed from contributions to $S_0+JS_2$. Write $A_{\rm add}$ for the total added over the finite family.
+
+* For each level $j$, shifted vertex and other body, let $Q_i$ denote the weighted average with weights $1-z_j,z_j$ of the two single-body remainders in tests I and IA. In test I include the allowance of (6). The nonnegative quantity $2r_j Q_i\Delta_j$ may be added. Indeed it reduces the upper bound on deleted length from that shifted vertex before taking the sum over the levels. The mixtures and the larger payments for the two volume errors are unchanged. Only the first family uses this saving.
+* At a void point in $\Omega$ write $D_i$ for the remainder in (11) and use $K,E,S_i,w'_i$ from Sections 5.7 and 5.8. Put
+$$
+ Z_i=\frac{D_i}{1+\lambda_2}+\frac{E}{L}S_i-\frac{K}{L}w'_i/2\ge0 .
+$$
+The two alternatives in Section 5.7 give the sign. Retaining this term in the cancellation in Section 5.8 allows us to add $(L/P)\int_\Omega\sum_i Z_i$. Indeed $K\sum w'_i/2\le E+L\mathcal D/(1+\lambda_2)-L\sum Z_i$.
+
+Thus the earlier bound becomes
+$$
+ P\big[N(S_0+J S_2)+A_{\rm add}\big]\le (L+E)|\Omega|. \tag{15}
+$$
+These are leftover terms in the two inequalities, so no separate volumes of holes have been added together.
+
+#### Reserve near the interior of a face
+
+For body $i$ consider points normally outside a face $F$ at height at most $.279\rho$ with foot at depth at least $.821\rho$ from all its sides. We claim $D_i\ge .0148$ there. The following box check includes the endpoint radius constraint in (11).
+
+Use units $\rho$, let $a_0$ be the height in these units, $m$ the in-plane distance to a nearest side and $z$ the axial coordinate from the closer end of that side. Then $\sqrt3m\le z\le1/(2\rho)$ by the angle bisectors. The four inward margins are
+$$
+ -a_0,\qquad y=\sqrt{8/9}\,m+a_0/3,\qquad
+ q=\sqrt{2/3}\,z-(\sqrt2/3)m+a_0/3,\qquad
+ q'=\sqrt{2/3}(1/\rho-z)-(\sqrt2/3)m+a_0/3 .
+$$
+Here $q\ge y$, and $q'>2.68$ since $m\le1/(\sqrt{12}\rho)<5$. The nearest face vertex is at distance at least $2m$ in these units (the third vertex is no nearer since $\rho(z+\sqrt3 m)\le1$). There are no vertex bonuses.
+
+An edge leaving the plane cannot contribute. At distance $s$ from its endpoint in the face its normal depth is $\sqrt{2/3}s$, greater than either possible measuring radius. For a side of the face, eligibility at a point of coordinate $s$ from an endpoint requires the foot to be within $\kappa s$ of it, where $\kappa=435/1174$. The direction from that endpoint must therefore be within $\arcsin\kappa<30^\circ$ of the side. Applying this at both ends makes that side nearest. There is no small measurement or band contribution since $.821>\max(.25,1.59\kappa)$.
+
+When $m\ge1$ no length contributes and we use $y,q\ge.942$. For smaller $m$, replace $z\ge4$ by 4. Both end margins then exceed 2.68 and the full chord is eligible whenever nonempty, since the available end distances are at least 3. The function **central_boxes** covers
+$$
+ .821\le m\le1,\qquad\sqrt3 m\le z\le4,\qquad 0\le a_0\le.279 .
+$$
+Use the margin formulas with outward rounding, lower margins for the sphere cost in (11), upper ones for the ball volume. In a box let $m_0,h_0$ be lower bounds on distance and height and $z_0,z_1$ lower and upper bounds on the axial coordinate. Write
+$$
+ b^2=1-m_0^2-h_0^2,\qquad
+ c^2=\kappa^2z_1^2-(1-\kappa^2)(m_0^2+h_0^2).
+$$
+If either radicand is negative the length is zero. Otherwise intersect
+$$
+ [z_0-b,z_1+b],\qquad
+ [(z_0-c)/(1-\kappa^2),(z_1+c)/(1-\kappa^2)],\qquad
+ [2.10,\infty).
+$$
+Cap the length by $2b$. This follows as in Section 5.9 by completing the square. The check uses 221 candidate boxes, splitting any unresolved box on a longest side.
+
+For $m\ge1$ and for the shifted vertex test below the function **flat_credit** uses a common rule. In the local units of the relevant test, divide the nonnegative depth parameter of the first margin into intervals $[j/1000,(j+1)/1000]$. Use the more negative first margin and the stated lower bounds on the next two for the sphere cost. The fourth is beyond the largest test sphere as its margin is largest and the first is nonpositive. Bound each volume from above by the single cap at the less negative first margin.
+
+For the enlarged length $w'_i$ at most three edges of a body can contribute since $3(1.70)r'<.816$, as in Section 5.7. Their weights are at most one. Consequently throughout this region
+$$
+ Z_i\ge .0148/1.303-.00145=:Z_*>.0099 ,
+$$
+using $3K/L<.00145$. Regions for different faces of the **same** body are disjoint because all but one inward margin are strictly positive.
+
+#### The three alternatives
+
+On a failed face $F$ of body $i$ consider the outward normal prism on $F_{u+.05}$ to height $h_0=.0000005$. If the open prism is empty of other bodies, it is in $\Omega$ and the preceding reserve applies. It gives a contribution at least
+$$
+ \frac{L Z_*}{P}\,h_0\,\frac{\sqrt3}{4}(1-2\sqrt3(u+.05))^2 . \tag{16}
+$$
+
+Otherwise there is a point $x$ on an edge of another tetrahedron over $F_u$ at height at most $.0000105$. To see this follow a normal from the base of the prism that meets a body up to height $h_0$ and take the first hit. If it lies on an edge, including a vertex, we are done. At an interior face hit the outward normal of that face has negative component along the ray. Write its plane as a height graph in the direction of the ray. If its slope exceeds $.00001$, proceed along steepest descent in the base plane for at most $.05$. This stays over $F_u$ and reaches zero height, which strict separation forbids on the actual face. Thus the face must end at an edge first. For smaller or equal slope the normal condition of success holds, and on $F_u$ the plane has height at most $h_0+.00001$ by the diameter bound. If the projection covers $F_u$, heights there are positive by separation and continuity, contradicting failure. Otherwise follow a segment to a missing point of $F_u$ until an edge is reached. This proves the assertion.
+
+Choose just one such $x$ for this failed face. Take $r=.0225$, $b=.030$. If a shifted vertex at scale $r$ lies within $r$ of $x$, choose one such vertex. It cannot belong to body $i$, since the distance from $x$ to each of its vertices exceeds $(1+D)r$. At every level $r<r_j\le b$ the corresponding shifted vertex is within $r_j$ of $x$ by nesting. For body $i$ all margins but the one for $F$, in units $r_j$, are at least
+$$
+ .9428 u/b-1>1.05 .
+$$
+Its first margin is then negative with magnitude between $D/3>.101$ and $1+.0000105/r<1.001$ by separation from the inscribed ball about the shifted vertex. No edge contributes to either deletion test. Using **flat_credit** with the two margins $1.05$ gives $Q_i>.34$ in both tests. Summing only these levels gives a contribution at least
+$$
+ 2r(.34)\sigma^3(b^3-r^3). \tag{17}
+$$
+The indices for $r,b$ are 1125000 and 1500000. A given shifted vertex at a given level cannot pay twice from the same body $i$, since again only one of its margins is nonpositive.
+
+Finally, assume every shifted vertex at scale $r$ is farther than $r$ from $x$. The incident edge of its owner provides a centered wedge in radius $\sigma r$. Indeed from either endpoint at axial distance $s$ the squared distance to its shifted vertex is
+$$
+ s^2+D^2r^2-2s D r\sqrt{2/3}.
+$$
+By convexity this is below $r^2$ for $0\le s\le1.1r$. Hence $s>1.1r$ from both endpoints and the two remaining planes are farther than $\sigma r$. Since $4\sigma r<.816$, (3) yields at least $P(\sigma r)^3$ void in the ball of radius $t\sigma r$ about $x$. All this void belongs to the region priced by $Z_*$ for $F$. Its orthogonal projection has depth at least $u-t\sigma r>.821\rho$ and its absolute height is at most $.0000105+t\sigma r<.279\rho$. Negative heights in this range are inside body $i$ since its other three margins stay positive. Its void portion lies within the neighborhood defining $\Omega$. Thus this case gives at least
+$$
+ L Z_* (\sigma r)^3 . \tag{18}
+$$
+Only one ball or prism per failed face can use the integral of $Z_i$ on that face. Different bodies have distinct summands even when regions overlap. This is why the argument does not require the newly selected balls to be disjoint from the measurements in Section 5.6.
+
+The minimum of (16), (17), (18) is greater than $43800/10^{12}$. Equations (14) and (15) permit increasing $S_0+JS_2$ by $(2/5)(43800/10^{12})$. The resulting empty fraction exceeds $1/17165$. For arbitrary packings use the finite-family argument of Section 5.8 with the small dilation at the start of Section 5.10. For a family meeting a ball of radius $A$, take its center as the dilation origin. The enlarged comparison radius is at most $(1+\delta)(A+1)+1+r'$. First let $\delta$ tend to zero and then $A$ tend to infinity. Thus the conclusion holds for the supremum over arbitrary orientations and translations.
+
 ## 6. Reproduction and rounding
 
-I selected the test measures by floating-point numerical optimization. The verifier checks the three-piece comparison on intervals of two line distances and a face offset. It takes the measures as rational witnesses and checks the two-variable inequalities over the entire threshold regions. It then checks the derivative estimates, the five radii, the ray bounds for tips, the joint entry ranges of the early neighbors, the joint surface and volume inequality, the three-plane cases, the box checks including the extra end bands, the owner’s two shell sums, the sum over all trimming levels, the cost of active corners, the two alternatives for the convolution error, the combined cost of both measurements and the final ratio. In addition to the arctangent calculation of Section 3.5, I use alternating series for Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$ and cosine for the dihedral angle. Square roots are bounded by integer square roots or by squaring nonnegative bounds. The upper endpoint is rounded outward.
+I selected the test measures by floating-point numerical optimization. The verifier checks the three-piece comparison on intervals of two line distances and a face offset. It takes the measures as rational witnesses and checks the two-variable inequalities over the entire threshold regions. It then checks the derivative estimates, the five radii, the ray bounds for tips, the joint entry ranges of the early neighbors, the joint surface and volume inequality, the three-plane cases, the box checks including the extra end bands, the owner’s two shell sums, the sum over all trimming levels, the cost of active corners, the two alternatives for the convolution error, the combined cost of both measurements, the numerical bounds for the five transitions, the face reserves and the final ratio. In addition to the arctangent calculation of Section 3.5, I use alternating series for Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$ and cosine for the dihedral angle. Square roots are bounded by integer square roots or by squaring nonnegative bounds. The upper endpoint is rounded outward.
 
 The program checks the arithmetic. The continuum arguments, geometry and passage to arbitrary packings require mathematical review.

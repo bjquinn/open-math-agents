@@ -1177,6 +1177,142 @@ def second_layer(price):
 
 
 
+def central_boxes(price2,mn,ax,ppm):
+    # grid size C. z in units rho, nearest end. m distance from the side.
+    k=435; n=1174
+    right=80*C//100
+    stack=[([mn,173205080*mn//C,0],[C,4*C,ax])]
+    count=0
+    while stack:
+        lo,hi=stack.pop()
+        m,z,a=lo
+        M,Z,A=hi
+        z=max(z,173205080*m//C)
+        if z>Z:continue
+        count+=1
+        y=94280904*m//C+a//3
+        Y=divup(94280905*M,C)+divup(A,3)
+        u=max(y,(81649658*z-47140453*M)//C+a//3)
+        U=divup(81649659*Z-47140452*m,C)+divup(A,3)
+        F=occupied(price2,A,y,u)
+        V=volume_cost(a,Y,U,right)
+        r=m*m+a*a
+        w=0
+        if r<C*C:
+            b=1+isqrt(C*C-r)
+            ds=k*k*Z*Z-(n*n-k*k)*r
+            if ds>=0:
+                root=n*(1+isqrt(ds))
+                low=max(z-b,(n*n*z-root)//(n*n-k*k),210*C//100)
+                high=min(Z+b,divup(n*n*Z+root,n*n-k*k))
+                w=max(0,min(2*b,high-low))
+        net=F-3030*V-divup(1910*W*w,2*C)
+        if net*100>=ppm*W:continue
+        require(count<100000)
+        stack.extend(halve(lo,hi))
+    print("Face column boxes",count,flush=True)
+
+
+def flat_credit(price,y,low,high,costs):
+    # First margin -a. The other retained margins are at least y/1000.
+    def cap(d,h):
+        if d>=h:
+            return 0
+        return divup(W*(2*h**3-3*d*h*h+d**3),4*h**3)
+    value=10**18
+    for i in range(low,high):
+        v=occupied(price,(i+1)*C//1000,y*C//1000,y*C//1000)
+        value=min(value,v-sum(k*cap(i*C//1000,h*C//100) for k,h in costs))
+    return Q(value,10000*W)
+
+
+def central_gain(price,more,price2,rho,L,K,eps,t,scale):
+    # Failure to obtain a flat partner over the whole central triangle.
+    require(9*94280904**2<8*C*C<9*94280905**2)
+    require(9*47140452**2<2*C*C<9*47140453**2)
+    require(3*81649658**2<2*C*C<3*81649659**2)
+    require(173205080**2<3*C*C and 173205081**2>3*C*C)
+    require(eps==Q('.001559') and t==Q('.87') and scale==Q(500,587))
+    require(Q('.06')<rho<Q('.0601') and 3*K/L<Q('.00145'))
+    r,h=Q('.0225'),Q('.030')
+    inset=Q('.066')
+    height=Q('.0000005')
+    slope=Q('.00001')
+    top=height+slope
+    require(inset-t*scale*r>Q('.821')*rho and top+t*scale*r<Q('.279')*rho)
+    require(Q('.9428')*inset/h-1>Q('1.05') and 9*Q('.9428')**2<8)
+    require(1+top/r<Q('1.001') and Q(359,3522)>Q('.101'))
+    require(2*Q('.821')>Q('1.44') and Q(435,1174)*Q('1.59')<Q('.821'))
+    require(Q('.816')*4-Q('.472')>Q('2.68') and Q('.5')/rho>5)
+    require(Q('.816')/(2*rho)-Q('.472')*5>Q('2.68'))
+    require(4*scale*r<Q('.816') and h*50000000==1500000 and r*50000000==1125000)
+    D=Q(359,1174)
+    require((1+D)*h<inset)
+    require(Q('1.1')*Q('.816')>scale)
+    require(Q('1.1')**2+D**2-2*Q('1.1')*D*Q('.816')<1)
+    central_boxes(price2,821*C//1000,279*C//1000,14800)
+    require(flat_credit(price2,942,0,279,[(3030,80)])>Q('.0148'))
+    ordinary=flat_credit(price,1050,101,1001,[(20060,75),(1186,25)])
+    longer=flat_credit(more,1050,101,1001,[(21600,75),(1650,25)])
+    require(min(ordinary,longer)>Q('.34'))
+    net=Q('.0148')/Q('1.303')-Q('.00145')
+    require(net>Q('.0099'))
+    area=Q('.433')*(1-2*Q('1.733')*(inset+Q('.05')))**2
+    require(1-2*Q('1.733')*(inset+Q('.05'))>0)
+    prism=L*net*height*area/(Q(88,21)*eps)
+    corner=2*r*Q('.34')*scale**3*(h**3-r**3)
+    local=L*net*(scale*r)**3
+    print("Prism, corner and edge costs, lower trillionths",
+          *[int(x*10**12) for x in (prism,corner,local)])
+    require(min(prism,corner,local)>Q(43800,10**12))
+    return Q(2,5)*Q(43800,10**12)
+
+
+def fan_check():
+    # Inradius of a face lies between .288675 and .288676.
+    u=Q('.066')
+    er=Q('.00000001')
+    require(12*Q('.288675')**2<1<12*Q('.288676')**2)
+    require(2*(u+er)+Q('.0001')<Q('.133'))
+    require(Q('.133')+Q('.002')<Q('.288675'))
+    require(3*Q('.866')**2<Q('2.25') and Q('1.732')**2<3)
+    b=Q('.183')
+    g=Q('1.732')*(1-b*b/6)-b/2
+    require((Q('.288675')-u)*(1+g*b)>Q('.288676')+er)
+    require(Q('.25')+b/8<Q('.274'))
+    require((Q('.288675')-u)*g>Q('.274')*Q('.0763')+Q('.866')*Q('.39'))
+    require(Q('.866')*Q('.0763')>u+er and Q('.866')-Q('.274')*b>0)
+    # .04537 separation and .13 relative angle of ideal initial and final bodies.
+    require(2*Q(1,8)*(1-Q(241,243))<Q('.04537')**2)
+    require(1-Q('.13')**2/2+Q('.13')**4/24<Q(241,243))
+    p=[Q(1),-Q(1,3)]
+    for i in range(3):
+        p.append(2*p[-1]/3-p[-2])
+    bounds=[Q(x,1000) for x in (0,385,642,428,29)]
+    for x,bound in zip(p,bounds):
+        require((1-x)**2<=12*bound**2)
+        require(Q(1,8)+Q(1,12)-x/6<Q('.642')**2)
+    # h(n) compared to support at the nearest outward normal.
+    require(24*Q('.204')**2<1<24*Q('.205')**2)
+    u=Q('.75')
+    require(-Q('.205')*u**2/2+Q('.288675')*(u-u**3/6)>Q('.12'))
+    require(-Q('.205')*2/3+Q('.288675')*Q('.9428')>Q('.12'))
+    require(Q('.16')*u==Q('.12'))
+    u=Q('1.23')
+    require(1-u*u/2+u**4/24-u**6/720>Q(1,3))
+    for a,y in [(Q(0),Q('.12')),(Q('.16'),Q('.16')*Q('1.099'))]:
+        dist=Q('.04537')+5*(Q('.642')*Q('.00001')+Q('.00003')+Q('.0763'))
+        dist+=sum(max(0,x+a-Q('.39'))*b for x in bounds)
+        require(dist<Q('.408')+y)
+    # Same body after five steps. cos(2*pi/5)=(sqrt(5)-1)/4.
+    c=Q('.30902')
+    require((4*c+1)**2>5)
+    for n,x in [(3,-Q(1,2)),(5,c)]:
+        require(Q('.408')**2*(Q(1,3)-Q('.00001')-x)>
+                (1-x)*Q('.07634')**2)
+    print("Central triangle and five-step fan constants checked")
+
+
 def packing():
     angles()
     scale=Q(500,587)
@@ -1360,11 +1496,13 @@ def packing():
           int(charge*10**9)+1,int(budget*10**9))
     print("Second layer gain, lower trillionths",int(factor*S2*10**12))
     total+=factor*S2
+    fan_check()
+    total+=central_gain(price,more,price2,rho,L,cost_per_half,eps,t,scale)
     beta=total*(4*P/3)*eps*12/(Q("1.414214")*(L+error))
     print("Packing deficit in units of 1e-12, rounded down:",
           int(10**12*beta/(1+beta)))
     print("Reciprocal deficit, upper thousandths",int(1000*(1+beta)/beta)+1)
-    ceiling=Q(17165,17166)
+    ceiling=Q(17164,17165)
     require(1/(1+beta)<=ceiling)
     print(json.dumps({"interval":["4000/4671",str(ceiling)]}))
 
