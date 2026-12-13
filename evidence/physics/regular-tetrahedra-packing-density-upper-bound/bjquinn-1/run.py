@@ -1560,6 +1560,206 @@ def curved_boxes(price,more,left,h,blocked,gain):
         stack.extend(halve([a,m],[A,M]))
     return count
 
+def integrated_fan():
+    # One link may only cover the inset in one direction.
+    a,u,e,g0=Q('.288675'),Q('.079'),Q('.00000001'),Q('.236')
+    A,B=Q('.0913'),Q('.158001')
+    t=Q('.385')
+    # T <= u+e - (a-u)*g*(1.732*(1-g^2/6)-g/2).
+    require(2*(u+e)<B)
+    require(2*(a-u)*(Q('1.732')*(1-g0**2/6)-g0/2)>t)
+    # (A-t*g)*(.866-.28*g) - T has positive constant,
+    # positive quadratic and positive combined linear + cubic terms.
+    require(A>t*g0 and A*Q('.866')>u+e)
+    require(t*Q('.28')>(a-u)/2)
+    require((a-u)*Q('1.732')*(1-g0**2/6)>A*Q('.28')+t*Q('.866'))
+    # Lower support increment up to .70, capped above that angle.
+    r=Q('.205')
+    b=Q('.70')
+    cap=Q('.135')
+    def poly(x):
+        return a*(x-x**3/6)-r*x*x/2
+    require(a*(1-b*b/2)-r*b>0 and poly(b)>cap)
+    require(Q('.9428')**2<Q(8,9) and a*Q('.9428')-r*Q(2,3)>cap)
+    require(Q('1.23')-Q('.13')-5*Q('.000021')>Q('1.099'))
+    tilt=Q('.000021')
+    require((a-u)*(1+g0*(Q('1.732')*(1-g0*g0/6)-g0/2))>Q('.288676')+e)
+    require(Q('.25')+g0/8<Q('.28') and Q('.866')>Q('.28')*g0)
+    require(tilt*tilt<e and tilt/(1-tilt**2)<Q('.000022'))
+    require(Q('.000043')/(1-tilt**2)<Q('.00005'))
+    require(B+Q('.00005')<Q('.159') and Q('.160')<a)
+    require(Q('.9428')*(a-Q('.160'))>Q('.0011'))
+    require(Q('.707')**2<Q(1,2) and Q(3,8)<Q('.613')**2)
+    require(Q('.289')**2>Q(1,12))
+    require(Q(".642")+B<Q(".81"))
+    budget=4*A+B
+    error=5*(Q('.00005')+Q('.81')*tilt)
+    arms=[Q(z,1000) for z in (642,428,385,29,0)]
+    gaps=[]
+    require(5*g0==Q(1180,1000))
+    for i in range(1180):
+        lo,hi=Q(i,1000),Q(i+1,1000)
+        slide=budget-t*lo
+        require(slide>0 and Q('.289')*hi<1)
+        proj=(slide+error+(hi+5*tilt)/2-Q('.289')*lo**2/4)/(1-Q('.289')*hi)
+        require(proj>=hi/2)
+        loss=max(0,1-proj**2)*max(0,2*A-t*hi)/3
+        spin=0
+        for j in range(4):
+            w=min(hi,g0*(j+1))
+            spin+=(arms[j]-arms[j+1])*(w*proj-w*w/4)
+        dist=Q('.04537')+error+slide+spin-loss
+        x=max(0,min(b,Q('1.099')-hi))
+        support=max(Q('.408')+min(cap,poly(x)),Q('.707')-Q('.613')*(Q('.13')+hi+5*tilt))
+        gaps.append(support-dist)
+    print("Integrated fan, 1180 lower margins, minimum in millionths",int(10**6*min(gaps)))
+    require(min(gaps)>Q('.004'))
+    # Same-body case. A return requires almost all of the slide budget.
+    for m,c,s in [(3,-Q(1,2),Q(2)),(5,Q('.30902'),Q('.93'))]:
+        require(m*m*(Q(1,3)-Q('.000021')-c)>(1-c)*s*s)
+    require(3*(B+Q('.00006'))<Q('.408')*2)
+    require(4*A+B+5*Q('.00006')-t*Q('.38')<Q('.408')*Q('.93'))
+    # Composition close to identity cannot permute distinct vertices.
+    err=5*Q('.000021')
+    require(Q('.38')+err+Q('.13')<1)
+    # Projected change in the normal plane to the ideal edge.
+    require((Q('.38')**2/2+err)**2<2*(1-Q(241,243)))
+    require(Q(12,5*3)==Q(4,5))
+    print("Integrated fan, return and failure-count tests passed")
+
+
+
+def arc_boxes(price,more,left,h,blocked,gain):
+    p=79*C//h
+    shift=(C*306*left+C*694*blocked+1000*left-1)//(1000*left)
+    error=2*C//1000
+    low=101*C//1000
+    high=shift+error
+    stack=[([low,min(3*C,p-shift)],[high,3*C])]
+    count=0
+    while stack:
+        (a,m),(A,M)=stack.pop()
+        count+=1
+        # Planar motion is only the horizontal component.
+        dist2=shift*shift-(a-error)**2
+        require(dist2>=0)
+        m=max(m,min(3*C,p-isqrt(dist2)-1))
+        if m>M:continue
+        b=94280904*m//C+a//3
+        B=divup(94280905*M,C)+divup(A,3)
+        m2=m
+        for i in range(1,12):
+            m2=max(m2,(i+1)*p-i*M-isqrt((i*i-i+1)*dist2)-1)
+        c=94280904*m2//C+a//3
+        b=min(b,260*C//100)
+        c=min(c,260*C//100)
+        chord=1+isqrt(max(0,C*C-a*a-m*m)) if a*a+m*m<C*C else 0
+        v=radial(-a,B,75*C//100,True) if a<75*C//100 else 0
+        vs=radial(-a,B,C//4,True) if a<C//4 else 0
+        if all(occupied(pr,A,b,c)-pay*v-small*vs-divup(W*10000*chord,C)>=gain*10*W
+               for pr,pay,small in [(price,20060,1186),(more,21600,1650)]):
+            continue
+        require(count<10000)
+        stack.extend(halve([a,m],[A,M]))
+    return count
+
+def integrated_gain(price,more,price2,rho,L,K,eps,t,scale):
+    require(layered_gain(price,more,price2,rho,L,K,eps,t,scale)==Q(4692000,10**12))
+    integrated_fan()
+    def net(v):
+        return v/Q('1.303')-Q('.00145')
+    inset=Q('.079')
+    top=Q('.000012')
+    # The altitude of the inset is sqrt(3)/2 - 3*inset.
+    require(Q('.866')**2<Q(3,4)<Q('.8661')**2)
+    require(Q('.866')-3*inset>Q('.628'))
+    require(Q('.8661')-3*inset<Q('.630'))
+    slope=Q('.000019')
+    require(slope*Q('.630')<top<Q('.000020')*Q('.628'))
+    require(top<rho/1000 and 3*K/L<Q('.00145'))
+    # Thirty-seven disjoint height layers on shrinking central triangles.
+    layers=Q(0)
+    prev=inset
+    for i in range(95,276,5):
+        depth=Q(i,1000)
+        y=int(1000*depth*Q('.9428')/rho)
+        require(y>1000 and depth>rho and 1>Q('3.466')*depth)
+        v=flat_credit(price2,y,0,1,[(3030,80)])
+        require(net(v)>0)
+        area=Q('.433')*(1-Q('3.466')*depth)**2
+        layers+=L*net(v)*area*slope*(depth-prev)/(Q(88,21)*eps)
+        prev=depth
+    # Lower bounds for 1000*v, one entry per .001 interval,
+    # omitting (.041,.042] in each row.
+    table={
+        11:[1704,1811,1901,1979,2046,2105,2156,2202,2240,2271,2299,2322,2342,2360,2372,2373,2321,2253,2183,2103,1999,1895,1788,1689,1598,1509,1422,1339,1257,1178,1032,967,906,848,794,743,698,656,617,582,549,517],
+        13:[1704,1795,1875,1944,2006,2060,2109,2153,2192,2226,2255,2280,2299,2303,2278,2207,2142,2049,1948,1845,1741,1648,1557,1467,1383,1301,1219,1141,1002,935,875,818,764,716,672,631,594,559,525,497],
+        14:[1704,1789,1864,1930,1989,2041,2089,2131,2170,2205,2235,2258,2275,2257,2187,2123,2030,1930,1827,1723,1631,1539,1450,1365,1283,1202,1126,987,921,861,805,752,705,661,622,584,549,517,484],
+        15:[1704,1784,1855,1918,1974,2024,2070,2112,2150,2185,2214,2237,2231,2166,2103,2028,1910,1808,1705,1615,1519,1433,1349,1267,1186,1110,973,910,848,792,740,694,651,612,575,541,509,417],
+        16:[1704,1779,1846,1906,1960,2009,2054,2094,2131,2166,2196,2214,2148,2089,2024,1911,1804,1702,1607,1515,1426,1342,1259,1179,1103,965,903,844,786,736,690,648,609,573,538,502,358],
+        17:[1704,1775,1839,1896,1948,1995,2038,2078,2114,2148,2178,2129,2071,2005,1893,1786,1685,1590,1497,1409,1326,1243,1163,1088,952,890,831,776,724,679,638,600,564,530,430,306],
+        18:[1704,1771,1832,1887,1937,1983,2024,2063,2098,2131,2109,2052,1987,1875,1768,1668,1573,1480,1392,1309,1226,1147,1073,938,876,818,764,715,669,628,590,555,514,370,261],
+        19:[1704,1768,1826,1879,1927,1971,2012,2049,2084,2090,2035,1968,1865,1749,1650,1555,1462,1376,1293,1210,1132,1058,924,863,805,752,704,660,618,581,545,443,320,220],
+        20:[1704,1765,1820,1871,1918,1960,2000,2036,2070,2017,1949,1847,1732,1632,1537,1445,1359,1277,1194,1116,1043,910,850,793,740,693,650,610,572,528,385,275,182],
+        21:[1704,1762,1815,1864,1909,1950,1989,2024,1997,1928,1828,1714,1614,1520,1428,1343,1260,1178,1101,1028,897,837,780,728,682,640,600,560,460,335,234,147],
+        22:[1704,1760,1811,1858,1901,1941,1979,1975,1909,1809,1697,1597,1502,1411,1326,1244,1162,1085,1014,883,823,767,717,671,630,591,546,402,290,196,114],
+        23:[1704,1757,1806,1852,1894,1933,1952,1889,1791,1686,1580,1485,1395,1310,1227,1146,1070,999,870,810,755,706,661,620,581,479,352,249,161,83],
+        24:[1704,1755,1802,1846,1887,1925,1870,1772,1669,1562,1467,1378,1293,1210,1130,1055,984,856,797,743,695,650,610,564,422,307,211,128,53],
+        25:[1704,1753,1799,1841,1881,1850,1754,1651,1544,1450,1361,1277,1193,1114,1040,969,842,784,731,684,640,600,502,372,266,176,96],
+        26:[1704,1751,1795,1836,1831,1735,1633,1525,1432,1344,1260,1177,1098,1024,955,829,771,719,673,630,582,445,327,228,142,66],
+        27:[1704,1750,1792,1810,1716,1614,1508,1414,1326,1243,1161,1083,1009,940,815,758,708,662,619,521,395,285,192,111],
+        28:[1704,1748,1789,1697,1595,1494,1397,1309,1225,1144,1067,994,926,802,746,696,651,600,466,349,247,158,80],
+        29:[1704,1747,1679,1576,1476,1379,1292,1209,1128,1051,979,912,788,734,685,640,541,416,307,211,126,52],
+        30:[1704,1641,1542,1445,1343,1262,1179,1099,1024,952,886,765,712,664,609,481,366,263,171,91],
+        31:[1620,1524,1427,1320,1244,1163,1083,1007,937,871,751,700,652,557,432,324,226,139,62],
+        32:[1504,1409,1317,1227,1146,1066,992,922,857,738,687,631,503,387,285,191,108],
+        33:[1390,1300,1210,1128,1050,976,907,842,725,675,580,454,344,247,159,78],
+        34:[1283,1191,1113,1034,960,892,828,712,654,526,409,305,211,127],
+        35:[1174,1093,1018,945,877,813,700,606,478,366,268,177,95],
+        36:[1077,1002,930,862,799,681,553,432,326,232,145,66],
+        37:[986,914,848,785,634,504,390,289,198,114],
+    }
+    require(sorted(table)==[11]+list(range(13,38)))
+    require(C%1000==0 and 50000000%1000==0)
+    require(top/Q('.011')<Q('.002') and 371*top<Q('.6')*Q('.011'))
+    require(Q('.9428')**2<Q(8,9))
+    cases=[layers]
+    cap=Q(0)
+    oldradius=Q(0)
+    corners=pairs=0
+    for j in sorted(table):
+        saved=Q(0)
+        left=j
+        for gain in table[j]:
+            if left==41:left=42
+            h=left+1
+            require((j<=left<h<=41 or 42<=left<h<=54) and gain>51)
+            corners+=arc_boxes(price,more,left,h,j,gain)
+            residual=Q(gain,1000) if h<=38 else Q('.95')*Q(gain-51,1000)
+            saved+=Q(3,2)*scale**3*residual*(Q(h,1000)**4-Q(left,1000)**4)
+            left=h
+        cases.append(cap+saved)
+        # First compute the lower credit throughout this ball.
+        radius=Q(3*j,5000)
+        mn=int(1000*(inset-radius)/rho)*C//1000
+        sm=int(1000*(2*inset-radius)/rho)*C//1000
+        ax=(1+int(1000*(top+radius)/rho))*C//1000
+        require(mn>838*C//1000 and ax<=371*C//1000 and 2*sm-mn<4*173205080)
+        d=min(110,(384-4*j)//3)
+        pairs+=pair_boxes(price2,max(C,mn),ax,sm,1000*d)
+        if mn<C:
+            pairs+=central_boxes(price2,mn,ax,sm,1000*d)
+        # Summation by parts for nested lower bounds on void volumes.
+        require(net(Q(d,1000))>0)
+        cap+=L*net(Q(d,1000))*(radius**3-oldradius**3)*Q('.0299')/eps
+        oldradius=radius
+    cases.append(cap)
+    print("Integrated checks, shifted and clear boxes",corners,pairs)
+    print("Integrated layers, first obstruction and all clear, lower trillionths",*[int(x*10**12) for x in cases])
+    require(min(cases)>Q(7515000,10**12))
+    return Q(4,5)*Q(7515000,10**12)
+
+
 def layered_gain(price,more,price2,rho,L,K,eps,t,scale):
     require(reserved_gain(price,more,price2,rho,L,K,eps,t,scale)==Q(3685600,10**12))
     def net(v):
@@ -2347,7 +2547,7 @@ def packing():
     fan_check()
     asymmetric_fan()
     projected_fan()
-    total+=layered_gain(price,more,price2,rho,L,cost_per_half,eps,t,scale)
+    total+=integrated_gain(price,more,price2,rho,L,cost_per_half,eps,t,scale)
     total+=opposed_chords(price2,scale,t,rmax,rho,eps,L,lam2,penalty,cost,A0,A1,last,den,trim,a,b)
     # Extra charge at a fixed maximum level on a subset of the end band.
     rates=[4771,4583,4389,4189,3982,3770,3550,3363]
@@ -2420,7 +2620,7 @@ def packing():
     print("Packing deficit in units of 1e-12, rounded down:",
           int(10**12*beta/(1+beta)))
     print("Reciprocal deficit, upper thousandths",int(1000*(1+beta)/beta)+1)
-    ceiling=Q(16991,16992)
+    ceiling=Q(16957,16958)
     require(1/(1+beta)<=ceiling)
     print(json.dumps({"interval":["4000/4671",str(ceiling)]}))
 

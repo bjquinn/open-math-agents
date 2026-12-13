@@ -3,12 +3,12 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{16991}{16992}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{16957}{16958}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/16992$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/16958$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Section 5.22 estimates the whole height profile over a failed face when no edge comes sufficiently close. When an edge does come close, concentric measurements and a tighter bound on sideways motion improve the other cases. The proposed minimum empty fraction improves from $1/17017$ to $1/16992$ for unrestricted rotations and translations. The written geometry and the reduction to the arithmetic still need independent review.
+**Update.** Sections 5.22 and 5.23 measure the missing space in layers, integrate the motion of each spin and account for the two different face planes at consecutive slides. The proposed minimum empty fraction improves from $1/17017$ through $1/16992$ to $1/16958$ for unrestricted rotations and translations. The written geometry and the reduction to the arithmetic still need independent review.
 
 **Previous update.** Section 5.20 tracks an edge midpoint and a center along the same five transitions. It then follows the position of a single obstructing corner over a range of scales. The proposed minimum empty fraction increases from $1/17082$ to $1/17046$ for unrestricted packings. Independent mathematical review is still needed.
 
@@ -2082,8 +2082,91 @@ $$
 $$
 The other terms are unchanged. Applying (15), dilation and passage to the limit as in Sections 5.8 and 5.11 gives a minimum empty fraction of $1/16992$ for arbitrary translations and rotations.
 
+### 5.23. Integrating rotations along the edge path
+
+Enlarge the inset distance from $.075$ to $.079$. The central triangle required for coverage becomes smaller, which makes it harder to guarantee failures. We will retain $f\ge4N/5$ by bounding the combined motion from spins and slides. A single spin can help a proposed separating direction most at just part of the path.
+
+#### Motion of two faces and possible returns
+
+Keep the angle and height thresholds of Section 5.20. With $u=.079$ the same calculations give
+$$
+ \gamma<g_0=.236,\qquad
+ d\le A-t\gamma \ \text{or}\ d\le B-t\gamma,\qquad
+ A=.0913,\quad B=.158001,\quad t=.385
+$$
+for reciprocal or unilateral links respectively. Here and below the scalar $B$ in a slide bound is distinct from the reflecting map. The checker **integrated_fan** makes the same polynomial comparisons as **projected_fan**, including $.25+g_0/8<.28$. The centroid distance bound becomes $.159$, and $.160$ suffices for the projected displacement in the uniqueness argument. The motion of the centroid by the two reflections is still at most $.00005$ and the tilt is at most $\eta=.000021$.
+
+Suppose there are five transitions with at most one unilateral occurrence. Write $\Gamma=\sum\gamma_j$ and $s=4A+B-t\Gamma$. The sum of slide lengths is at most $s$. If the last body equals the first, the three-step return alternative of Section 5.19 is impossible by $3(B+.00006)<.816$. The five-step alternative still requires $.408(.93)<s+5(.00006)$, forcing $\Gamma<.38$. The permutation of the vertices must still be trivial. The projected motion in the plane perpendicular to the ideal edge is at most $.38^2/2+5\eta$, less than the required $\sqrt{4/243}$. This excludes a return.
+
+#### A bound on any selected part of the path
+
+Suppose instead that a unit direction $w$ separates the first and last bodies. Use $e_0,E_0,M_j,\bar t$ and the path of unit vectors of Section 5.20. Include the partial tilts and partial spins, parametrized by **angle turned**, starting at $e_0$. Its parameter length $D$ is at most $\Gamma+5\eta$. The speed is at most one since each partial rotation acts on a unit vector. For $p(x)$ the absolute scalar product with $w$ at parameter $x$, the two endpoint bounds give
+$$
+ p(x)\le\min(t_0+x,t_5+D-x)
+       =\bar t+D/2-|x-x_*|,\qquad x_*=(t_5+D-t_0)/2.
+$$
+Write $V=\bar t+(\Gamma+5\eta)/2$. On any union of subintervals of total length $z$ we have
+$$
+ \int p(x)\,dx\le z V-z^2/4. \tag{25}
+$$
+Indeed the integral of $|x-x_*|$ is minimized by the interval of length $z$ centered at $x_*$, even allowing points outside the path. Moving any omitted mass inside that interval to the outside costs at least as much as it saved.
+
+For $Y=E_0$ or $X_5$ the velocity of its spin displacement in a given step is along the current transformed edge up to sign, with speed the corresponding arm length. This follows by differentiating the rotation of $Y-C_j$ about the ideal exit normal, since both vectors are perpendicular to $e_0$ before the spin. The subsequent tilt in the factorization acts on both this velocity and the edge. Thus the spin contribution to the projected displacement is at most the arm times the integral of $p$ over that spin.
+
+Use $b=5(.00005+.81\eta)$ as an error bound, allowing also the tilt of a slide when needed below. For $E_0$ every arm is less than $.289$. Using both edge endpoints exactly as in Section 5.20, and (25) on all spin intervals, gives
+$$
+ \bar t\le s+b+.289(\Gamma V-\Gamma^2/4),\qquad
+ V\le\frac{s+b+(\Gamma+5\eta)/2-.289\Gamma^2/4}{1-.289\Gamma}.
+ \tag{26}
+$$
+For $X_5$, order the steps by their arm upper bounds
+$$
+ (a_1,\ldots,a_5)=(.642,.428,.385,.029,0).
+$$
+Apply (25) to the union of the first $k$ spins in this ordering, whose total length is at most $z_k=\min(\Gamma,kg_0)$. The function $zV-z^2/4$ is increasing through $\Gamma$ since $V\ge\Gamma/2$. Expressing the weighted sum by successive differences, we obtain the upper bound
+$$
+ \sum_{k=1}^4(a_k-a_{k+1})(z_k V-z_k^2/4). \tag{27}
+$$
+
+#### Project the slides in pairs
+
+Pair steps $0,1$ and steps $2,3$. In a pair use the first slide after the two reflections, so it is parallel to the entrance plane of the intermediate body. Use the second slide before its small tilt, so it is parallel to that body's exit plane. Both are expressed in physical coordinates with the appropriate $M_j$. The error from the second replacement is at most $B\eta$ and is covered by $b$ since $.642+B<.81$. The spin terms still use the tilted directions.
+
+Let $n,m$ be the outward normals of the two planes in that body, with $n\cdot m=-1/3$. Their common edge direction $e$ is on the path. The orthogonal vectors $n+m,n-m$ have squared lengths $4/3,8/3$. They span $e^\perp$, so
+$$
+ (w\cdot n)^2+(w\cdot m)^2\ge \tfrac23(1-(w\cdot e)^2)
+ \ge\tfrac23(1-V^2)_+ .
+$$
+A slide bounded by $d_*$ in the plane of $n$ contributes at most $d_*\sqrt{1-(w\cdot n)^2}\le d_*(1-(w\cdot n)^2/2)$. Use its slide upper bound, which is at least $A-t\gamma_j$ even on a unilateral step. In each pair the smaller of the two upper bounds is at least $A$ minus $t$ times the sum of those two spins. Summing and retaining nonnegativity, the total projected slide bound improves from $s$ to
+$$
+ s-\tfrac13(1-V^2)_+(2A-t\Gamma)_+ . \tag{28}
+$$
+We used the unreduced $s$ in (26), so no bound here relies on itself.
+
+#### Comparison and count
+
+Add $.04537+b$ to (27) and (28) for the upper bound on $w\cdot(L_5 X_5-X_0)$. Use the lower bounds of Section 5.20. For $\Gamma\ge1.099$ use just $.408$ for the first one, by the two inscribed balls. The second bound from the minimum width still applies.
+
+Use intervals $[l,h]$ of length $.001$ from zero to $5g_0=1.180$. Use $l$ for the slide budget and the subtracted square in (26), and $h$ for the other explicit occurrences of $\Gamma$, including the positive part in (28). The computed upper bound on $V$ is at least $h/2$, so the substituted quadratic in (27) is increasing throughout $[0,h]$. The lower bound exceeds the upper bound by more than $.004$ on all 1,180 intervals. This excludes the distinct-body case. The partial-injection count of Section 5.19 now gives $f\ge4N/5$ for this new test.
+
+#### New payments
+
+Repeat Section 5.22 at $u=.079$, $H=.000012$. The inset altitude is between $.628$ and $.630$, so we may use $.000019(d-u)$ since $.000019(.630)<H<.000020(.628)$. Take 37 layers with $d_0=u$ and $d_j=.095+.005(j-1)$ for $1\le j\le37$.
+
+Use clear scales $j/1000$ for $j=11$ and $13$ through $37$. We still have $371H<.6(.011)$, $H/.011<.002$ and the largest radius is $.0222$ as in Section 5.21. Use **pair_boxes** and **central_boxes** with the new $u$ and lower bounds
+$$
+ 1000v_j=\min(110,\lfloor(384-4j)/3\rfloor).
+$$
+The first two rates are equal. The summation in Section 5.22 uses successive selected radii, starting at zero, and permits equal rates. All depth and truncation checks use the new inset. For a first obstruction, **arc_boxes** is the calculation of **curved_boxes** with $p=79/h$. The old displacement and side margin safeguards only improve. The new rows of **integrated_gain** use the same interval rule as before and cover 699 intervals.
+
+The layer case gives at least 7,711,780 trillionths and the all-clear case gives at least 8,901,106 trillionths. Among the 26 first-obstruction cases, the least bound is at $.021$, giving at least 7,516,120 trillionths. The same uniqueness and separate remainders permit a new per-body term in place of the one in Section 5.22,
+$$
+ \frac45\frac{7515000}{10^{12}}=\frac{6012000}{10^{12}} .
+$$
+The rest of (15) is unchanged. The finite-family argument and the same passage to the limit give a minimum empty fraction of $1/16958$ with all orientations and translations allowed.
+
 ## 6. Reproduction and rounding
 
-I selected the test measures by floating-point numerical optimization. The verifier checks the three-piece comparison on intervals of two line distances and a face offset. It takes the measures as rational witnesses and checks the two-variable inequalities over the entire threshold regions. It then checks the derivative estimates, the five radii, the ray bounds for tips, the joint entry ranges of the early neighbors, the joint surface and volume inequality, the three-plane cases, the box checks including the extra end bands, the owner’s two shell sums, the sum over all trimming levels, the cost of active corners, the two alternatives for the convolution error, the combined cost of both measurements, the numerical bounds for the five transitions, the face reserves, the two cap scales, the projected margin constraints, the loss for opposite chord positions, the two endpoint length bounds, the revised level sum, both band corrections, the two stronger length coefficients, the two alternatives for each neighbor, the integer count, the combined gap measurements, the spin and slide inequalities, the 32 vertex tests for a unilateral crossing, the rotation estimate on return, the projected motion over 1,095 intervals, the multiscale vertex estimates, both coefficients for the reserved amounts, the wider intervals for following a shifted vertex, the layer and shell sums, the joint displacement estimates and the final ratio. In addition to the arctangent calculation of Section 3.5, I use alternating series for Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$ and cosine for the dihedral angle. Square roots are bounded by integer square roots or by squaring nonnegative bounds. The upper endpoint is rounded outward.
+I selected the test measures by floating-point numerical optimization. The verifier checks the three-piece comparison on intervals of two line distances and a face offset. It takes the measures as rational witnesses and checks the two-variable inequalities over the entire threshold regions. It then checks the derivative estimates, the five radii, the ray bounds for tips, the joint entry ranges of the early neighbors, the joint surface and volume inequality, the three-plane cases, the box checks including the extra end bands, the owner’s two shell sums, the sum over all trimming levels, the cost of active corners, the two alternatives for the convolution error, the combined cost of both measurements, the numerical bounds for the five transitions, the face reserves, the two cap scales, the projected margin constraints, the loss for opposite chord positions, the two endpoint length bounds, the revised level sum, both band corrections, the two stronger length coefficients, the two alternatives for each neighbor, the integer count, the combined gap measurements, the spin and slide inequalities, the 32 vertex tests for a unilateral crossing, the rotation estimate on return, the projected motion over 1,095 intervals, the multiscale vertex estimates, both coefficients for the reserved amounts, the wider intervals for following a shifted vertex, the layer and shell sums, the joint displacement estimates, the integrated rotation bounds on 1,180 intervals, the revised payments and the final ratio. In addition to the arctangent calculation of Section 3.5, I use alternating series for Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$ and cosine for the dihedral angle. Square roots are bounded by integer square roots or by squaring nonnegative bounds. The upper endpoint is rounded outward.
 
 The program checks the arithmetic. The continuum arguments, geometry and passage to arbitrary packings require mathematical review.
