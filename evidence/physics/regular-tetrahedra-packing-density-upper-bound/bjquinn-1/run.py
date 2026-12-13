@@ -946,7 +946,7 @@ def affected_edges(price,h,mt,pay,credit,extra=0,small=0,broad=0):
             need2=z2//8+max(0,w-b)**2
             Z=max(Z,w-b+1174*isqrt(need2)//435)
             Z=max(Z,isqrt((1174**2-435**2)*(z2//8+(1174**2-435**2)*w*w//(4*1174**2)))//435)
-        q=816*Z//1000-divup(X+Y,2)
+        q=(816*Z//1000 if extra else 81649658*Z//100000000)-divup(X+Y,2)
         v=radial(X,Y,h,True)
         need=pay*v+divup(credit*W*L,2*C)
         if broad and -x<=11*C//100 and y>=215*C//1000:
@@ -1523,7 +1523,8 @@ def packing():
     H,h,mt=price[-1][0],75*C//100,2*C
     require(price==sorted(price) and all(k>0 and r>3*h//2 for r,k in price))
     other_bodies(price,h,pay,small=small,broad=broad)
-    affected_edges(price,h,mt,pay,credit,small=small,broad=broad)
+    require(Q(".81649658")**2<Q(2,3))
+    affected_edges(price,h,mt,pay,10008,small=small,broad=broad)
     # Test II at a void point. Use the same sign convention as test I.
     price2=[(r*C//100,k) for r,k in [(122,410),(160,2000),(188,1280),
             (215,3210),(236,1320),(251,3330),(268,1480)]]
@@ -1579,7 +1580,7 @@ def packing():
     high,inner=21600,1650
     require(0<pay<=high and 0<small<=inner)
     other_bodies(more,75*C//100,high,small=inner)
-    affected_edges(more,75*C//100,225*C//100,high,10000,small=inner)
+    affected_edges(more,75*C//100,225*C//100,high,10010,small=inner)
     A1=(numerator(more,high)-inner*(1-vsmall))/10000
     require(0<A1<A0)
     print("Long trim cost, upper billionths",int(A1*10**9)+1)
@@ -1622,6 +1623,20 @@ def packing():
     require(rebate>Q(69320,10**12))
     print("Inactive band levels and gain, lower trillionths",v-j,int(rebate*10**12))
     total+=rebate
+    # Use the stronger bounds only above the last failed-face level.
+    # The higher rates on the two volume terms already apply throughout.
+    k0,k1,k2=1900000,2059425,2065500
+    require(k0==Q('.038')*den and u<k0<k1<k2<j<v<last)
+    require(Q(k1,last)==Q('.5085') and Q(k2,last)==Q('.51'))
+    rate0=A0*Q(8,10008)
+    rate1=A1*Q(10,10010)
+    middle=(rate0+3*rate1)/4
+    saving=8*(scale/den)**3/den*(
+        middle*(Q(k2,k1)**3*(moment(k1)-moment(k0))+moment(j)-moment(k2))+
+        rate1*(moment(v)-moment(j))+rate0*(moment(last)-moment(v)))
+    require(saving>Q(614220,10**12))
+    print("Vertex price saving in trillionths",int(saving*10**12))
+    total+=saving
     print("Trim crossing and level count",split,last)
     print("Survival sum, lower trillionths",int(total*10**12))
     # An active vertex reserves extra area in test II.
@@ -1696,7 +1711,7 @@ def packing():
     print("Packing deficit in units of 1e-12, rounded down:",
           int(10**12*beta/(1+beta)))
     print("Reciprocal deficit, upper thousandths",int(1000*(1+beta)/beta)+1)
-    ceiling=Q(17144,17145)
+    ceiling=Q(17128,17129)
     require(1/(1+beta)<=ceiling)
     print(json.dumps({"interval":["4000/4671",str(ceiling)]}))
 
