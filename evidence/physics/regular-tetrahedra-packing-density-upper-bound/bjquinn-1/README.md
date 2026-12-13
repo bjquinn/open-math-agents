@@ -3,12 +3,14 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{16945}{16946}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{16921}{16922}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/16946$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/16922$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Section 5.24 integrates a clipped height on polygons and uses two points when a neighboring face covers a smaller triangle. This improves the proposed minimum empty fraction from $1/16958$ to $1/16946$ for unrestricted rotations and translations. The written geometry and the reduction to the arithmetic still need independent review.
+**Update.** Section 5.25 measures the other tetrahedra on eight spheres about each shifted vertex at the last 1,248,808 levels. This improves the proposed minimum empty fraction from $1/16946$ to $1/16922$ for unrestricted rotations and translations. Independent review of the geometry and its reduction to the calculation is still needed.
+
+**Earlier update.** Section 5.24 integrates a clipped height on polygons and uses two points when a neighboring face covers a smaller triangle. This improves the proposed minimum empty fraction from $1/16958$ to $1/16946$ for unrestricted rotations and translations. The written geometry and the reduction to the arithmetic still need independent review.
 
 **Previous update.** Section 5.20 tracks an edge midpoint and a center along the same five transitions. It then follows the position of a single obstructing corner over a range of scales. The proposed minimum empty fraction increases from $1/17082$ to $1/17046$ for unrestricted packings. Independent mathematical review is still needed.
 
@@ -2225,10 +2227,46 @@ $$
 $$
 With all other terms unchanged, (15) and the previous limit argument give a minimum empty fraction of $1/16946$ for unrestricted rotations and translations.
 
+### 5.25. Eight spheres at the last levels
+
+The last $n-i_1=1,248,808$ levels use test I alone. Here $i_1=2801192$, $n=4050000$, $d=50000000$ and the ordinary physical trim is $2r_j$. We can spend a little more of the available volume allowance on just these levels. This reduces the constant in the bound for deleted length.
+
+At a shifted vertex use the local units of test I. Let $F_3$ be the sum of occupied sphere fractions for a single other body with these radii and coefficients.
+
+| Radius | .13 | .64 | 1.18 | 1.62 | 2.01 | 2.12 | 2.32 | 2.40 |
+|---|---|---|---|---|---|---|---|---|
+| Coefficient | .0454 | .1740 | .5208 | 1.4502 | 1.2035 | .5491 | 1.7164 | 1.6063 |
+
+With the original broad indicator $b_0$ of Section 5.1, the ordinary length $w$ and volume fractions $V,V_s$ at radii $.75,.25$, the new comparison is
+$$
+ F_3+.0017 b_0\ \ge\ w/2+2.112V+.161V_s .
+$$
+The verifier uses the subdivisions of Sections 5.2 through 5.4 with the sharper end-plane estimate of Section 5.15. It visits 26,583 boxes for zero length and 719,901 for positive length, counting subdivisions. The largest radius remains $H=2.40$, so the same plane exclusions hold. For a positive length the lower bound on the retained end threshold is $.81649658(2-b+w)-(x+y)/2$ with $b$ the half chord on the edge line. Both end thresholds exceed $.215$ since $.816(2)-1>.215$. Thus the edge boxes may use the allowance when $-x\le.110$ and $y\ge.215$ throughout. For zero length the other three thresholds must all be at least $.215$ for the allowance. As for test IA in Section 5.5, each retained intersection is evaluated on its own sphere, including the two radii below one. All eight radii exceed $D/3$.
+
+Let $v_{0,3}$ be the lower bound on the weighted owner fraction for these spheres, computed by rounding its three incident thresholds down as in test I. Keep the upper owner volume bounds $v_1,v_s$. Summing over the other bodies, their sphere fractions at each radius sum to at most one minus the owner fraction. Their volume fractions sum to one minus the owner and void fractions in each ball. At most one gets the broad allowance. Thus the deleted length at this vertex is at most
+$$
+ 2r_j\left(A_3+2.112U_j(v)+.161 U_{s,j}(v)\right),\qquad
+ A_3=7.2657+.0017-v_{0,3}-2.112(1-v_1)-.161(1-v_s)<4.847500 .
+$$
+
+**Paying for the volume terms.** Since $2.112\le.978(2.16)$ and $.161\le.978(.165)$, the new variable part costs at most $.978 B'_j(v)$. In the pointwise calculation of Section 5.16 replace only the last rate $.93$ by $.978$. With $c=(.93+3(1.052))/4$ and $\mu=(k_2/k_1)^3$ this gives
+$$
+ c\{\mu(k_1-k_0)+i_b-k_2\}+1.052(i_1-i_b)+.978(n-i_1)<n-k_0-195 .
+$$
+This uses the same uniform upper bounds per level at each active vertex, also for points belonging to only a subset of the balls. All mixed levels and both earlier rates are unchanged.
+
+**Change in the sum.** The extra end band is absent here since $i_b<i_1$. The face payments using remainders stop by $.054d<i_1$, so none uses a remainder of the test we replace. The second family and the overlap estimates are unchanged. We sum the length improvements directly against the nonnegative weight increments. This does not require the improved lower estimates for length to be monotone across the change of test. Since $M(j)-M(j-1)=j(j^3-(j-1)^3)$, the gain inside the factor $NP$ in (15) is
+$$
+ \frac8d\left(\frac{\sigma}d\right)^3
+ \left(\frac{A_0}{1.0008}-A_3\right)
+ \bigl(M(n)-M(i_1)\bigr)>\frac{958567}{10^{12}} .
+$$
+Here $A_0/1.0008$ is the constant already used after Section 5.15. The final ratio in Section 5.8 now gives a minimum empty fraction greater than $1/16922$.
+
 ## 6. Reproduction and rounding
 
 **Implementation note.** The verifier reuses integer products and square roots in the angular estimates. In **radial**, sorting the two arguments before scaling gives the same ordered pair because both rounding functions are nondecreasing. The unrounded minimum is nonpositive at the calls in this proof and the sign check is retained. In **weighted**, the sorted margins and the common quadratic expression of **surface** are computed once for each price list. The two-plane function and the termwise integer rounding are unchanged. The bounded caches use the full arguments of pure functions, including the ordered price list for a weighted sum. No cases, bounds or scales have been removed.
 
-I selected the test measures by floating-point numerical optimization. The verifier checks the three-piece comparison on intervals of two line distances and a face offset. It takes the measures as rational witnesses and checks the two-variable inequalities over the entire threshold regions. It then checks the derivative estimates, the five radii, the ray bounds for tips, the joint entry ranges of the early neighbors, the joint surface and volume inequality, the three-plane cases, the box checks including the extra end bands, the owner’s two shell sums, the sum over all trimming levels, the cost of active corners, the two alternatives for the convolution error, the combined cost of both measurements, the numerical bounds for the five transitions, the face reserves, the two cap scales, the projected margin constraints, the loss for opposite chord positions, the two endpoint length bounds, the revised level sum, both band corrections, the two stronger length coefficients, the two alternatives for each neighbor, the integer count, the combined gap measurements, the spin and slide inequalities, the 32 vertex tests for a unilateral crossing, the rotation estimate on return, the projected motion over 1,095 intervals, the multiscale vertex estimates, both coefficients for the reserved amounts, the wider intervals for following a shifted vertex, the layer and shell sums, the joint displacement estimates, the integrated rotation bounds on 1,180 intervals, the revised payments, the deeper inset and two-point comparisons and the final ratio. In addition to the arctangent calculation of Section 3.5, I use alternating series for Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$ and cosine for the dihedral angle. Square roots are bounded by integer square roots or by squaring nonnegative bounds. The upper endpoint is rounded outward.
+I selected the test measures by floating-point numerical optimization. The verifier checks the three-piece comparison on intervals of two line distances and a face offset. It takes the measures as rational witnesses and checks the two-variable inequalities over the entire threshold regions. It then checks the derivative estimates, the five radii, the ray bounds for tips, the joint entry ranges of the early neighbors, the joint surface and volume inequality, the three-plane cases, the box checks including the extra end bands, the owner’s two shell sums, the sum over all trimming levels, the cost of active corners, the two alternatives for the convolution error, the combined cost of both measurements, the numerical bounds for the five transitions, the face reserves, the two cap scales, the projected margin constraints, the loss for opposite chord positions, the two endpoint length bounds, the revised level sum, both band corrections, the two stronger length coefficients, the two alternatives for each neighbor, the integer count, the combined gap measurements, the spin and slide inequalities, the 32 vertex tests for a unilateral crossing, the rotation estimate on return, the projected motion over 1,095 intervals, the multiscale vertex estimates, both coefficients for the reserved amounts, the wider intervals for following a shifted vertex, the layer and shell sums, the joint displacement estimates, the integrated rotation bounds on 1,180 intervals, the revised payments, the deeper inset and two-point comparisons, the eight-sphere prices on the last levels and the final ratio. In addition to the arctangent calculation of Section 3.5, I use alternating series for Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$ and cosine for the dihedral angle. Square roots are bounded by integer square roots or by squaring nonnegative bounds. The upper endpoint is rounded outward.
 
 The program checks the arithmetic. The continuum arguments, geometry and passage to arbitrary packings require mathematical review.

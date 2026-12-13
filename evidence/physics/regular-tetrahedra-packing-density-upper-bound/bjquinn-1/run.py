@@ -2657,6 +2657,28 @@ def packing():
     total+=whole
     print("Trim crossing and level count",split,last)
     print("Survival sum, lower trillionths",int(total*10**12))
+    # Section 5.25: new shifted-vertex test only after the long trim ends.
+    require(v==2801192 and 54*50000<v and k2<j<v<last)
+    require(2*Q(v+1,den)>b and mt==2 and g==1)
+    after=[(r*C//100,k) for r,k in [(13,454),(64,1740),(118,5208),(162,14502),
+          (201,12035),(212,5491),(232,17164),(240,16063)]]
+    pay3,small3,wide3=21120,1610,17
+    require(after==sorted(after) and all(k>0 and r>D*C/3 for r,k in after))
+    require(after[-1][0]==H*C and h==Q(3,4) and wide3>=0)
+    other_bodies(after,75*C//100,pay3,small=small3,broad=wide3)
+    affected_edges(after,75*C//100,2*C,pay3,10000,small=small3,broad=wide3)
+    A3=(numerator(after,pay3)-small3*(1-vsmall)+wide3)/10000
+    late_rate=Q('.978')
+    require(pay3<=late_rate*high and small3<=late_rate*inner)
+    require(weighted+(late_rate-ordinary)*(last-v)<last-k0)
+    require(0<A3<Q('4.847500'))
+    old=A0/Q('1.0008')
+    require(old==A0-rate0 and A3<old)
+    late_gain=8*(scale/den)**3*(old-A3)*(moment(last)-moment(v))/den
+    require(late_gain>0)
+    print("Last levels, price upper billionths, gain lower trillionths",
+          last-v,int(A3*10**9)+1,int(late_gain*10**12))
+    total+=late_gain
     # An active vertex reserves extra area in test II.
     d=(h+D)*rmax
     require(2*d<1 and d+T*rho<Q(".816"))
@@ -2798,7 +2820,7 @@ def packing():
     print("Packing deficit in units of 1e-12, rounded down:",
           int(10**12*beta/(1+beta)))
     print("Reciprocal deficit, upper thousandths",int(1000*(1+beta)/beta)+1)
-    ceiling=Q(16945,16946)
+    ceiling=Q(16921,16922)
     require(1/(1+beta)<=ceiling)
     print(json.dumps({"interval":["4000/4671",str(ceiling)]}))
 
