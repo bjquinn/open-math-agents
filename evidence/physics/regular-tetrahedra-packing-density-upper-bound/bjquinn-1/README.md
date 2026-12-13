@@ -3,12 +3,12 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{17016}{17017}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{16991}{16992}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/17017$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/16992$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Section 5.21 sets aside enough of the deletion estimate for the integer count, then uses the remainder to track a corner farther. The proposed minimum empty fraction improves from $1/17046$ to $1/17017$ for unrestricted rotations and translations. The written geometry and the reduction to the arithmetic still need independent review.
+**Update.** Section 5.22 estimates the whole height profile over a failed face when no edge comes sufficiently close. When an edge does come close, concentric measurements and a tighter bound on sideways motion improve the other cases. The proposed minimum empty fraction improves from $1/17017$ to $1/16992$ for unrestricted rotations and translations. The written geometry and the reduction to the arithmetic still need independent review.
 
 **Previous update.** Section 5.20 tracks an edge midpoint and a center along the same five transitions. It then follows the position of a single obstructing corner over a range of scales. The proposed minimum empty fraction increases from $1/17082$ to $1/17046$ for unrestricted packings. Independent mathematical review is still needed.
 
@@ -1998,8 +1998,92 @@ $$
 $$
 per body. The rest of the bound is unchanged. By (15) and the same passage to the large-volume limit this gives a minimum empty fraction of $1/17017$ for all orientations and translations.
 
+### 5.22. Measuring the gap in layers
+
+Keep the face test of Section 5.20 and the count $f\ge4N/5$. Replace the entire payment of Section 5.21, retaining its rule for reserving amounts above $.038$. We first prove a pointwise height estimate when no other edge comes sufficiently close. We also use several concentric balls at once when such an edge exists.
+
+#### The height at a point controls all three corners
+
+Write $u=.075$, $H=.000012$, and let $A=\sqrt3/2-3u$ be the altitude of $F_u$, so $.64<A<.642$. Consider a failed face $F$ of body $i$. Suppose there is no point of an edge of any other body at height in $[0,H]$ over the closed triangle $F_u$. We claim that the open normal segment above any point $p$ of its interior is empty up to height
+$$
+ .000018(d-u),
+$$
+where $d$ is the least distance from $p$ to the sides of $F$.
+
+Indeed the least barycentric coordinate of $p$ in $F_u$ is $b=(d-u)/A$. A hit below the stated height gives a first hit below $Hb$ since $.000018 A<H$. Work with strictly separated bodies as before. The first hit is in the interior of a face with outward normal pointing partly down. Write its plane as an affine height function $h$ over the face plane of $F$. Trace the three segments from $p$ to the corners of $F_u$, using the projection of the whole hit triangle, regardless of any change in which body is met first elsewhere.
+
+On each segment either the projection reaches the corner, or it ends at a projected edge. Along the part inside the projection, the plane stays positive by separation, since reaching zero puts a point of the other body on $F$. In the second case that edge height exceeds $H$. The continued affine height at the corner then also exceeds $H$, because the starting height is less than $H$. Therefore all three affine corner heights are nonnegative. If any were at least $H$, their barycentric average would be at least $Hb$, impossible.
+
+It follows that the entire inset is in the projected triangle by convexity, with all heights below $H$. The width of an equilateral triangle in any direction is at least its altitude. For instance one of the three side directions, up to sign, is within $\pi/6$ of that direction. Thus the slope norm is less than $H/A<.000020$ by taking the width along the gradient. This gives both the angle and height requirements of Section 5.20 and contradicts failure. The argument uses only one probe at a time, so different probes may encounter different tetrahedra.
+
+Use fifteen disjoint height intervals. Start with $d_0=u$ and take $d_j=.105+.010(j-1)$ for $1\le j\le15$. Above $F_{d_j}$ use the heights between $.000018(d_{j-1}-u)$ and $.000018(d_j-u)$. Boundaries of the intervals have zero volume. The projected margins give other inward margins at least $.9428d_j$, and the height is less than $.001\rho$. As in (16) use **flat_credit** with these lower margins in units of $\rho$, rounded down to thousandths, and use $Z$ from Section 5.12. The area lower bound is $.433(1-3.466d_j)^2$. Summing gives the first alternative in **layered_gain**.
+
+#### Concentric balls in the edge case
+
+Otherwise fix one edge point $x$ over $F_u$ at height in $[0,H]$. Test the scales $r=j/1000$ for all integers $13\le j\le35$. At each clear scale Section 5.12 still gives at least $.0299$ void fraction in the ball of radius $R_j=.6r$ about $x$, since $371H<R_{13}$ and the largest ball is smaller than in Section 5.21.
+
+In units of $\rho$ use lower bounds $m_0=(u-R_j)/\rho$ and $s_0=(2u-R_j)/\rho$ on single and paired projected side distances, rounding both down to thousandths. Use the upper bound $(H+R_j)/\rho$ on height rounded up. The exclusions of Section 5.21 apply since $m_0>.838$. For nearest projected distance $m<1$ use **central_boxes** as before, with the same valid truncation at $z=4$ since $2s_0-m_0<4(1.73205080)$. For $m\ge1$ use **pair_boxes**. No edge length contributes, and if the height is $a$, the two next inward margins are at least
+$$
+ \sqrt{8/9}\,m+a/3,\qquad
+ \sqrt{8/9}\max(m,s_0-m)+a/3.
+$$
+We may first reduce $m$ to $s_0/2$ when it is larger, since both actual distances are then at least $s_0/2$. The upper endpoint is rounded up. As in Section 5.11 use lower margins and upper height for the sphere estimates, and a single cap at the lower height for the volume cost. The program subdivides in $m,a$, using the lower $m$ for increasing terms and upper $m$ for the decreasing term.
+
+The two checks give $D_i\ge v_j$ throughout the void in each ball, where
+$$
+ 1000v_j=102-j\quad(13\le j<35),\qquad 1000v_{35}=66.
+$$
+
+Let $n$ be the last clear index before the first obstruction, or $35$ if all scales are clear. Write $V_j$ for the void volume in the corresponding ball and $B_j=.0299(4\pi/3)R_j^3$, with $V_{12}=B_{12}=R_{12}=0$. For $c_j=Z(v_j)$ the integral of $Z_i$ on this void is at least
+$$
+ \sum_{j=13}^n c_j(V_j-V_{j-1})
+ \ \ge\ \sum_{j=13}^n c_j(B_j-B_{j-1}).
+$$
+The first sum uses disjoint shells. In the difference of the sums the coefficient of $V_j-B_j$ is $c_j-c_{j+1}$ for $j<n$ and $c_n$ at the end. All are nonnegative. No lower bound on the void fraction of an individual shell is required. If the first scale is obstructed, both sums are empty. Multiplication by $L/P$ gives the contribution called **cap** in the program.
+
+#### Limit the sideways displacement of a shifted vertex
+
+At the first obstructed index $j$ take the vertex of Section 5.20. Continue to use (20) with the changes of Section 5.20, but retain the vertical component of the displacement. In a scale interval $(l,h]$ in thousandths, write
+$$
+ s=.306+.694j/l,\qquad p=75/h.
+$$
+In units of the current scale, the shifted center lies within $s$ of $x$ and the height of $x$ is at most $.002$. If the lower box height of the center is $a\ge .101$, the projected displacement is at most
+$$
+ t=\sqrt{s^2-(a-.002)^2}.
+$$
+Thus **curved_boxes** uses
+$$
+ m\ge p-t,\qquad m_2\ge(k+1)p-km-t\sqrt{k^2-k+1}
+ \quad(1\le k\le11).
+$$
+Round $s$ up and $p$ down as before. Use the unshortened upper $m$ for the second constraint and round the roots up. Values beyond $m=3$ are treated as in Section 5.20, with the lower cutoff for $m$ clipped at $3$. Both side margins there are beyond the spheres even at $m=3$, and neither volume cost nor the chord needs a larger value.
+
+Each row of **table** in **layered_gain** begins at $l=j$, advances in steps of one thousandth, and skips $(41,42]$ in these units. Each integer supplies a lower bound on $1000v$ in the two tests. Use $v$ up to $38$ and $.95(v-.051)$ thereafter exactly as in Section 5.21, stopping at the end of each list. Only one vertex is used per failed face at any given level.
+
+#### Minimum and endpoint
+
+The checker tests 581 intervals in the vertex rows. It combines each row with the concentric balls strictly preceding its obstruction. Here are lower bounds in trillionths of the units of (15).
+
+| Case | Lower bound | Case | Lower bound | Case | Lower bound |
+|---|---:|---|---:|---|---:|
+| Layers | 7,474,204 | .021 | 5,892,117 | .029 | 6,059,669 |
+| .013 | 6,164,911 | .022 | 5,878,985 | .030 | 6,141,066 |
+| .014 | 6,355,437 | .023 | 5,870,281 | .031 | 6,239,889 |
+| .015 | 6,241,789 | .024 | 5,881,438 | .032 | 6,370,533 |
+| .016 | 6,194,450 | .025 | 5,902,787 | .033 | 6,525,320 |
+| .017 | 6,105,985 | .026 | 5,933,148 | .034 | 6,708,963 |
+| .018 | 6,034,826 | .027 | 5,979,840 | .035 | 6,916,258 |
+| .019 | 5,971,020 | .028 | 5,989,195 | All clear | 6,266,741 |
+| .020 | 5,929,896 | | | | |
+
+As before, the nonpositive margin identifies a unique face of the original body in each accounting. A given failure uses either the layers alone or the clear balls with the vertex term where available. The two latter terms use different remainders in (15). We may therefore replace the previous contribution per body by
+$$
+ \frac45\frac{5865000}{10^{12}}=\frac{4692000}{10^{12}} .
+$$
+The other terms are unchanged. Applying (15), dilation and passage to the limit as in Sections 5.8 and 5.11 gives a minimum empty fraction of $1/16992$ for arbitrary translations and rotations.
+
 ## 6. Reproduction and rounding
 
-I selected the test measures by floating-point numerical optimization. The verifier checks the three-piece comparison on intervals of two line distances and a face offset. It takes the measures as rational witnesses and checks the two-variable inequalities over the entire threshold regions. It then checks the derivative estimates, the five radii, the ray bounds for tips, the joint entry ranges of the early neighbors, the joint surface and volume inequality, the three-plane cases, the box checks including the extra end bands, the owner’s two shell sums, the sum over all trimming levels, the cost of active corners, the two alternatives for the convolution error, the combined cost of both measurements, the numerical bounds for the five transitions, the face reserves, the two cap scales, the projected margin constraints, the loss for opposite chord positions, the two endpoint length bounds, the revised level sum, both band corrections, the two stronger length coefficients, the two alternatives for each neighbor, the integer count, the combined gap measurements, the spin and slide inequalities, the 32 vertex tests for a unilateral crossing, the rotation estimate on return, the projected motion over 1,095 intervals, the multiscale vertex estimates, both coefficients for the reserved amounts, the wider intervals for following a shifted vertex and the final ratio. In addition to the arctangent calculation of Section 3.5, I use alternating series for Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$ and cosine for the dihedral angle. Square roots are bounded by integer square roots or by squaring nonnegative bounds. The upper endpoint is rounded outward.
+I selected the test measures by floating-point numerical optimization. The verifier checks the three-piece comparison on intervals of two line distances and a face offset. It takes the measures as rational witnesses and checks the two-variable inequalities over the entire threshold regions. It then checks the derivative estimates, the five radii, the ray bounds for tips, the joint entry ranges of the early neighbors, the joint surface and volume inequality, the three-plane cases, the box checks including the extra end bands, the owner’s two shell sums, the sum over all trimming levels, the cost of active corners, the two alternatives for the convolution error, the combined cost of both measurements, the numerical bounds for the five transitions, the face reserves, the two cap scales, the projected margin constraints, the loss for opposite chord positions, the two endpoint length bounds, the revised level sum, both band corrections, the two stronger length coefficients, the two alternatives for each neighbor, the integer count, the combined gap measurements, the spin and slide inequalities, the 32 vertex tests for a unilateral crossing, the rotation estimate on return, the projected motion over 1,095 intervals, the multiscale vertex estimates, both coefficients for the reserved amounts, the wider intervals for following a shifted vertex, the layer and shell sums, the joint displacement estimates and the final ratio. In addition to the arctangent calculation of Section 3.5, I use alternating series for Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$ and cosine for the dihedral angle. Square roots are bounded by integer square roots or by squaring nonnegative bounds. The upper endpoint is rounded outward.
 
 The program checks the arithmetic. The continuum arguments, geometry and passage to arbitrary packings require mathematical review.

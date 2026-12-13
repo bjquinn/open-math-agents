@@ -1507,6 +1507,152 @@ def tracked_gain(price,more,price2,rho,L,K,eps,t,scale):
     return Q(4,5)*Q(3204000,10**12)
 
 
+def pair_boxes(price2,mn,ax,sm,ppm):
+    # Two projected side distances. Above the chord cutoff the volume
+    # cost can be bounded using the outside face alone.
+    mx=divup(sm,2)
+    require(C<=mn<=mx and sm<=3*C)
+    r=80*C//100
+    stack=[([mn,0],[mx,ax])]
+    count=0
+    while stack:
+        (m,a),(M,A)=stack.pop()
+        count+=1
+        y=94280904*m//C+a//3
+        u=94280904*max(m,sm-M)//C+a//3
+        V=divup(W*(2*r**3-3*a*r*r+a**3),4*r**3) if a<r else 0
+        if 100*(occupied(price2,A,y,u)-3030*V)>=ppm*W:continue
+        require(count<50000)
+        stack.extend(halve([m,a],[M,A]))
+    return count
+
+def curved_boxes(price,more,left,h,blocked,gain):
+    p=75*C//h
+    shift=(C*306*left+C*694*blocked+1000*left-1)//(1000*left)
+    error=2*C//1000
+    low=101*C//1000
+    high=shift+error
+    stack=[([low,min(3*C,p-shift)],[high,3*C])]
+    count=0
+    while stack:
+        (a,m),(A,M)=stack.pop()
+        count+=1
+        # Planar motion is only the horizontal component.
+        dist2=shift*shift-(a-error)**2
+        require(dist2>=0)
+        m=max(m,min(3*C,p-isqrt(dist2)-1))
+        if m>M:continue
+        b=94280904*m//C+a//3
+        B=divup(94280905*M,C)+divup(A,3)
+        m2=m
+        for i in range(1,12):
+            m2=max(m2,(i+1)*p-i*M-isqrt((i*i-i+1)*dist2)-1)
+        c=94280904*m2//C+a//3
+        b=min(b,260*C//100)
+        c=min(c,260*C//100)
+        chord=1+isqrt(max(0,C*C-a*a-m*m)) if a*a+m*m<C*C else 0
+        v=radial(-a,B,75*C//100,True) if a<75*C//100 else 0
+        vs=radial(-a,B,C//4,True) if a<C//4 else 0
+        if all(occupied(pr,A,b,c)-pay*v-small*vs-divup(W*10000*chord,C)>=gain*10*W
+               for pr,pay,small in [(price,20060,1186),(more,21600,1650)]):
+            continue
+        require(count<10000)
+        stack.extend(halve([a,m],[A,M]))
+    return count
+
+def layered_gain(price,more,price2,rho,L,K,eps,t,scale):
+    require(reserved_gain(price,more,price2,rho,L,K,eps,t,scale)==Q(3685600,10**12))
+    def net(v):
+        return v/Q('1.303')-Q('.00145')
+    inset=Q('.075')
+    top=Q('.000012')
+    # The altitude of the inset is sqrt(3)/2 - 3*inset.
+    require(Q('.866')**2<Q(3,4)<Q('.8661')**2)
+    require(Q('.866')-3*inset>Q('.64'))
+    require(Q('.8661')-3*inset<Q('.642'))
+    slope=Q('.000018')
+    require(slope*Q('.642')<top<Q('.000020')*Q('.64'))
+    require(top<rho/1000 and 3*K/L<Q('.00145'))
+    # Fifteen disjoint height layers on shrinking central triangles.
+    layers=Q(0)
+    prev=inset
+    for i in range(105,246,10):
+        depth=Q(i,1000)
+        y=int(1000*depth*Q('.9428')/rho)
+        require(y>1000 and depth>rho and 1>Q('3.466')*depth)
+        v=flat_credit(price2,y,0,1,[(3030,80)])
+        require(net(v)>0)
+        area=Q('.433')*(1-Q('3.466')*depth)**2
+        layers+=L*net(v)*area*slope*(depth-prev)/(Q(88,21)*eps)
+        prev=depth
+    # Lower bounds for 1000*v, one entry per .001 interval,
+    # omitting (.041,.042] in each row.
+    table={
+        13:[1704,1795,1875,1944,2006,2060,2109,2153,2192,2226,2255,2273,2285,2230,2159,2091,1972,1865,1756,1657,1559,1465,1376,1290,1204,1123,1049,978,848,790,736,688,644,603,565,530,497,392,267,167],
+        14:[1704,1789,1864,1930,1989,2041,2089,2131,2170,2205,2232,2250,2207,2138,2070,1952,1844,1736,1637,1541,1447,1359,1272,1187,1107,1033,963,832,776,724,676,633,593,555,521,476,330,220,129],
+        15:[1704,1784,1855,1918,1974,2024,2070,2112,2150,2184,2211,2184,2118,2050,1933,1824,1717,1616,1521,1429,1342,1255,1170,1091,1017,948,823,762,712,665,622,583,546,512,403,278,177,94],
+        16:[1704,1779,1846,1906,1960,2009,2054,2094,2131,2165,2166,2102,2043,1938,1827,1717,1615,1517,1423,1335,1247,1163,1085,1011,942,817,760,708,662,620,581,544,492,344,234,142,63],
+        17:[1704,1775,1839,1896,1948,1995,2038,2078,2114,2145,2082,2024,1927,1807,1699,1597,1499,1405,1318,1230,1147,1069,996,928,803,748,697,651,610,571,535,418,293,192,107],
+        18:[1704,1771,1832,1887,1937,1983,2024,2063,2098,2062,2005,1908,1788,1680,1579,1480,1388,1301,1213,1130,1053,981,913,790,735,687,641,600,561,505,359,247,154,73],
+        19:[1704,1768,1826,1879,1927,1971,2012,2049,2043,1983,1890,1769,1662,1561,1462,1371,1283,1196,1114,1037,966,899,776,723,675,632,590,552,434,308,206,118],
+        20:[1704,1765,1820,1871,1918,1960,2000,2024,1960,1870,1748,1643,1542,1444,1353,1266,1179,1098,1022,951,884,763,711,664,621,581,522,375,262,167,85],
+        21:[1704,1762,1815,1864,1909,1950,1989,1936,1850,1738,1623,1523,1426,1336,1248,1162,1082,1006,936,870,751,700,654,611,571,452,324,220,132,53],
+        22:[1704,1760,1811,1858,1901,1941,1914,1830,1719,1605,1505,1408,1318,1231,1145,1065,991,921,856,738,688,642,600,542,394,279,182,98],
+        23:[1704,1757,1806,1852,1894,1892,1809,1700,1587,1486,1390,1301,1213,1128,1049,975,906,842,726,676,632,590,475,343,237,146,66],
+        24:[1704,1755,1802,1846,1871,1790,1681,1569,1467,1372,1284,1195,1112,1033,960,891,827,714,665,621,562,417,298,198,112],
+        25:[1704,1753,1799,1841,1770,1663,1555,1448,1355,1266,1178,1095,1017,944,877,813,702,654,610,497,366,256,162,80],
+        26:[1704,1751,1795,1750,1644,1535,1430,1337,1248,1161,1078,1001,929,862,799,690,643,581,440,319,217,128],
+        27:[1704,1750,1731,1624,1515,1411,1318,1230,1144,1062,985,914,848,785,678,631,518,389,277,180,96],
+        28:[1704,1680,1584,1480,1366,1283,1195,1113,1032,957,887,821,760,655,590,455,337,232,140,59],
+        29:[1659,1564,1459,1361,1259,1177,1094,1016,941,872,807,746,643,534,405,294,194,107],
+        30:[1544,1438,1344,1242,1160,1076,999,925,856,792,733,612,477,359,254,159,76],
+        31:[1420,1324,1226,1141,1060,983,909,841,777,719,557,428,316,216,125],
+        32:[1306,1209,1123,1041,966,894,826,763,706,502,381,276,179,93],
+        33:[1197,1105,1024,949,878,811,748,690,452,338,236,145,62],
+        34:[1087,1009,933,862,796,734,661,406,297,200,112],
+        35:[990,915,847,781,717,609,362,259,166,81],
+    }
+    require(sorted(table)==list(range(13,36)))
+    require(C%1000==0 and 50000000%1000==0)
+    require(top/Q('.013')<Q('.002') and 371*top<Q('.6')*Q('.013'))
+    require(Q('.9428')**2<Q(8,9))
+    cases=[layers]
+    cap=Q(0)
+    oldradius=Q(0)
+    corners=pairs=0
+    for j in sorted(table):
+        saved=Q(0)
+        left=j
+        for gain in table[j]:
+            if left==41:left=42
+            h=left+1
+            require((j<=left<h<=41 or 42<=left<h<=54) and gain>51)
+            corners+=curved_boxes(price,more,left,h,j,gain)
+            residual=Q(gain,1000) if h<=38 else Q('.95')*Q(gain-51,1000)
+            saved+=Q(3,2)*scale**3*residual*(Q(h,1000)**4-Q(left,1000)**4)
+            left=h
+        cases.append(cap+saved)
+        # First compute the lower credit throughout this ball.
+        radius=Q(3*j,5000)
+        mn=int(1000*(inset-radius)/rho)*C//1000
+        sm=int(1000*(2*inset-radius)/rho)*C//1000
+        ax=(1+int(1000*(top+radius)/rho))*C//1000
+        require(mn>838*C//1000 and ax<371*C//1000 and 2*sm-mn<4*173205080)
+        d=102-j-int(j==35)
+        pairs+=pair_boxes(price2,max(C,mn),ax,sm,1000*d)
+        if mn<C:
+            pairs+=central_boxes(price2,mn,ax,sm,1000*d)
+        # Summation by parts for nested lower bounds on void volumes.
+        require(net(Q(d,1000))>0)
+        cap+=L*net(Q(d,1000))*(radius**3-oldradius**3)*Q('.0299')/eps
+        oldradius=radius
+    cases.append(cap)
+    print("Layered checks, shifted and clear boxes",corners,pairs)
+    print("Layers, first obstruction and all clear, lower trillionths",*[int(x*10**12) for x in cases])
+    require(min(cases)>Q(5865000,10**12))
+    return Q(4,5)*Q(5865000,10**12)
+
+
 def reserved_gain(price,more,price2,rho,L,K,eps,t,scale):
     require(tracked_gain(price,more,price2,rho,L,K,eps,t,scale)==Q(2563200,10**12))
     # Preserve the two alternatives for IA using .05 of a large remainder.
@@ -2201,7 +2347,7 @@ def packing():
     fan_check()
     asymmetric_fan()
     projected_fan()
-    total+=reserved_gain(price,more,price2,rho,L,cost_per_half,eps,t,scale)
+    total+=layered_gain(price,more,price2,rho,L,cost_per_half,eps,t,scale)
     total+=opposed_chords(price2,scale,t,rmax,rho,eps,L,lam2,penalty,cost,A0,A1,last,den,trim,a,b)
     # Extra charge at a fixed maximum level on a subset of the end band.
     rates=[4771,4583,4389,4189,3982,3770,3550,3363]
@@ -2274,7 +2420,7 @@ def packing():
     print("Packing deficit in units of 1e-12, rounded down:",
           int(10**12*beta/(1+beta)))
     print("Reciprocal deficit, upper thousandths",int(1000*(1+beta)/beta)+1)
-    ceiling=Q(17016,17017)
+    ceiling=Q(16991,16992)
     require(1/(1+beta)<=ceiling)
     print(json.dumps({"interval":["4000/4671",str(ceiling)]}))
 
