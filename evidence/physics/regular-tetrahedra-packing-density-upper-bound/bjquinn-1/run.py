@@ -1349,6 +1349,164 @@ def central_gain(price,more,price2,rho,L,K,eps,t,scale):
     return Q(4,5)*Q(1426300,10**12)
 
 
+def projected_fan():
+    # One link may only cover the inset in one direction.
+    a,u,e,g0=Q('.288675'),Q('.075'),Q('.00000001'),Q('.219')
+    A,B=Q('.0867'),Q('.150001')
+    t=Q('.395')
+    # T <= u+e - (a-u)*g*(1.732*(1-g^2/6)-g/2).
+    require(2*(u+e)<B)
+    require(2*(a-u)*(Q('1.732')*(1-g0**2/6)-g0/2)>t)
+    # (A-t*g)*(.866-.28*g) - T has positive constant,
+    # positive quadratic and positive combined linear + cubic terms.
+    require(A>t*g0 and A*Q('.866')>u+e)
+    require(t*Q('.28')>(a-u)/2)
+    require((a-u)*Q('1.732')*(1-g0**2/6)>A*Q('.28')+t*Q('.866'))
+    # Lower support increment up to .70, capped above that angle.
+    r=Q('.205')
+    b=Q('.70')
+    cap=Q('.135')
+    def poly(x):
+        return a*(x-x**3/6)-r*x*x/2
+    require(a*(1-b*b/2)-r*b>0 and poly(b)>cap)
+    require(Q('.9428')**2<Q(8,9) and a*Q('.9428')-r*Q(2,3)>cap)
+    require(Q('1.23')-Q('.13')-5*Q('.000021')>Q('1.099')>5*g0)
+    tilt=Q('.000021')
+    require((a-u)*(1+g0*(Q('1.732')*(1-g0*g0/6)-g0/2))>Q('.288676')+e)
+    require(Q('.25')+g0/8<Q('.28') and Q('.866')>Q('.28')*g0)
+    require(tilt*tilt<e and tilt/(1-tilt**2)<Q('.000022'))
+    require(Q('.000043')/(1-tilt**2)<Q('.00005'))
+    require(B+Q('.00005')<Q('.151') and Q('.152')<a)
+    require(Q('.9428')*(a-Q('.152'))>Q('.0011'))
+    require(Q('.707')**2<Q(1,2) and Q(3,8)<Q('.613')**2)
+    require(Q('.289')**2>Q(1,12))
+    budget=4*A+B
+    error=5*(Q('.00005')+Q('.642')*tilt)
+    arms=[Q(z,1000) for z in (642,428,385,29,0)]
+    gaps=[]
+    require(5*g0==Q(1095,1000))
+    for i in range(1095):
+        lo,hi=Q(i,1000),Q(i+1,1000)
+        slide=budget-t*lo
+        require(slide>0 and Q('.289')*hi<1)
+        proj=min(1,(slide+error+(hi+5*tilt)/2)/(1-Q('.289')*hi))
+        spin=sum(v*min(g0,max(0,hi-j*g0)) for j,v in enumerate(arms))
+        dist=Q('.04537')+error+slide+proj*spin
+        x=min(b,Q('1.099')-hi)
+        support=max(Q('.408')+min(cap,poly(x)),Q('.707')-Q('.613')*(Q('.13')+hi+5*tilt))
+        gaps.append(support-dist)
+    print("Projected fan, 1095 lower margins, minimum in millionths",int(10**6*min(gaps)))
+    require(min(gaps)>Q('.004'))
+    # Same-body case. A return requires almost all of the slide budget.
+    for m,c,s in [(3,-Q(1,2),Q(2)),(5,Q('.30902'),Q('.93'))]:
+        require(m*m*(Q(1,3)-Q('.000021')-c)>(1-c)*s*s)
+    require(3*(B+Q('.00006'))<Q('.408')*2)
+    require(4*A+B+5*Q('.00006')-t*Q('.31')<Q('.408')*Q('.93'))
+    # Composition close to identity cannot permute distinct vertices.
+    err=5*Q('.000021')
+    require(Q('.31')+err+Q('.13')<1)
+    # Projected change in the normal plane to the ideal edge.
+    require((Q('.31')**2/2+err)**2<2*(1-Q(241,243)))
+    require(Q(12,5*3)==Q(4,5))
+    print("Projected fan, return and failure-count tests passed")
+
+
+def tracked_boxes(price,more,left,h,blocked,gain):
+    # Shifted center from the first obstruction at scale blocked/1000.
+    # An outward bound on the displacement at scales (left,h] in thousandths.
+    p=75*C//h
+    shift=(C*306*left+C*694*blocked+1000*left-1)//(1000*left)
+    low=101*C//1000
+    high=shift+2*C//1000
+    # Variables height and nearest side distance.
+    stack=[([low,min(3*C,p-shift)],[high,3*C])]
+    count=0
+    while stack:
+        (a,m),(A,M)=stack.pop()
+        count+=1
+        b=94280904*m//C+a//3
+        B=divup(94280905*M,C)+divup(A,3)
+        # Projected second distance, from weighted sums.
+        m2=m
+        for i in range(1,12):
+            m2=max(m2,(i+1)*p-i*M-isqrt((i*i-i+1)*shift*shift)-1)
+        c=94280904*m2//C+a//3
+        b=min(b,260*C//100)
+        c=min(c,260*C//100)
+        chord=1+isqrt(max(0,C*C-a*a-m*m)) if a*a+m*m<C*C else 0
+        v=radial(-a,B,75*C//100,True) if a<75*C//100 else 0
+        vs=radial(-a,B,C//4,True) if a<C//4 else 0
+        if all(occupied(pr,A,b,c)-pay*v-small*vs-divup(W*10000*chord,C)>=gain*10*W
+               for pr,pay,small in [(price,20060,1186),(more,21600,1650)]):
+            continue
+        require(count<7200)
+        stack.extend(halve([a,m],[A,M]))
+    return count
+
+
+def tracked_gain(price,more,price2,rho,L,K,eps,t,scale):
+    # Retain the geometry and rounding tests for the earlier two radii.
+    require(central_gain(price,more,price2,rho,L,K,eps,t,scale)==Q(1141040,10**12))
+    inset=Q('.075')
+    height=Q('.000001')
+    top=height+Q('.000020')
+    D=Q(359,1174)
+    require(D<Q('.306') and D/3>Q('.101') and C%1000==0)
+    require(top/Q('.013')<Q('.002') and 371*top<Q('.6')*Q('.013'))
+    require((1+D)*Q('.038')<inset and Q('.9428')*inset>Q('.038'))
+    require(4*Q('.0198')<Q('.816') and 3*K/L<Q('.00145'))
+    require(50000000%1000==0)
+    def net(v):
+        return v/Q('1.303')-Q('.00145')
+    require(flat_credit(price2,942,0,331,[(3030,80)])>Q('.049'))
+    require((inset+Q('.05'))*Q('.9428')>Q('1.819')*rho and height<rho/1000)
+    area=Q('.433')*(1-2*Q('1.733')*(inset+Q('.05')))**2
+    require(1-2*Q('1.733')*(inset+Q('.05'))>0)
+    prism=L*net(Q('.32'))*height*area/(Q(88,21)*eps)
+    # The largest clear ball covers all smaller parameter ranges.
+    radius=Q('.0198')
+    require(inset-radius>Q('.919')*rho and top+radius<Q('.331')*rho)
+    require(2*inset-radius>Q('2.169')*rho)
+    require(2*Q('2.169')-Q('.919')<4*Q('1.732'))
+    central_boxes(price2,919*C//1000,331*C//1000,2169*C//1000,49000)
+    table={
+        13:[1698,1875,1992,2109,2187,2255,2206,2070,1875,1669,1464,1289,1210],
+        14:[1698,1855,1982,2089,2167,2187,2109,1972,1747,1542,1357,1190],
+        16:[1698,1845,1953,2050,2089,2070,1933,1718,1503,1328,1151],
+        18:[1698,1825,1933,1982,1992,1904,1679,1474,1289,1122],
+        20:[1698,1815,1865,1875,1865,1640,1435,1250,1093],
+        22:[1679,1757,1786,1786,1601,1396,1220,1054],
+        24:[1640,1679,1698,1562,1367,1190,1015],
+        26:[1581,1601,1523,1328,1151,995],
+        28:[1503,1484,1289,1112,956],
+        30:[1435,1250,1083,927],
+        32:[1220,1044,898],
+        33:[1112,956,898],
+    }
+    cases=[prism]
+    cap=Q(0)
+    count=0
+    for j in sorted(table):
+        require(13<=j<=33)
+        left=j
+        saved=Q(0)
+        for gain in table[j]:
+            h=min(left+2,38)
+            require(j<=left<h<=38 and gain>0)
+            count+=tracked_boxes(price,more,left,h,j,gain)
+            saved+=Q(3,2)*scale**3*Q(gain,1000)*(Q(h,1000)**4-Q(left,1000)**4)
+            left=h
+        require(left==38)
+        cases.append(cap+saved)
+        cap=L*net(Q('.049'))*Q(3*j,5000)**3*Q('.0299')/eps
+    cases.append(cap)
+    print("Tracked corner boxes",count)
+    print("Prism, first obstruction and all clear, lower trillionths",
+          *[int(x*10**12) for x in cases])
+    require(min(cases)>Q(3204000,10**12))
+    return Q(4,5)*Q(3204000,10**12)
+
+
 def fan_check():
     # Inradius of a face lies between .288675 and .288676.
     u=Q('.066')
@@ -1931,7 +2089,8 @@ def packing():
     total+=factor*S2
     fan_check()
     asymmetric_fan()
-    total+=central_gain(price,more,price2,rho,L,cost_per_half,eps,t,scale)
+    projected_fan()
+    total+=tracked_gain(price,more,price2,rho,L,cost_per_half,eps,t,scale)
     total+=opposed_chords(price2,scale,t,rmax,rho,eps,L,lam2,penalty,cost,A0,A1,last,den,trim,a,b)
     # Extra charge at a fixed maximum level on a subset of the end band.
     rates=[4771,4583,4389,4189,3982,3770,3550,3363]
@@ -2004,7 +2163,7 @@ def packing():
     print("Packing deficit in units of 1e-12, rounded down:",
           int(10**12*beta/(1+beta)))
     print("Reciprocal deficit, upper thousandths",int(1000*(1+beta)/beta)+1)
-    ceiling=Q(17081,17082)
+    ceiling=Q(17045,17046)
     require(1/(1+beta)<=ceiling)
     print(json.dumps({"interval":["4000/4671",str(ceiling)]}))
 
