@@ -736,6 +736,8 @@ def local_shell(scale):
             require(atoms[0][0]==10000 and Q(atoms[0][1],W)>=3*(1-Q('.9')**2))
             value=r**3*total(atoms,bounds,Q(1))
             require(value>eps)
+            if i==0:
+                require(radius==371 and j==1 and value>Q('.0299')*r**3)
             best=min(best,value)
             leaves+=1
             lo=hi
@@ -1177,7 +1179,7 @@ def second_layer(price):
 
 
 
-def central_boxes(price2,mn,ax,ppm):
+def central_boxes(price2,mn,ax,sm,ppm):
     # grid size C. z in units rho, nearest end. m distance from the side.
     k=435; n=1174
     right=80*C//100
@@ -1188,6 +1190,7 @@ def central_boxes(price2,mn,ax,ppm):
         m,z,a=lo
         M,Z,A=hi
         z=max(z,173205080*m//C)
+        z=max(z,(2*sm-M)*C//173205081)
         if z>Z:continue
         count+=1
         y=94280904*m//C+a//3
@@ -1210,7 +1213,7 @@ def central_boxes(price2,mn,ax,ppm):
         if net*100>=ppm*W:continue
         require(count<100000)
         stack.extend(halve(lo,hi))
-    print("Face column boxes",count,flush=True)
+    return count
 
 
 def flat_credit(price,y,low,high,costs):
@@ -1226,46 +1229,113 @@ def flat_credit(price,y,low,high,costs):
     return Q(value,10000*W)
 
 
+def corner_boxes(price,more,h,gain):
+    # Shifted center within one scale of x, which projects at depth .066.
+    # Use h as an upper bound on scale in units .001.
+    p=66*C//h
+    low=101*C//1000
+    high=1001*C//1000
+    # Variables height and nearest side distance.
+    stack=[([low,p-C],[high,3*C])]
+    count=0
+    while stack:
+        (a,m),(A,M)=stack.pop()
+        count+=1
+        b=94280904*m//C+a//3
+        B=divup(94280905*M,C)+divup(A,3)
+        # Projected second distance, from weighted sums.
+        m2=m
+        for i in range(1,12):
+            m2=max(m2,(i+1)*p-i*M-isqrt((i*i-i+1)*C*C)-1)
+        c=94280904*m2//C+a//3
+        b=min(b,260*C//100)
+        c=min(c,260*C//100)
+        chord=1+isqrt(max(0,C*C-a*a-m*m)) if a*a+m*m<C*C else 0
+        v=radial(-a,B,75*C//100,True) if a<75*C//100 else 0
+        vs=radial(-a,B,C//4,True) if a<C//4 else 0
+        if all(occupied(pr,A,b,c)-pay*v-small*vs-divup(W*10000*chord,C)>=gain*10*W
+               for pr,pay,small in [(price,20060,1186),(more,21600,1650)]):
+            continue
+        require(count<10000)
+        stack.extend(halve([a,m],[A,M]))
+    print("Corner boxes",h,gain,count)
+
+
+def cap_geometry():
+    # With no shifted vertex within r, the ball of radius .6r
+    # contains no three-plane pieces. Use units of that smaller ball.
+    D=Q(359,1174)
+    d=D*Q(5,3)
+    k=Q(5,3)
+    require(k-d>1 and Q('1.155')**2>Q(4,3))
+    for p in [Q(0),Q(1)]:
+        for w in [2*p/3,Q('1.155')*p]:
+            require(p*p+d*w+d*d<k*k)
+            require(p*p+Q(3,2)*(1-w/2)**2-2*d*(1-w)+d*d<k*k)
+    for a in [Q(0),Q(1)]:
+        for b in [a/3,Q(1)]:
+            for c in [a/3,Q(1)]:
+                g=Q(3,2)*(a*a+b*b+c*c-a*(b+c)+b*c)-2*d*(-a+b+c)+d*d
+                require(g<k*k)
+    # Use the first designated cap row in Section 4.3 after rescaling.
+    require(Q('.0000105')*371<Q('.6')*Q('.019'))
+    require(Q('.304')*Q(173,371)**3>Q('.0299'))
+    require(Q('.10817')*Q(244,371)**3>Q('.0299'))
+
+
 def central_gain(price,more,price2,rho,L,K,eps,t,scale):
-    # Failure to obtain a flat partner over the whole central triangle.
     require(9*94280904**2<8*C*C<9*94280905**2)
     require(9*47140452**2<2*C*C<9*47140453**2)
     require(3*81649658**2<2*C*C<3*81649659**2)
     require(173205080**2<3*C*C and 173205081**2>3*C*C)
     require(eps==Q('.001559') and t==Q('.87') and scale==Q(500,587))
     require(Q('.06')<rho<Q('.0601') and 3*K/L<Q('.00145'))
-    r,h=Q('.0225'),Q('.030')
     inset=Q('.066')
     height=Q('.0000005')
-    slope=Q('.00001')
-    top=height+slope
-    require(inset-t*scale*r>Q('.821')*rho and top+t*scale*r<Q('.279')*rho)
-    require(Q('.9428')*inset/h-1>Q('1.05') and 9*Q('.9428')**2<8)
-    require(1+top/r<Q('1.001') and Q(359,3522)>Q('.101'))
-    require(2*Q('.821')>Q('1.44') and Q(435,1174)*Q('1.59')<Q('.821'))
+    top=height+Q('.00001')
+    D=Q(359,1174)
+    require(9*Q('.9428')**2<8 and D/3>Q('.101'))
     require(Q('.816')*4-Q('.472')>Q('2.68') and Q('.5')/rho>5)
     require(Q('.816')/(2*rho)-Q('.472')*5>Q('2.68'))
-    require(4*scale*r<Q('.816') and h*50000000==1500000 and r*50000000==1125000)
-    D=Q(359,1174)
-    require((1+D)*h<inset)
-    require(Q('1.1')*Q('.816')>scale)
-    require(Q('1.1')**2+D**2-2*Q('1.1')*D*Q('.816')<1)
-    central_boxes(price2,821*C//1000,279*C//1000,14800)
-    require(flat_credit(price2,942,0,279,[(3030,80)])>Q('.0148'))
-    ordinary=flat_credit(price,1050,101,1001,[(20060,75),(1186,25)])
-    longer=flat_credit(more,1050,101,1001,[(21600,75),(1650,25)])
-    require(min(ordinary,longer)>Q('.34'))
-    net=Q('.0148')/Q('1.303')-Q('.00145')
-    require(net>Q('.0099'))
+    require(2*Q('.838')>Q('1.44') and Q(435,1174)*Q('1.59')<Q('.838'))
+    require(Q('.9428')*inset>Q('.038') and (1+D)*Q('.038')<inset)
+    require(1+top/Q('.019')<Q('1.001') and 2*Q('.816')>1)
+    require(Q('.816')>Q('.60') and 2*D*Q('.816')>D**2)
+    require(4*Q('.0156')<Q('.816') and Q('.0156')<Q('.9428')*inset)
+    cap_geometry()
+    def net(micro):
+        return Q(micro,10**6)/Q('1.303')-Q('.00145')
+    require(flat_credit(price2,942,0,261,[(3030,80)])>Q('.046'))
+    require((inset+Q('.05'))*Q('.9428')>Q('1.819')*rho and height<rho/1000)
+    require(flat_credit(price2,1819,0,1,[(3030,80)])>Q('.32'))
     area=Q('.433')*(1-2*Q('1.733')*(inset+Q('.05')))**2
     require(1-2*Q('1.733')*(inset+Q('.05'))>0)
-    prism=L*net*height*area/(Q(88,21)*eps)
-    corner=2*r*Q('.34')*scale**3*(h**3-r**3)
-    local=L*net*(scale*r)**3
-    print("Prism, corner and edge costs, lower trillionths",
-          *[int(x*10**12) for x in (prism,corner,local)])
-    require(min(prism,corner,local)>Q(43800,10**12))
-    return Q(2,5)*Q(43800,10**12)
+    prism=L*net(320000)*height*area/(Q(88,21)*eps)
+    caps={}
+    for j,m,a,sm,g in [(19,908,191,2006,46000),(26,838,261,1936,42500)]:
+        radius=Q(3*j,5000)
+        require(inset-radius>Q(m,1000)*rho and top+radius<Q(a,1000)*rho)
+        require(2*inset-radius>Q(sm,1000)*rho and m>=838 and a<=261 and g<=46000)
+        n=central_boxes(price2,m*C//1000,a*C//1000,sm*C//1000,g)
+        caps[j]=L*net(g)*radius**3*Q('.0299')/eps
+        print("Near-cap boxes and lower gain in trillionths",j,n,int(caps[j]*10**12))
+    bands=[(19,24,1500),(24,26,1480),(26,27,1480),(27,30,1150),(30,32,970),
+           (32,33,870),(33,34,680),(34,35,500),(35,36,330),(36,37,230),(37,38,50)]
+    corner=tail=Q(0)
+    last=19
+    for l,h,g in bands:
+        require(last==l<h<=38 and 50000000%1000==0)
+        last=h
+        corner_boxes(price,more,h,g)
+        inc=Q(3,2)*scale**3*Q(g,1000)*(Q(h,1000)**4-Q(l,1000)**4)
+        corner+=inc
+        if l>=26:
+            tail+=inc
+    cases=[prism,corner,tail+caps[19],caps[26]]
+    print("Prism, corner, mixed and large ball, lower trillionths",
+          *[int(x*10**12) for x in cases])
+    require(min(cases)>Q(141,10**8))
+    return Q(2,5)*Q(141,10**8)
 
 
 def fan_check():
@@ -1502,7 +1572,7 @@ def packing():
     print("Packing deficit in units of 1e-12, rounded down:",
           int(10**12*beta/(1+beta)))
     print("Reciprocal deficit, upper thousandths",int(1000*(1+beta)/beta)+1)
-    ceiling=Q(17164,17165)
+    ceiling=Q(17150,17151)
     require(1/(1+beta)<=ceiling)
     print(json.dumps({"interval":["4000/4671",str(ceiling)]}))
 

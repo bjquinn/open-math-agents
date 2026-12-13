@@ -3,12 +3,14 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{17164}{17165}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{17150}{17151}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/17165$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/17151$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Sections 5.10 and 5.11 now use whole faces in addition to edge measurements. A central triangle can be spanned by one nearly parallel neighbor, but five successive reciprocal matches are impossible. Each failed face has a cost even when a nearby vertex prevents a local ball measurement. This strengthens the proposed unrestricted empty fraction from $1/17166$ to $1/17165$. The geometry still requires mathematical review.
+**Update.** Section 5.12 strengthens the payment for a failed face. If an edge projects above the interior of the face, two sizes of ball give a choice between an estimate using the nearby plane and savings from the vertex tests. The resulting unrestricted empty fraction improves from $1/17165$ to $1/17151$. There is no assumption on the distribution of orientations.
+
+**Face matching.** Sections 5.10 and 5.11 use whole faces in addition to edge measurements. A central triangle can be spanned by one nearly parallel neighbor, but five successive reciprocal matches are impossible. Each failed face has a cost even when a nearby vertex prevents a local ball measurement. This strengthens the proposed unrestricted empty fraction from $1/17166$ to $1/17165$. The geometry still requires mathematical review.
 
 **Previous overlap improvement.** Sections 5.7 and 5.8 use the area left over from one sphere test when estimating the error of another. This improves the unrestricted proposed empty fraction from $1/17173$ to $1/17166$. The estimate requires no frequency assumption about local configurations.
 
@@ -1185,6 +1187,8 @@ $$
 
 ### 5.11. Paying for a failed face
 
+Section 5.12 uses the accounting through (15), the prism and edge alternatives, and the method of bounding the reserve below. The numerical example (16) through (18) is the [earlier calculation](https://github.com/bjquinn/open-math-agents/blob/f3f42bc480ab960d03a9988c5761368f1b3314dc/evidence/physics/regular-tetrahedra-packing-density-upper-bound/bjquinn-1/run.py). The current verifier checks the stronger replacement in Section 5.12. Only that replacement enters the final endpoint.
+
 We keep two sets of nonnegative remainders in the previous argument. Use units in which the common prefactor $P=(4\pi/3)\varepsilon$ is removed from contributions to $S_0+JS_2$. Write $A_{\rm add}$ for the total added over the finite family.
 
 * For each level $j$, shifted vertex and other body, let $Q_i$ denote the weighted average with weights $1-z_j,z_j$ of the two single-body remainders in tests I and IA. In test I include the allowance of (6). The nonnegative quantity $2r_j Q_i\Delta_j$ may be added. Indeed it reduces the upper bound on deleted length from that shifted vertex before taking the sum over the levels. The mixtures and the larger payments for the two volume errors are unchanged. Only the first family uses this saving.
@@ -1229,7 +1233,7 @@ $$
  [(z_0-c)/(1-\kappa^2),(z_1+c)/(1-\kappa^2)],\qquad
  [2.10,\infty).
 $$
-Cap the length by $2b$. This follows as in Section 5.9 by completing the square. The check uses 221 candidate boxes, splitting any unresolved box on a longest side.
+Cap the length by $2b$. This follows as in Section 5.9 by completing the square. The earlier check used 221 candidate boxes, splitting any unresolved box on a longest side.
 
 For $m\ge1$ and for the shifted vertex test below the function **flat_credit** uses a common rule. In the local units of the relevant test, divide the nonnegative depth parameter of the first margin into intervals $[j/1000,(j+1)/1000]$. Use the more negative first margin and the stated lower bounds on the next two for the sphere cost. The fourth is beyond the largest test sphere as its margin is largest and the first is nonpositive. Bound each volume from above by the single cap at the less negative first margin.
 
@@ -1270,8 +1274,124 @@ Only one ball or prism per failed face can use the integral of $Z_i$ on that fac
 
 The minimum of (16), (17), (18) is greater than $43800/10^{12}$. Equations (14) and (15) permit increasing $S_0+JS_2$ by $(2/5)(43800/10^{12})$. The resulting empty fraction exceeds $1/17165$. For arbitrary packings use the finite-family argument of Section 5.8 with the small dilation at the start of Section 5.10. For a family meeting a ball of radius $A$, take its center as the dilation origin. The enlarged comparison radius is at most $(1+\delta)(A+1)+1+r'$. First let $\delta$ tend to zero and then $A$ tend to infinity. Thus the conclusion holds for the supremum over arbitrary orientations and translations.
 
+### 5.12. Two sizes of ball above a face
+
+We now **replace** the payment $43800/10^{12}$ at the end of Section 5.11. The new minimum per failed face is $141/10^8$ in the same units. The matching condition, the number of failures and (15) stay the same. Only one failed face is being examined until the final summation.
+
+Use the same empty prism alternative. If the prism is empty, the projected margins are at least $.116$ and the height is at most $.0000005$. In units of $\rho$ the other three margins are at least $1.819$ and the height is below $.001$. Here **flat_credit** gives $D_i>.32$, with no length or vertex bonus. Thus use (16) with
+$$
+ Z(.32),\qquad Z(v)=v/1.303-.00145
+$$
+instead of $Z_*$. The resulting payment exceeds $1.81817\cdot10^{-6}$.
+
+Otherwise take $x$ on another body's edge exactly as in Section 5.11. Its height is at most $.0000105$ and its foot lies in $F_u$. Use the two scales $r=.019,.026$. Call a scale clear if every shifted vertex at that scale is at distance strictly greater than $r$ from $x$. By nesting, clearance at a larger scale implies clearance at a smaller one.
+
+#### A clear scale gives a cap and a wedge
+
+For a clear scale use the ball of radius $R=.6r$ about $x$. We claim that at least **.0299 of this ball** is empty. This claim concerns the volume fraction inside this particular ball.
+
+The owner of the selected edge supplies a centered wedge. The distance to either edge endpoint exceeds $r$, by the quadratic in Section 5.11 with $0\le s/r\le1$, and the two other planes are farther than $.816r$. The original body $i$ supplies a cap because all its other inward margins exceed $\sqrt{8/9}\,u>R$. The cap's plane distance in units $R$ is at most $.0000105/(.6\cdot.019)<1/371$.
+
+There are no three-plane pieces in this ball. To see this, apply the geometry of Section 4.1 in units $R$ with
+$$
+ d=5D/3,\qquad k=5/3,\qquad D=359/1174 .
+$$
+The shifted distance condition is $G>k^2$ with these parameters. The fourth plane can be ignored as $4R<.816$. If three planes cut, then with the notation there we have $0\le a<1$ and $c<1$. A tip would have entry distance greater than $k-d>1$. For a nearest edge, (4) is bounded by its two endpoint values in $Z$. At $p=0,1$ and $w=2p/3,1.155p$ both
+$$
+ p^2+dw+d^2,\qquad p^2+\tfrac32(1-w/2)^2-2d(1-w)+d^2
+$$
+are less than $k^2$, ruling out this case by convexity. For a nearest face use $a/3\le b,c\le1$. The eight endpoint choices $a=0,1$ and $b,c\in\{a/3,1\}$ give $G<k^2$. The function **cap_geometry** checks the inequalities.
+
+Apply the **first row** of the designated-cap tests in Section 4.3 with the present ball as the entire test ball. Here are the rank requirements so that this use is independent of any assumption of low void in a larger ball. Set aside the designated cap. If the claim fails, the first and second remaining neighbors must enter before distances $173/371$ and $244/371$ in units $R$. Otherwise the two-piece or three-piece bound gives at least
+$$
+ .304(173/371)^3>.0299\quad\text{or}\quad .10817(244/371)^3>.0299 .
+$$
+The four subintervals of that row cover the possible second entry distances. The cap interval starts at zero and the checker rounds $1/371$ up to $.003$. The $J'$ estimate including all extra pieces is exactly the same. The verifier checks all four lower bounds against $.0299$ by multiplying both sides by the same volume scale. This proves the claim.
+
+#### A stronger reserve in the clear ball
+
+Use the projected side distances in the plane of $F$. Any two of their inward gradients have dot product $-1/2$, so their sum has norm one. A displacement of length at most $R$ can reduce their sum by at most $R$. Hence throughout the ball each distance is at least $u-R$, and each pair has sum at least $2u-R$. Every void point is on the outside of $F$ and is within the neighborhood $\Omega$.
+
+In the units of the face calculation in Section 5.11 use the following bounds. The third column bounds the height above the face, and $s_0$ bounds the sum of any two side distances from below.
+
+| $r$ | Lower bound on $m$ | Upper height | $s_0$ | Lower bound on $D_i$ |
+|---:|---:|---:|---:|---:|
+| .019 | .908 | .191 | 2.006 | .046 |
+| .026 | .838 | .261 | 1.936 | .0425 |
+
+For $m<1$, the two nearest side distances are $m$ and $(\sqrt3 z-m)/2$. Thus $\sqrt3 z\ge2s_0-m$. In **central_boxes** add the lower bound $(2s_0-M)/1.73205081$ on $z$, where $M$ is the box upper bound on $m$. Truncation to $z=4$ still respects the bound. The other estimates of Section 5.11 are unchanged. For $m\ge1$ use **flat_credit** with height at most $.261$ and margins at least $.942$. This gives the last column. If the row gives $D_i\ge v$, (15) permits a payment
+$$
+ H(r)=L Z(v)(.6r)^3\,\frac{.0299}{\varepsilon}. \tag{19}
+$$
+We use this payment at just one clear scale.
+
+#### An obstructed scale saves deleted length
+
+When a scale $r$ is not clear, choose a shifted vertex within $r$ of $x$. It cannot belong to body $i$ since $(1+D)\cdot.038<u$. For every level with $r<r_j\le .038$ use the same vertex at that level. Its shifted center is within $r_j$ of $x$. Work in units $r_j$ about that center.
+
+Use $-a$ for the margin of $F$ and $m\le m_2\le m_3$ for the projected side distances of the center in those units. The projected foot stays inside $F$ as $r_j<u$. The three other inward margins are positive even before using the sign of the first one, since $\sqrt{8/9}\,u>.038$. Thus the shifted center is normally outside $F$. Its distance to body $i$ is its height, and separation of its inscribed ball gives
+$$
+ .101<D/3\le a\le 1+.0000105/.019<1.001 .
+$$
+The next two inward margins are $b=\sqrt{8/9}\,m+a/3$ and $c=\sqrt{8/9}\,m_2+a/3$. The largest margin is beyond both tests' spheres.
+
+For the range $r_j\le h/1000$ write $p=66/h$. Since the projected displacement from the foot of $x$ has length at most one, we have
+$$
+ m\ge p-1,\qquad
+ m_2\ge (l+1)p-lm-\sqrt{l^2-l+1}\qquad(1\le l\le11). \tag{20}
+$$
+Indeed, use $l$ times the gradient belonging to $m$ plus the gradient belonging to $m_2$. The square of the norm of this sum is $l^2-l+1$ by the dot product above. The foot of $x$ has distance at least $p$ from both sides. This reasoning also holds at a tie.
+
+In either test at most one edge contributes by Section 5.3. Edges outside $F$ have normal depth at least $2\sqrt{2/3}>1$ on their trimmed portions. For an edge in $F$ the half chord is at most
+$$
+ \sqrt{\max(0,1-a^2-m^2)}.
+$$
+Use this upper bound for $w/2$. Use the first two constraints alone for the two volume costs, and all three retained constraints for the sphere terms. The table gives a **common lower bound** for the remainder in each of tests I and IA, ignoring any broad face bonus. It thus bounds the weighted average $Q_i$.
+
+| $1000 r_j$ in | $Q_i$ at least |
+|---:|---:|
+| $(19,24]$ | 1.500 |
+| $(24,27]$ | 1.480 |
+| $(27,30]$ | 1.150 |
+| $(30,32]$ | .970 |
+| $(32,33]$ | .870 |
+| $(33,34]$ | .680 |
+| $(34,35]$ | .500 |
+| $(35,36]$ | .330 |
+| $(36,37]$ | .230 |
+| $(37,38]$ | .050 |
+
+In **corner_boxes**, subdivide $[.101,1.001]\times[p-1,3]$ for $a,m$. Values $m>3$ may be represented by $3$ since the last two margins are then beyond every sphere, neither volume needs the second constraint, and the length vanishes. For a box use its upper $m$ in (20), rounding $p$ down and the root up. Take the maximum with the lower $m$. This gives a lower bound for $m_2$. The sphere estimate uses the upper $a$ and lower $b,c$. The volumes use lower $a$ and upper $b$. The half chord uses lower $a,m$. As elsewhere the verifier splits unresolved boxes and stops with an error if a required lower bound cannot be certified. The row containing 26 is split there for summation.
+
+For a row of scale interval $(l,h]$ in actual lengths, with credit $g$, summing the savings of Section 5.11 gives at least
+$$
+ \sum_{l<r_j\le h} 2g r_j\Delta_j
+ \ \ge\ 2g\sigma^3\int_l^h s\,3s^2\,ds
+ \ =\ \tfrac32 g\sigma^3(h^4-l^4).
+$$
+The endpoints are grid levels, $\Delta_j=\sigma^3(r_j^3-r_{j-1}^3)$, and $r_j$ is the right endpoint. Denote the total of these lower bounds on $(r,.038]$ by $B(r)$.
+
+#### Accounting and endpoint
+
+Use exactly one of the following cases per failed face. The last column rounds down in units of $10^{-12}$ in the sum in (15).
+
+| Alternative | Payment | Lower bound in trillionths |
+|---|---|---:|
+| Empty prism | Revised (16) | 1,818,176 |
+| Obstructed at .019 | $B(.019)$ | 1,453,306 |
+| Clear at .019 and obstructed at .026 | $H(.019)+B(.026)$ | 1,606,010 |
+| Clear at .026 | $H(.026)$ | 1,426,353 |
+
+The mixed alternative uses two different terms of (15). The first uses the integral of $Z_i$ only once, and the other uses only the deleted-length remainders. Even on the same face the two need no spatial separation. For a fixed body, every integral uses a region with exactly one nonpositive margin. Likewise each chosen shifted vertex at each level can pay for only one face of that body, since only the margin belonging to that face is nonpositive. Different bodies have separate summands. Thus no term is spent twice.
+
+By (14) and (15), the increase over $S_0+JS_2$ is at least
+$$
+ \frac25\frac{141}{10^8}=0.000000564 .
+$$
+Using the same finite-family and limit argument gives an empty fraction greater than $1/17151$ for the unrestricted problem.
+
 ## 6. Reproduction and rounding
 
-I selected the test measures by floating-point numerical optimization. The verifier checks the three-piece comparison on intervals of two line distances and a face offset. It takes the measures as rational witnesses and checks the two-variable inequalities over the entire threshold regions. It then checks the derivative estimates, the five radii, the ray bounds for tips, the joint entry ranges of the early neighbors, the joint surface and volume inequality, the three-plane cases, the box checks including the extra end bands, the owner’s two shell sums, the sum over all trimming levels, the cost of active corners, the two alternatives for the convolution error, the combined cost of both measurements, the numerical bounds for the five transitions, the face reserves and the final ratio. In addition to the arctangent calculation of Section 3.5, I use alternating series for Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$ and cosine for the dihedral angle. Square roots are bounded by integer square roots or by squaring nonnegative bounds. The upper endpoint is rounded outward.
+I selected the test measures by floating-point numerical optimization. The verifier checks the three-piece comparison on intervals of two line distances and a face offset. It takes the measures as rational witnesses and checks the two-variable inequalities over the entire threshold regions. It then checks the derivative estimates, the five radii, the ray bounds for tips, the joint entry ranges of the early neighbors, the joint surface and volume inequality, the three-plane cases, the box checks including the extra end bands, the owner’s two shell sums, the sum over all trimming levels, the cost of active corners, the two alternatives for the convolution error, the combined cost of both measurements, the numerical bounds for the five transitions, the face reserves, the two cap scales, the projected margin constraints and the final ratio. In addition to the arctangent calculation of Section 3.5, I use alternating series for Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$ and cosine for the dihedral angle. Square roots are bounded by integer square roots or by squaring nonnegative bounds. The upper endpoint is rounded outward.
 
 The program checks the arithmetic. The continuum arguments, geometry and passage to arbitrary packings require mathematical review.
