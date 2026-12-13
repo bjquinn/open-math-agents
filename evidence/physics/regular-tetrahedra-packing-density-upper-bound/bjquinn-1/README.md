@@ -3,12 +3,14 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{17146}{17147}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{17144}{17145}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/17147$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/17145$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Section 5.13 uses the positions of two points on the same edge. When a corner forces a small ball at a third point, the two larger measurements cannot both contribute at the same location in the outer part of a chord. Counting that loss allows a higher weight at small radii. This improves the proposed unrestricted empty fraction from $1/17151$ to $1/17147$. The arithmetic checks support the argument. Independent review of the geometry is still needed.
+**Update.** Section 5.14 uses the lower cost of deleting edge length once the end band disappears. At earlier levels it also counts the decrease in band length when weighting the shorter measurements. This increases the proposed minimum empty fraction from $1/17147$ to $1/17145$. The arithmetic checks support the calculation. Independent mathematical review is still needed.
+
+**Previous update.** Section 5.13 uses the positions of two points on the same edge. When a corner forces a small ball at a third point, the two larger measurements cannot both contribute at the same location in the outer part of a chord. Counting that loss allows a higher weight at small radii. This improves the proposed unrestricted empty fraction from $1/17151$ to $1/17147$. The arithmetic checks support the argument. Independent review of the geometry is still needed.
 
 **Two scales over a face.** Section 5.12 strengthens the payment for a failed face. If an edge projects above the interior of the face, two sizes of ball give a choice between an estimate using the nearby plane and savings from the vertex tests. The resulting unrestricted empty fraction improves from $1/17165$ to $1/17151$. There is no assumption on the distribution of orientations.
 
@@ -1474,8 +1476,49 @@ $$
 $$
 The end term vanishes since the cubic weights agree at $n$. The checker evaluates both sums using the square of a triangular number. This is an increase in the quantity on the left of (15) **inside** the common factor $NP$. The resulting empty fraction exceeds $1/17147$ by the same finite-family and limiting argument. No assumption about a contact frequency has been made.
 
+### 5.14. When the end band disappears
+
+Two savings in the first measurement sharpen the preceding bound. One concerns the cost of a shifted vertex after the band is gone. The other concerns the slope of the length bound while the band is shrinking. The positions of the balls, the second measurement and the overlap estimates are unchanged.
+
+Use $d=50000000$, $r_j=j/d$, $\sigma=500/587$ and the weights $T_j$ of Section 5.13. The four cutoffs needed here are
+$$
+ i_0=1627359,\qquad i_a=1830779,\qquad i_b=2386015,\qquad i_1=2801192.
+$$
+Here $i_0,i_1$ are the last indices with $2.25r_j\le a_*,m_*$, respectively, and $i_a,i_b$ are the last indices with $2r_j\le a_*,b_*$, respectively. Thus
+$$
+ .038d < i_a < k_1 < k_2 < i_b < i_1 .
+$$
+Write $M(s)=s^4-(s(s-1)/2)^2$ and $B_3(s)=(s(s+1)/2)^2$. Their successive differences are $s(s^3-(s-1)^3)$ and $s^3$.
+
+**After the band has gone.** On the $415177$ levels $i_b<j\le i_1$, the physical trim $2r_j$ exceeds $b_*$. No positive band length survives even before deleting the vertex balls. The main interval starts at $m_*\ge 2.25r_j$. At every shifted vertex the whole weighted deletion is therefore bounded by the ordinary deletion in test IA. We can use $z_j=1$ here in place of $3/4$ in Section 5.5. Both volume errors there are already paid at their larger rates at every level.
+
+The resulting addition to the lower bound on surviving length per body is $2r_j(A_0-A_1)$, since the mixture changes by $1/4$ and there are four vertices per body. The weights on these levels are precisely the original cubic increments. The increase inside the common factor $NP$ of (15) is
+$$
+ \left(\frac{\sigma}{d}\right)^3
+ \frac{2(A_0-A_1)}{d}
+ \big(M(i_1)-M(i_b)\big) > \frac{69320}{10^{12}} .
+$$
+The improved lower envelope need not be monotone at the switch. Apply this addition directly to the sum with nonnegative weights $T_j-T_{j-1}$. All successive differences in the proof of Section 5.13 still use the original envelope and only indices through $k_2$.
+
+**While the band shrinks.** On $i_a<j\le k_1$ the term for the band in $\ell'_j$ is exactly $3(b_*-2r_j)$. The same formula holds at $j+1$ since $k_1+1\le k_2<i_b$. The decrease per level supplied by this term is $6/d$, in addition to the $8A_1/d$ used in Section 5.13.
+
+In detail, let $D_j=T_j-R_j^3\ge0$. Because $D_0=D_{k_2}=0$, the change of weights applied to the original lower envelope contributes
+$$
+ \sum_{j=1}^{k_2}(D_j-D_{j-1})\ell'_j
+ =\sum_{j=1}^{k_2-1}D_j(\ell'_j-\ell'_{j+1}).
+$$
+On the indicated range $D_j=(\mu-1)(\sigma j/d)^3$. The extra term from the band alone is therefore
+$$
+ \left(\frac{\sigma}{d}\right)^3
+ \frac{6(\mu-1)}{d}\big(B_3(k_1)-B_3(i_a)\big)
+ >\frac{8500}{10^{12}} .
+$$
+This accounts only for the increase over the old slope estimate. The original band sum remains in the calculation exactly once.
+
+Both changes are above the levels used by the failed-face payments in Section 5.12. Neither increases the vertex rates, the measurement weights or the convolution error of Section 5.13. With these two additions the same finite-family estimate and limit argument give an empty fraction greater than $1/17145$ for arbitrary orientations and translations.
+
 ## 6. Reproduction and rounding
 
-I selected the test measures by floating-point numerical optimization. The verifier checks the three-piece comparison on intervals of two line distances and a face offset. It takes the measures as rational witnesses and checks the two-variable inequalities over the entire threshold regions. It then checks the derivative estimates, the five radii, the ray bounds for tips, the joint entry ranges of the early neighbors, the joint surface and volume inequality, the three-plane cases, the box checks including the extra end bands, the owner’s two shell sums, the sum over all trimming levels, the cost of active corners, the two alternatives for the convolution error, the combined cost of both measurements, the numerical bounds for the five transitions, the face reserves, the two cap scales, the projected margin constraints, the loss for opposite chord positions, the two endpoint length bounds, the revised level sum and the final ratio. In addition to the arctangent calculation of Section 3.5, I use alternating series for Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$ and cosine for the dihedral angle. Square roots are bounded by integer square roots or by squaring nonnegative bounds. The upper endpoint is rounded outward.
+I selected the test measures by floating-point numerical optimization. The verifier checks the three-piece comparison on intervals of two line distances and a face offset. It takes the measures as rational witnesses and checks the two-variable inequalities over the entire threshold regions. It then checks the derivative estimates, the five radii, the ray bounds for tips, the joint entry ranges of the early neighbors, the joint surface and volume inequality, the three-plane cases, the box checks including the extra end bands, the owner’s two shell sums, the sum over all trimming levels, the cost of active corners, the two alternatives for the convolution error, the combined cost of both measurements, the numerical bounds for the five transitions, the face reserves, the two cap scales, the projected margin constraints, the loss for opposite chord positions, the two endpoint length bounds, the revised level sum, both band corrections and the final ratio. In addition to the arctangent calculation of Section 3.5, I use alternating series for Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$ and cosine for the dihedral angle. Square roots are bounded by integer square roots or by squaring nonnegative bounds. The upper endpoint is rounded outward.
 
 The program checks the arithmetic. The continuum arguments, geometry and passage to arbitrary packings require mathematical review.

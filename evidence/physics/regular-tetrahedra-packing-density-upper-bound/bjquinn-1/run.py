@@ -1486,6 +1486,16 @@ def opposed_chords(price,scale,t,rmax,rho,eps,L,lam2,penalty,cost,A0,A1,last,den
     gain=area*(scale/den)**3*8*A1/den
     require(gain>Q(153800,10**12))
     print("Short radius increments, lower trillionths",int(10**12*gain))
+    # Above the lower band endpoint the surviving-length envelope drops
+    # an extra 6/den per level. Stop before the plateau in T.
+    ia=int(a*den/2)
+    require(k2*2<=b*den and k2<=trim*den/Q('2.25'))
+    require(ia==1830779 and ia<k1<k2)
+    first=ia*(ia+1)//2
+    band=(alpha-1)*(n*n-first*first)*(scale/den)**3*6/den
+    require(band>Q(8500,10**12))
+    print("Band slope gain, lower trillionths",int(band*10**12))
+    gain+=band
     return gain
 
 
@@ -1605,6 +1615,13 @@ def packing():
     require(gain>0)
     print("Long trim indices and gain, lower trillionths",u,v,int(gain*10**12))
     total+=gain
+    # The band is completely gone above j. The long trim still includes
+    # all the main length through v. Use the cheaper test by itself.
+    require(u<i<j<v and j==2386015 and v==2801192)
+    rebate=(scale/den)**3*2*(A0-A1)/den*(moment(v)-moment(j))
+    require(rebate>Q(69320,10**12))
+    print("Inactive band levels and gain, lower trillionths",v-j,int(rebate*10**12))
+    total+=rebate
     print("Trim crossing and level count",split,last)
     print("Survival sum, lower trillionths",int(total*10**12))
     # An active vertex reserves extra area in test II.
@@ -1679,7 +1696,7 @@ def packing():
     print("Packing deficit in units of 1e-12, rounded down:",
           int(10**12*beta/(1+beta)))
     print("Reciprocal deficit, upper thousandths",int(1000*(1+beta)/beta)+1)
-    ceiling=Q(17146,17147)
+    ceiling=Q(17144,17145)
     require(1/(1+beta)<=ceiling)
     print(json.dumps({"interval":["4000/4671",str(ceiling)]}))
 
