@@ -921,7 +921,9 @@ def other_bodies(price,h,pay,extra=0,small=0,broad=0):
     print('Nonedge checks',count,flush=True)
 
 
-def affected_edges(price,h,mt,pay,credit,extra=0,small=0,broad=0):
+def affected_edges(price,h,mt,pay,credit,extra=0,small=0,broad=0,whole=False):
+    if whole:
+        require((pay,credit,small,broad,extra,mt)==(21600,10010,1650,0,0,225*C//100))
     H=price[-1][0]
     stack=[([-C,-C,0],[0,C,2*C])]
     count=0
@@ -951,12 +953,21 @@ def affected_edges(price,h,mt,pay,credit,extra=0,small=0,broad=0):
         need=pay*v+divup(credit*W*L,2*C)
         if broad and -x<=11*C//100 and y>=215*C//1000:
             need-=broad*W
-        if small and X>-C//4:
-            need+=small*radial(X,Y,C//4,True)
+        vs=radial(X,Y,C//4,True) if small and X>-C//4 else 0
+        need+=small*vs
         if extra and Z<=144*C//100:
             need+=extra*W
-        if occupied(price,-x,y,q)>=need:
-            continue
+        slack=occupied(price,-x,y,q)-need
+        if slack>=0:
+            if not whole:
+                continue
+            # The upper endpoints for w and V_s minimize the full
+            # high expression, including the negative terms in slack.
+            if 20*slack+930*vs+10000*W*L//(2*C)>=10000*W:
+                continue
+            wide=(-x<=122*C//1000 and y>=275*C//1000)
+            if 20*slack+(6250*W if wide else 0)>=divup(10000*W*L,2*C):
+                continue
         require(count<=850000)
         if q>=H:
             stack.extend([(l+[w],u+[L]) for l,u in halve([x,y],[X,Y])])
@@ -1580,7 +1591,7 @@ def packing():
     high,inner=21600,1650
     require(0<pay<=high and 0<small<=inner)
     other_bodies(more,75*C//100,high,small=inner)
-    affected_edges(more,75*C//100,225*C//100,high,10010,small=inner)
+    affected_edges(more,75*C//100,225*C//100,high,10010,small=inner,whole=True)
     A1=(numerator(more,high)-inner*(1-vsmall))/10000
     require(0<A1<A0)
     print("Long trim cost, upper billionths",int(A1*10**9)+1)
@@ -1637,6 +1648,36 @@ def packing():
     require(saving>Q(614220,10**12))
     print("Vertex price saving in trillionths",int(saving*10**12))
     total+=saving
+    # Count the bodies that satisfy the second alternative, as an integer.
+    foot=Q(359,3522)
+    require(3*foot**2<Q('.275')**2)
+    require(Q('.122')**2<3*foot**2*Q('.692')**2)
+    require(Q('.721')**2+Q('.692')**2<1)
+    require((2*Q('1.414')*Q('.721')-Q('.692'))/3>Q(122,275))
+    require(cut==Q('2.25') and cut*Q('.816')-1>Q('.75'))
+    smallRad=Q(1,4)
+    require(3*(smallRad-foot)**2*(2*smallRad+foot)<4*Q('.634')*smallRad**3)
+    gainRate=Q('.00539')
+    g1=Q('1.001')
+    adjusted=A1/g1-gainRate
+    increase=Q('1.052')
+    require((20*A1+Q('4.625'))/(20*g1+1)<adjusted)
+    require((20*A1-5+Q('.093')*Q('.634'))/(20*g1-1)<adjusted)
+    require(20/(20*g1-1)<increase)
+    # Only for the larger levels. For both types of void, test I
+    # needs less than 93% of the old bound on the cost per level.
+    ordinary=Q('.93')
+    require(pay<=ordinary*high and small<=ordinary*inner)
+    mix=(ordinary+3*increase)/4
+    weighted=(mix*(Q(k2,k1)**3*(k1-k0)+j-k2)+increase*(v-j)+ordinary*(last-v))
+    require(weighted<last-k0)
+    # Thus even the uniform estimate of Sec. 5.6 suffices above k0.
+    whole=8*(scale/den)**3/den*gainRate*(
+        Q(3,4)*(Q(k2,k1)**3*(moment(k1)-moment(k0))+moment(j)-moment(k2))+
+        moment(v)-moment(j))
+    require(whole>Q(138000,10**12))
+    print("Whole count gain in trillionths",int(whole*10**12))
+    total+=whole
     print("Trim crossing and level count",split,last)
     print("Survival sum, lower trillionths",int(total*10**12))
     # An active vertex reserves extra area in test II.
@@ -1711,7 +1752,7 @@ def packing():
     print("Packing deficit in units of 1e-12, rounded down:",
           int(10**12*beta/(1+beta)))
     print("Reciprocal deficit, upper thousandths",int(1000*(1+beta)/beta)+1)
-    ceiling=Q(17128,17129)
+    ceiling=Q(17125,17126)
     require(1/(1+beta)<=ceiling)
     print(json.dumps({"interval":["4000/4671",str(ceiling)]}))
 

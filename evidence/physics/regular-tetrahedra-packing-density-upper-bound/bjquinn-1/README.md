@@ -3,12 +3,14 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{17128}{17129}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{17125}{17126}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/17129$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/17126$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Section 5.15 uses a closer lower bound on the distance to a tetrahedron's end plane in two of the sphere tests. This decreases the estimated edge length interrupted by nearby corners, improving the proposed minimum empty fraction from $1/17145$ to $1/17129$. The interval calculations still require independent review of the underlying geometry.
+**Update.** Section 5.16 uses the integer number of neighbors in one of two length classes around a shifted vertex. It gives a stronger estimate for their combined length. The resulting minimum empty fraction improves from $1/17129$ to $1/17126$ for unrestricted packings. The geometric argument and the correspondence of the interval computation with the geometric bounds still need independent review.
+
+**Previous calculation.** Section 5.15 uses a closer lower bound on the distance to a tetrahedron's end plane in two of the sphere tests. This decreases the estimated edge length interrupted by nearby corners, improving the proposed minimum empty fraction from $1/17145$ to $1/17129$. The interval calculations still require independent review of the underlying geometry.
 
 **End bands.** Section 5.14 uses the lower cost of deleting edge length once the end band disappears. At earlier levels it also counts the decrease in band length when weighting the shorter measurements. This increases the proposed minimum empty fraction from $1/17147$ to $1/17145$. The arithmetic checks support the calculation. Independent mathematical review is still needed.
 
@@ -1534,7 +1536,7 @@ With this choice the check of (6) succeeds with the following coefficients in fr
 | Test | Trim | Coefficient | Boxes with possible edge length |
 |---|---|---|---|
 | I | 2 | 1.0008 | 313,198 |
-| IA | 2.25 | 1.0010 | 354,575 |
+| IA | 2.25 | 1.0010 | 617,639 including the extra tests of Section 5.16 |
 
 The complete sphere combinations, both volume coefficients and the allowance for at most one broad body are unchanged. The verifier uses integer coefficients 10008 and 10010 in units of $1/10000$. The cases with $w=0$ still use Section 5.4. In particular the stronger tests imply both original inequalities with coefficient one.
 
@@ -1563,8 +1565,64 @@ $$
 $$
 The order of these levels is checked explicitly. The correction in Section 5.14 first switches the mixture **at the original prices**. Here the change is from those prices to the new ones on the resulting schedule. No step uses a monotonicity assertion on the revised lower envelope. This changes neither the surviving points nor the factors multiplying the measured void. In particular it requires no increase in the cost of a vertex near a void point. The same finite-family argument and passage to the limit now yield an unrestricted empty fraction greater than $1/17129$.
 
+### 5.16. Counting the neighbors at one vertex
+
+The near equality cases of test IA split into two classes. Most of the bodies with small remainder contribute either little length or nearly the maximum length, which is two in local units. The number in the second class is an integer. We can therefore strengthen the bound on their combined length.
+
+**One possible exception.** Work at a shifted vertex in test IA. Call a body wide for this argument if a face has threshold $-a$ with $0\le a\le.122$ and the other thresholds are all at least $.275$. This definition is separate from the broad-face test in Section 5.1. There is at most one wide body by the same spherical cap argument. Indeed, set $d_0=359/3522$, $r_0=\sqrt3\,d_0$, $\alpha=\arccos(1/\sqrt3)$, $\beta=\arccos(.122/r_0)$ and $\gamma=\arccos(.122/.275)$. We have $r_0<.275$, $\cos\beta<.692$, $\sin\beta>.721$ and
+$$
+ \cos(2\alpha-\beta)=(2\sqrt2\sin\beta-\cos\beta)/3>.122/.275 .
+$$
+Two such cap centers would have angular distance at most $4\alpha-2\beta<2\gamma$ by the owner constraint on the sphere of radius $r_0$, but at least $2\gamma$ by disjointness on the sphere of radius $.275$.
+
+**Two alternatives for each other body.** Write $s=w'/2$, so $0\le s\le1$, and set
+$$
+ q_e=F^{\rm IA}-2.16V-.165V_s-1.001s .
+$$
+Section 5.15 gives $q_e\ge0$. With $b=1$ for a wide body and $b=0$ otherwise, at least one of the following holds.
+$$
+\begin{aligned}
+ \text{Low}\qquad &s\le20q_e+.625b ,\\
+ \text{High}\qquad &1\le s+.093V_s+20q_e .
+\end{aligned}
+$$
+When $w'=0$ use Low. Otherwise the strengthened subdivision of Section 5.3 checks the two alternatives on 617,639 boxes including subdivisions. The end planes have threshold at least $.816(2.25)-1>.75$, so $-x\le.122$ and $y\ge.275$ suffice for the exceptional allowance when verified on the whole box. As in Section 5.15 the check requires a nonnegative lower bound for $q_e$ before using either alternative.
+
+For Low use the upper bound on $s$ and lower bound on $q_e$. For High insert the **same upper bounds** on $s,V_s$ everywhere in the right side, including their appearances inside $q_e$. This is valid because their combined coefficients $1-20(1.001)$ and $.093-20(.165)$ are negative. The weighted sphere fraction is bounded below and $V$ above as before. The integer evaluation rounds the subtracted length cost up and the added length down.
+
+**Summing.** Choose one valid alternative for each body and let $m$ count the High choices. Write $S=\sum s$ and $Q_e=\sum q_e$, summing over all bodies other than the owner. Their $V_s$ sum to less than $.634$ because they lie outside the owner within that ball. The three caps outside its incident planes have total fraction
+$$
+ \frac{3(.25-d_0)^2(.50+d_0)}{4(.25)^3}<.634 .
+$$
+The Low choices together contribute at most $20Q_e+.625$ to $S$. The High choices each contribute at most one. The same nonnegativity and the High inequality give
+$$
+ S\le m+.625+20Q_e,\qquad
+ m\le S+.093(.634)+20Q_e .
+$$
+As before, $g_1 S+Q_e\le A_1+B'_j(v)$ with $g_1=1.001$. If $m\le4$ use the first inequality and if $m\ge5$ use the second. Thus, writing $B=B'_j(v)$,
+$$
+ S\le\max\left\{\frac{20(A_1+B)+4.625}{20g_1+1},
+ \frac{20(A_1+B)-5+.093(.634)}{20g_1-1}\right\}
+ \le \frac{A_1}{g_1}-.00539+1.052B .
+$$
+The program checks the two constants and the larger slope. These are bounds on normalized lengths, so the physical length is at most $2r_j$ times this expression.
+
+**Paying for the increased volume coefficient.** Change the first family only above $k_0$, preserving the earlier payments in Section 5.12. Test I on its own needs at most $.93B'_j(v)$ for the volume terms since $2.006\le.93(2.16)$ and $.1186\le.93(.165)$. For the mixed levels use $c=(.93+3(1.052))/4$. The upper bounds for the two volume charges at a fixed void point in Section 5.6 used a constant per level. We may sum these constants over all levels for each active vertex because the charges are nonnegative, including when the point belongs to only some of the balls. With the weighting of Section 5.13 the number of levels above $k_0$ counted at the full rate in that bound can now be replaced by
+$$
+ c\{\mu(k_1-k_0)+i_b-k_2\}+1.052(i_1-i_b)+.93(n-i_1)<n-k_0.
+$$
+Here the increments on the plateau vanish. The available old bound for these levels was at least $n-k_0$ units, even before the extra allowance for $\mu>1$. The two pointwise payments therefore still suffice. Neither the second family nor the convolution estimate changes.
+
+With $M$ as in Section 5.14 the additional term in the sum inside the factor $NP$ of (15) is
+$$
+ \frac{8(.00539)}d\left(\frac{\sigma}{d}\right)^3
+ \left[\frac34\{\mu(M(k_1)-M(k_0))+M(i_b)-M(k_2)\}
+       +M(i_1)-M(i_b)\right]>\frac{138000}{10^{12}} .
+$$
+This is a direct sum against nonnegative weight increments on exactly the levels where the stronger estimate is used. There is no assumption about which numbers of neighbors occur or about a common orientation. Section 5.8 now gives a minimum empty fraction greater than $1/17126$.
+
 ## 6. Reproduction and rounding
 
-I selected the test measures by floating-point numerical optimization. The verifier checks the three-piece comparison on intervals of two line distances and a face offset. It takes the measures as rational witnesses and checks the two-variable inequalities over the entire threshold regions. It then checks the derivative estimates, the five radii, the ray bounds for tips, the joint entry ranges of the early neighbors, the joint surface and volume inequality, the three-plane cases, the box checks including the extra end bands, the owner’s two shell sums, the sum over all trimming levels, the cost of active corners, the two alternatives for the convolution error, the combined cost of both measurements, the numerical bounds for the five transitions, the face reserves, the two cap scales, the projected margin constraints, the loss for opposite chord positions, the two endpoint length bounds, the revised level sum, both band corrections, the two stronger length coefficients and the final ratio. In addition to the arctangent calculation of Section 3.5, I use alternating series for Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$ and cosine for the dihedral angle. Square roots are bounded by integer square roots or by squaring nonnegative bounds. The upper endpoint is rounded outward.
+I selected the test measures by floating-point numerical optimization. The verifier checks the three-piece comparison on intervals of two line distances and a face offset. It takes the measures as rational witnesses and checks the two-variable inequalities over the entire threshold regions. It then checks the derivative estimates, the five radii, the ray bounds for tips, the joint entry ranges of the early neighbors, the joint surface and volume inequality, the three-plane cases, the box checks including the extra end bands, the owner’s two shell sums, the sum over all trimming levels, the cost of active corners, the two alternatives for the convolution error, the combined cost of both measurements, the numerical bounds for the five transitions, the face reserves, the two cap scales, the projected margin constraints, the loss for opposite chord positions, the two endpoint length bounds, the revised level sum, both band corrections, the two stronger length coefficients, the two alternatives for each neighbor, the integer count and the final ratio. In addition to the arctangent calculation of Section 3.5, I use alternating series for Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$ and cosine for the dihedral angle. Square roots are bounded by integer square roots or by squaring nonnegative bounds. The upper endpoint is rounded outward.
 
 The program checks the arithmetic. The continuum arguments, geometry and passage to arbitrary packings require mathematical review.
