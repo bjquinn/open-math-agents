@@ -910,7 +910,7 @@ def two_planes(u,v,H):
 
 
 @lru_cache(maxsize=32768)
-def volume_cost(a,e,f,h):
+def volume_cost(a,e,f,h,tight=False):
     if a>=h:
         return 0
     pair=radial(-a,e,h,True)
@@ -927,11 +927,17 @@ def volume_cost(a,e,f,h):
     if e>=0 and f>=0:
         v=min(v,pair+radial(-a,f,h,True)+radial(-e,-f,h,True)
               -(2*h**3-3*a*h*h+a**3)*W//(4*h**3))
+    if tight:
+        # A ball inside the first two halfspaces cut off by the third.
+        cut=max(0,min((h-3*max(a,-e))//4,(h-f)//2))
+        v=min(v,pair-W*cut**3//h**3)
     require(v>=0)
     return v
 
 
-def other_bodies(price,h,pay,extra=0,small=0,broad=0):
+def other_bodies(price,h,pay,extra=0,small=0,broad=0,tight=False):
+    if tight:
+        require(not extra and price[-1][0]==240*C//100)
     H=price[-1][0]
     stack=[([0 if extra else 359*C//10566,-h,-h],[h,H,H])]
     count=0
@@ -945,6 +951,10 @@ def other_bodies(price,h,pay,extra=0,small=0,broad=0):
             e=min(e,d//3+1)
         if b>e or c>f or 8*a*a+max(0,a-3*e)**2>=8*h*h:
             continue
+        # The foot for the two tightest thresholds is feasible
+        # for the remaining planes and strictly inside the owner ball.
+        if tight and 3*c>=d and 2*c>=d-b and (8*d*d+max(0,d-3*b)**2)*3522**2<8*(359*C)**2:
+            continue
         count+=1
         bonus=extra*W
         # A broad face is certified throughout the box.
@@ -957,9 +967,9 @@ def other_bodies(price,h,pay,extra=0,small=0,broad=0):
                 bonus+=105*W
             if 3*(a*a+xys+q*q)*10000>4*(144*C)**2:
                 bonus=0
-        need=pay*volume_cost(a,e,f,h)+bonus
+        need=pay*volume_cost(a,e,f,h,tight)+bonus
         if small:
-            need+=small*volume_cost(a,e,f,C//4)
+            need+=small*volume_cost(a,e,f,C//4,tight)
         if occupied(price,d,b,c)>=need:
             continue
         require(count<=350000)
@@ -1014,7 +1024,7 @@ def affected_edges(price,h,mt,pay,credit,extra=0,small=0,broad=0,whole=False):
             wide=(-x<=122*C//1000 and y>=275*C//1000)
             if 20*slack+(6250*W if wide else 0)>=divup(10000*W*L,2*C):
                 continue
-        require(count<=850000)
+        require(count<=1650000)
         if q>=H:
             stack.extend([(l+[w],u+[L]) for l,u in halve([x,y],[X,Y])])
         else:
@@ -2657,21 +2667,46 @@ def packing():
     total+=whole
     print("Trim crossing and level count",split,last)
     print("Survival sum, lower trillionths",int(total*10**12))
-    # Section 5.25: new shifted-vertex test only after the long trim ends.
+    # Section 5.26 replaces the comparison of Section 5.25 on the same levels.
     require(v==2801192 and 54*50000<v and k2<j<v<last)
     require(2*Q(v+1,den)>b and mt==2 and g==1)
-    after=[(r*C//100,k) for r,k in [(13,454),(64,1740),(118,5208),(162,14502),
-          (201,12035),(212,5491),(232,17164),(240,16063)]]
-    pay3,small3,wide3=21120,1610,17
+    after=[(r*C//100,k) for r,k in [(13,555),(15,757),(55,5970),(64,2744),
+          (118,6780),(162,14447),(201,14450),(212,2001),(232,27120),(240,6849)]]
+    pay3,small3,wide3=29850,1810,17
     require(after==sorted(after) and all(k>0 and r>D*C/3 for r,k in after))
     require(after[-1][0]==H*C and h==Q(3,4) and wide3>=0)
-    other_bodies(after,75*C//100,pay3,small=small3,broad=wide3)
+    other_bodies(after,75*C//100,pay3,small=small3,broad=wide3,tight=True)
     affected_edges(after,75*C//100,2*C,pay3,10000,small=small3,broad=wide3)
     A3=(numerator(after,pay3)-small3*(1-vsmall)+wide3)/10000
-    late_rate=Q('.978')
-    require(pay3<=late_rate*high and small3<=late_rate*inner)
-    require(weighted+(late_rate-ordinary)*(last-v)<last-k0)
-    require(0<A3<Q('4.847500'))
+    # Distance from the true vertex in units of rmax. The small
+    # ball can only reach the point on a subinterval of levels.
+    a_out,b_out,c_in=D+h,D+Q('.25'),D-Q('.25')
+    require(h==Q('.75') and 0<c_in<b_out<a_out)
+    require(b_out*rmax==Q('.75')*rho and a_out*rmax<Q('1.44')*rho)
+    require(k0==1900000 and k2==2065500 and k1==2059425)
+    require(Q(k2,k1)**3<Q('1.009') and Q('1.009')*increase<Q('1.062'))
+    require(high==21600 and inner==1650 and mix<=increase)
+    bands=[(0,Q(k0,last),Q('1.009')*high,Q('1.009')*inner),
+           (Q(k0,last),Q(v,last),Q('1.062')*high,Q('1.062')*inner),
+           (Q(v,last),Q(1),pay3,small3)]
+    common=eps*6*rmax*(scale/h)**3/10000
+    def cap_sum(x,close):
+        bill=0
+        for lo,hi,large,tiny in bands:
+            width=max(0,hi-max(x/a_out,lo))
+            bill+=large*(width+Q(1,last))
+            if close:
+                span=max(0,min(hi,x/c_in)-max(lo,x/b_out))
+                bill+=27*tiny*(span+Q(1,last))
+        return common*bill
+    cuts=sorted({z*r for z in (a_out,b_out,c_in) for r in [0,Q(k0,last),Q(v,last),1]})
+    require(extra==50 and G==Q('.191') and lam2==Q('.303'))
+    for close,fund in [(False,50),(True,155)]:
+        peak=max(cap_sum(x,close) for x in cuts if (x<=b_out if close else x>=b_out))
+        budget=2*rho*fund/(10000*G*(1+lam2))
+        require(peak<budget)
+        print("Vertex cost and allowance in billionths",close,int(peak*10**9)+1,int(budget*10**9))
+    require(0<A3<Q('4.839427'))
     old=A0/Q('1.0008')
     require(old==A0-rate0 and A3<old)
     late_gain=8*(scale/den)**3*(old-A3)*(moment(last)-moment(v))/den
@@ -2820,7 +2855,7 @@ def packing():
     print("Packing deficit in units of 1e-12, rounded down:",
           int(10**12*beta/(1+beta)))
     print("Reciprocal deficit, upper thousandths",int(1000*(1+beta)/beta)+1)
-    ceiling=Q(16921,16922)
+    ceiling=Q(16896,16897)
     require(1/(1+beta)<=ceiling)
     print(json.dumps({"interval":["4000/4671",str(ceiling)]}))
 
