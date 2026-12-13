@@ -3,12 +3,12 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{17554}{17555}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{17228}{17229}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/17555$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/17229$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Section 5 now includes an extra band near each end of an edge with weight one quarter. The smaller measuring balls in the band permit two separate overlap bounds, one for the local charge and another for the integrated error. Section 5.1 bounds how many broad faces from other tetrahedra can approach a shifted vertex. This allows different weights in the first sphere test. The calculation retains the correction from revision 25. In Section 5.4 the earlier program could substitute the enlarged cone estimate for the first two-plane term in inclusion-exclusion. That substitution was invalid. The program now takes the minimum of independent upper bounds, includes a direct check at zero thresholds, and uses a shorter cone when the apex is the nearest point. The revised code keeps those independent estimates.
+**Update.** Section 3 measures how the occupied directions change across several concentric spheres. Section 4 uses these stronger local bounds and a tangent estimate to enlarge the balls used to test a nearby face. Section 5 retains an extra band near each end of an edge with weight one quarter. The smaller measuring balls in the band permit two separate overlap bounds, one for the local charge and another for the integrated error. Section 5.1 bounds how many broad faces from other tetrahedra can approach a shifted vertex. This allows different weights in the first sphere test. The calculation retains the correction from revision 25. In Section 5.4 the earlier program could substitute the enlarged cone estimate for the first two-plane term in inclusion-exclusion. That substitution was invalid. The program now takes the minimum of independent upper bounds, includes a direct check at zero thresholds, and uses a shorter cone when the apex is the nearest point. The revised code keeps those independent estimates.
 
 ## Method and sources
 
@@ -244,7 +244,7 @@ The uncovered volume fractions in a unit ball with a centered wedge and at most 
 
 $$
   (\delta_1,\delta_2,\delta_3,\delta_4,\delta_5)=
-  (0.804,\ 0.304,\ 0.108170,\ 0.020000,\ 0.002325).
+  (0.804,\ 0.304,\ 0.108170,\ 0.020600,\ 0.002370).
 $$
 
 Throughout this section pieces are caps and wedges as in Section 1.
@@ -255,8 +255,8 @@ Use induction for $n=4,5$. Suppose the void is smaller than $\delta_n$. There mu
 
 | $n$ | $t_1,\ldots,t_{n-1}$ | $h$ | $u_1,\ldots,u_{n-1}$ |
 |---|---|---|---|
-| 4 | 0.292, 0.404, 0.570 | 1 | 0.292, 0.404, 0.570 |
-| 5 | 0.143, 0.198, 0.279, 0.489 | 0.580 | 0.247, 0.342, 0.482, 0.844 |
+| 4 | 0.295, 0.408, 0.576 | 1 | 0.295, 0.408, 0.576 |
+| 5 | 0.144, 0.199, 0.280, 0.487 | 0.585 | 0.247, 0.341, 0.479, 0.833 |
 
 Piece $j$ in the ordering must meet the open ball of radius $t_j$. Otherwise that ball contains at most $j$ positive-volume pieces, forcing void at least $\delta_j t_j^3\ge\delta_n$ in units of the full ball volume. All pieces thus meet the open ball of radius $h$. The $u_j$ are rounded up from $t_j/h$.
 
@@ -294,13 +294,23 @@ For four pieces we use $h=1$ and include caps in the main test below. Thus all f
 
 Use the thresholds $x_i=-a_i\le0$, $y_i\ge x_i$ of Section 1.2 for each neighbor. For a cap take $y_i=1$. Let $D_i$ be its line distance if a wedge, and assign $D_i=1$ for a cap. These distances are now at most one.
 
-For four pieces designate a neighbor $j$ having largest $D_j$, with ties arbitrary. For each other neighbor $i$, we have
+For any ordered pair of neighbors with $D_i\le D_j$, we have
 $$
- y_i+1.733(x_i+x_j)\le0. \tag{2}
+ D_i\le 1.733(a_i+a_j),\qquad
+ M_i+1.733x_j\le0,\qquad
+ M_i=\max(0,y_i+1.733x_i). \tag{2}
 $$
-Indeed, $y_i\le D_i$. Write $s=D_i$. For $s=0$ or $\max(a_i,a_j)\ge s/\sqrt3$ the result follows at once. Otherwise the two neighbors may both be replaced by caps in the open ball of radius $s$ for the three-piece comparison with the centered wedge, by Section 1.2. Section 1.1 gives $\arcsin(a_i/s)+\arcsin(a_j/s)\ge\theta/2$. For two angles in $[0,\pi/2]$ with this property the sum of their sines is at least $\sin(\theta/2)=1/\sqrt3$. One can first decrease them until their sum is exactly $\theta/2$ and use concavity. This proves (2) since $1.733>\sqrt3$.
+Indeed, write $s=D_i$. For $s=0$ or $\max(a_i,a_j)\ge s/\sqrt3$ the first inequality follows immediately. Otherwise the two neighbors can both be replaced by caps in the open ball of radius $s$ for the three-piece comparison with the centered wedge, by Section 1.2. Section 1.1 gives $\arcsin(a_i/s)+\arcsin(a_j/s)\ge\theta/2$. For two angles in $[0,\pi/2]$ with this property the sum of their sines is at least $\sin(\theta/2)=1/\sqrt3$. One can first decrease them until their sum is exactly $\theta/2$ and use concavity. This proves the first inequality since $1.733>\sqrt3$. Then use $y_i\le D_i$ and $x_j\le0$ for the second. For any such pair subtract $\tau M_i$ from summand $i$ and $1.733\tau x_j$ from summand $j$ with $\tau\ge0$. This can only increase the sum to be bounded above. There is no such correction in the designated-cap test.
 
-To upper-bound $\sum_i J'_i$ we may subtract the left sides of (2) with nonnegative coefficients $\tau_i$ for $i\ne j$. This increases the sum or leaves it unchanged. The new summands still depend on only one neighbor each. For $i\ne j$ subtract $\tau_i(1.733x_i+y_i)$, and for $j$ subtract $1.733x_j\sum_{i\ne j}\tau_i$. The designated-cap test uses no such terms.
+**A constraint on directions at several radii.** Choose $0<r_1<\cdots<r_m\le1$ and one distinguished neighbor $j$. For each piece $i$ including the owner, let $E_i(r)$ be the set of unit directions $v$ with $rv$ in that piece, and $P_i(r,s)$ the area of $E_i(r)\cap E_i(s)$ divided by $4\pi$. For $i\ne j$ use $D_i^*=P_i(r_1,r_m)$. Use
+$$
+ D_j^*=\sum_{k=1}^m F_j(r_k)-\sum_{k=1}^{m-1}P_j(r_k,r_{k+1}).
+$$
+The latter is exactly the fraction of directions in the union of the sampled sets. Along each ray the indices covered by the distinguished piece form a consecutive block by convexity, and a nonempty block has one more index than adjacent pairs. A direction covered at both endpoints by another piece is covered at every sampled radius by that piece. Intersections on boundaries cost zero area, since each sphere meets each cutting plane in at most a circle. Hence $\sum_i D_i^*\le1$, and the owner's term is $\alpha$. As in Section 3.1 we may subtract a nonnegative multiple of $D_i^*$ from each $J'_i$ if we subtract the same coefficient from $K$. The change in the lower bound is that coefficient times $\sum_i D_i^*-1$.
+
+Each $P_i(r,s)$ for $r\le s$ uses the ordinary unit sphere formula with thresholds $x_i/r$ and $\min(y_i/r,y_i/s)$. This follows by writing both inequalities at both radii and using $x_i\le0$. No variables for the relative orientations are needed.
+
+**Four pieces.** Designate a neighbor $j$ of largest $D_j$, with ties arbitrary. Use it also for all direction tests in that leaf. Apply (2) from each of the other two neighbors to $j$. Optionally order those two by line distance and apply (2) also from the nearer to the farther.
 
 For four pieces, `FOUR` contains one binary subdivision tree for each choice of $j$. Each node describes ranges
 $$
@@ -308,23 +318,23 @@ $$
  [u,v]\text{ for }s_3,\qquad
  [l,w]\text{ for }s_2.
 $$
-Here $s_i$ is the actual nearest distance in increasing order. Start with $[0,1],[0,t_3],[0,t_2]$. A four-entry node splits one of the three intervals, numbered from zero, at the given interior point and includes both closed halves. A leaf tests the full remaining domain for each neighbor. In particular use
+Here $s_i$ is the actual nearest distance in increasing order. Start with $[0,1],[0,t_3],[0,t_2]$. An internal node with axis 3 and split value zero branches on the two possible orders of the remaining lines, with the smaller index nearer in the left child. Every other internal node splits one of the three intervals, numbered from zero, at the given interior point and includes both closed halves. A leaf tests the full remaining domain for each neighbor. In particular use
 $$
  s_i\le\min(t_i,H,v),\quad s_i\le w\ \text{if }i\le2,\quad
  s_2\ge l,\qquad s_3\ge u .
 $$
-Also require $D_i\le H$ and, for the designated farthest neighbor, $D_j\ge g$. A cap is allowed as an additional option in each slot whenever $H=1$. Empty interiors with $l\ge v$, $u\ge H$ or $l\ge H$ may be skipped. At equality the closed leaves still cover by taking limits from strict orders of the three scalar distances in their initial ranges subject to $s_2\le s_3\le\max_i D_i$. The initial ranges have positive lengths and these strict orders are dense in the ordered domain. This argument needs no perturbation of an actual packing.
+Also require $D_i\le H$ and, for the designated farthest neighbor, $D_j\ge g$. If $j=3$ and the first two lines have been ordered, the nearer of those two has distance at most $3.466w$ by (2), since $a_i\le s_i$. Round this further upper bound up to thousandths. A cap is allowed in each slot whose resulting upper bound on $D_i$ is one. Empty interiors with $l\ge v$, $u\ge H$ or $l\ge H$ may be skipped. At equality the closed leaves still cover by taking limits from strict orders of the three scalar distances in their initial ranges subject to $s_2\le s_3\le\max_i D_i$. The initial ranges have positive lengths and these strict orders are dense in the ordered domain. This argument needs no perturbation of an actual packing.
 
-For five pieces without a designated cap all four line distances are at most $.580$. Take the first two neighbors in entry order and place the one with the nearer **line** in slot one. Keep the last two neighbors in entry order in slots three and four. Now $s_i$ denotes the entry distance in slot $i$. In particular $s_1,s_2\le t_2$ and $s_1,s_2\le s_3\le s_4$. Apply (2) to the first pair alone. We have $y_1+1.733(x_1+x_2)\le0$. Subtract $\tau(1.733x_1+y_1)$ from the first summand and $1.733\tau x_2$ from the second, for the same nonnegative $\tau$.
+For five pieces without a designated cap all four line distances are at most $.585$. Take the first two neighbors in entry order and place the one with the nearer **line** in slot one. Keep the last two neighbors in entry order in slots three and four. Now $s_i$ denotes the entry distance in slot $i$. In particular $s_1,s_2\le t_2$ and $s_1,s_2\le s_3\le s_4$. Use (2) for the first pair, with a single nonnegative multiplier.
 
-The tree `FIVE` partitions $s_4\in[l,h']$ and $s_3\in[u,v]$, starting at $[0,t_4]$ and $[0,t_3]$. Each four-entry node gives a coordinate (zero for the fourth and one for the third), a split point and both children. Both halves include the split point. Boxes with $u\ge h'$ can be skipped, since the closed leaves containing points with $s_3<s_4$ also cover equality by taking limits in these scalar ranges. Within each leaf impose
+The tree `FIVE` partitions $s_4\in[l,h']$, $s_3\in[u,v]$ and $D_2\in[g,H]$, starting at $[0,t_4]$, $[0,t_3]$ and $[0,.585]$. Each internal node gives a coordinate numbered from zero in this order, a split point and both children. Both halves include the split point. Boxes with $u\ge h'$ can be skipped by the same closure argument as above. Impose
 $$
- s_1,s_2\le\min(t_2,v,h'),\qquad
- u\le s_3\le\min(v,h'),\qquad l\le s_4\le h' .
+ s_1,s_2\le r=\min(t_2,v,h'),\quad D_1\le\min(H,3.466r),\quad
+ u\le s_3\le\min(v,h'),\qquad l\le s_4\le h'.
 $$
-Only the fourth neighbor receives the core credit in the five-piece inequality of Section 3.1.
+Again the bound on $D_1$ uses (2), rounded up to thousandths. Only slot four receives the core credit.
 
-The four-piece trees yield 312 tests. The five-piece tree gives 55 and the designated caps give four. All range coordinates are in thousandths. In each three-entry leaf, the first list contains measures $(a,b)$ with radius $|a|/10000$ and coefficient $b/10^7$, for a surface when $a>0$ and a volume when $a<0$. The second entry contains the coefficients $\tau_i$ of (2) scaled by $10^7$ with a zero in position $j$, or the single scaled $\tau$ for five pieces. The third contains the upper bounds for the modified summands in the same units. The separate designated-cap table omits the second entry. The verifier traverses every branch and checks that the sum of bounds gives a strict improvement over $\delta_n$ in the test at hand.
+The four-piece trees yield 357 tests, including 70 with direction tests. The five-piece tree gives 44 tests and the designated caps give four. Range coordinates are in thousandths. Each leaf starts with a list of measures $(a,b)$ with radius $|a|/10000$ and coefficient $b/10^7$, for a surface when $a>0$ and a volume when $a<0$. For four pieces a list of pairs (grid, weight) for the direction tests follows, with the same units. The next entry gives the multipliers of (2) scaled by $10^7$. For four pieces these are the two multipliers toward $j$ in increasing source index order, then the optional third multiplier (zero if no order is selected). For five pieces there is a single multiplier. The separate designated-cap table omits this entry. The final list contains upper bounds for the modified summands in the same units. The verifier traverses every branch and checks that these bounds give a strict improvement over $\delta_n$. It examines 176,796 surviving rectangles for four pieces and 315,855 for five.
 
 ### 3.4. Formulas valid for the whole search region
 
@@ -364,6 +374,12 @@ The volume formula is the divergence theorem for the field $X$ with divergence 3
 
 The verifier visits closed rectangles in $(x,y)$ for each rank. Use $x\in[-T,0]$, $y\in[-T,H]$ for a wedge (take $H=1$ in Section 3.2), or the single value $y=1$ for a cap. Trim using $x\le y$. For a rectangle $[x_0,x_1]\times[y_0,y_1]$, the nearest-distance formula is decreasing in both variables on $x\le0$, so its extrema are bounded by evaluation at $(x_1,y_1)$ and $(x_0,y_0)$. Reject rectangles outside the required distance range. For a wedge bound the two squares in $D_j^2$ separately, using the interval $[x_0+3y_0,x_1+3y_1]$ for the second linear form. Reject only if the resulting interval misses the allowed range.
 
+For a term $P_i(r,s)$ write $r=R/10000$ and $s=S'/10000$. For integer thresholds $X,Y$ computed in units of $1/C$, call the sphere formula with integer arguments
+$$
+ (XS',\min(YR,YS'),CRS'/10000).
+$$
+Dividing by the third argument gives exactly the normalized thresholds. The same transformation applies to rectangle endpoints by monotonicity. For the first partial multiply the computed bounds by $S'$. For the second use factor $S'$ on the negative side and $R$ on the positive side. Across zero the partials are nonnegative, so multiply the lower bound by $R$ and the upper bound by $S'$. This gives valid bounds almost everywhere. The signed weight of a subtracted consecutive intersection reverses the derivative endpoints. In a clamped term such as $M_i$ use the affine branch, zero or $y_i+1.733x_i$, active at the central point. That affine function is a lower bound on the maximum throughout the rectangle, so its subtraction gives an upper bound even if the active branch changes.
+
 At each surviving rectangle evaluate $2\pi J$ at a central grid point and include the linear correction of Section 3.3 when present. For clarity, with integer grid coordinates $X,Y$, the additional term to subtract in scaled units is $2\pi S (a_x X+a_y Y)/(1000 W C)$, where $W=10^7$ and the program uses `ax` and `ay` for $a_x,a_y$. It rounds down the subtrahend by replacing $\pi S z$ by $\mathrm{PI}\,z-|z|$ for the signed numerator $z=a_x X+a_y Y$. The constant gradient terms are enclosed in the same manner using $\mathrm{PI}\pm1$ and outward integer divisions. Bound both partial derivatives throughout the rectangle and add the maximum possible increase along the two coordinate segments from that point. For each volume weight in the final slot subtract a lower bound for its core term multiplied by $2\pi$, using the larger of the band minimum and the nearest distance at $(x_1,y_1)$ rounded down to the coordinate grid, capped at its radius $l_k$. If the upper bound does not yet pass, split the longer coordinate and repeat on both closed halves. Open gaps between grid points are covered by the derivative bounds. An unresolved rectangle below the minimum subdivision size causes rejection.
 
 For the $x$ partial intersect the $x$ interval with $[-r,r]$. The function $B$ is increasing because $B'(v)=2\sin^2 v$. Evaluate the lower and upper angle bounds by maximizing and minimizing the cosine argument for $b$. For a positive numerator its maximum uses the smallest denominator, and for a negative numerator its maximum uses the largest. The minimum follows the reverse rule. Using the full range of $H$ with these bounds encloses both derivatives. Include zero if the interval touches the exterior. When the denominator bound is zero, use the appropriate clipped endpoint according to sign, including zero angle for a zero numerator in the lower bound. The $y$ partial is handled symmetrically.
@@ -373,7 +389,7 @@ For the $x$ partial intersect the $x$ interval with $[-r,r]$. The function $B$ i
 - For an unclipped cosine $n/\sqrt m$, compute the acute reference angle from an arctangent of the smaller of $\sqrt{m-n^2}/|n|$ and its reciprocal. Square roots and divisions round this argument down within one unit using integer square root. The zero numerator and the clipped cases are treated directly.
 - The arctangent table on $k/32$ is computed with 24 terms, after subtracting $\pi/4$ by the addition formula if the argument exceeds $1/2$. The omitted term is below one unit, so the rounded table error is below 3 units. The residual tangent after subtracting the closest lower tabulated angle has size at most $1/32$. It is rounded down within one unit. The degree-7 alternating series has error at most $S/(9\cdot32^9)<1$ in scaled units. Rounding its squared argument costs less than one further unit because the polynomial in that square has derivative bounded by 1 there. The three integer term divisions cost at most three units. Using the unit Lipschitz bound for arctangent and allowing for quadrant changes gives less than 20 units total.
 - For an unclipped argument, $\sin b\cos b=n\sqrt{m-n^2}/m$. The rounded radical and signed integer division together cost at most two units since $|n|/m\le1$. Thus 25 units cover the angle or segment factor. Derivative endpoints are padded by 100 units before scaling by the remaining nonnegative factors. All subsequent divisions for bounds round outwards, including when a signed term is subtracted.
-- Each surface value costs less than 80 units from the formula since $|x|/r,|y|/r\le1$. Each solid value costs less than 110 since $r\le1$ and the coefficients of the two segment factors have absolute value at most $1/2$ each. The leading volume term and at most 24 additional terms with sum of weights below or equal to 64, plus integer divisions, are covered by the added 40,000 units. When subtracting core credit the program uses PI minus one and rounds the credit down. For a signed integer table entry $b$ it uses $\mathrm{PI}\, b-|b|$ as a lower bound for $\pi S b$ before dividing by $10^7$.
+- Each surface value costs less than 80 units from the formula since $|x|/r,|y|/r\le1$. Each solid value costs less than 110 since $r\le1$ and the coefficients of the two segment factors have absolute value at most $1/2$ each. The leading volume term and at most 100 additional terms with sum of absolute weights at most 96 after expanding the direction tests, plus integer divisions, are covered by the added 40,000 units. When subtracting core credit the program uses PI minus one and rounds the credit down. For a signed integer table entry $b$ it uses $\mathrm{PI}\, b-|b|$ as a lower bound for $\pi S b$ before dividing by $10^7$.
 
 ## 4. A larger sphere bounding void in a smaller ball
 
@@ -382,7 +398,7 @@ Here there is no restriction on the number of neighboring tetrahedra. Take a mea
 Set the center to zero and work in units of $R$. Let $U(l)$ be uncovered volume up to radius $l$, divided by the volume of the **unit** ball. The claim is
 $$
  U(t)\ \ge\ \varepsilon,\qquad
- t=0.870,\quad \varepsilon=0.001530 . \tag{3}
+ t=0.870,\quad \varepsilon=0.001559 . \tag{3}
 $$
 In particular the larger sphere provides a constraint on coverage. We will only have to count overlap of the balls of radius $t$.
 
@@ -455,46 +471,49 @@ This follows by expanding the expression as in Section 3.1, since surface defici
 
 We show that each neighbor entering by radius $.443$ must be an ordinary two-plane wedge in the unit ball, with line distance **less than $.54$**.
 
-Suppose there is an exception. Choose a radius $r_0$ according to the first plane distance $a$. The first two columns below use thousandths of the unit radius. At shared endpoints either row can be used. The last column rounds down the smallest certified lower bound over the subintervals in that row.
+Suppose there is an exception. Choose a radius $r_0$ according to the first plane distance $a$. Set $z=1.007$. The first two columns below use units of $z/1000$ of the unit radius. This covers the full interval through $.443$ and keeps $r_0<.54$. At shared endpoints either row can be used. The last column rounds down the smallest certified lower bound over the subintervals in that row.
 
-| $1000a$ | $1000r_0$ | Subintervals | Lower bound in billionths of unit ball volume |
+| $1000a/z$ | $1000r_0/z$ | Subintervals | Lower bound in billionths of unit ball volume |
 |---:|---:|---:|---:|
-| 0–1 | 371 | 4 | 1530007 |
-| 1–2 | 371 | 4 | 1530013 |
-| 2–3 | 371 | 4 | 1530011 |
-| 3–5 | 372 | 4 | 1530006 |
-| 5–8 | 373 | 4 | 1530010 |
-| 8–10 | 374 | 3 | 1530006 |
-| 10–15 | 375 | 3 | 1530005 |
-| 15–25 | 377 | 3 | 1530010 |
-| 25–35 | 381 | 3 | 1530005 |
-| 35–45 | 384 | 2 | 1530010 |
-| 45–60 | 388 | 2 | 1530006 |
-| 60–75 | 393 | 2 | 1530007 |
-| 75–90 | 400 | 2 | 1530011 |
-| 90–105 | 410 | 2 | 1530007 |
-| 105–125 | 419 | 2 | 1530013 |
-| 125–150 | 430 | 2 | 1530020 |
-| 150–190 | 444 | 2 | 1530029 |
-| 190–225 | 465 | 2 | 1530017 |
-| 225–244 | 482 | 1 | 1530024 |
-| 244–300 | 490 | 1 | 1530042 |
-| 300–365 | 513 | 1 | 1530067 |
-| 365–443 | 534 | 1 | 1530042 |
+| 0–1 | 371 | 4 | 1562362 |
+| 1–2 | 371 | 4 | 1562369 |
+| 2–3 | 371 | 4 | 1562367 |
+| 3–5 | 372 | 4 | 1562361 |
+| 5–8 | 373 | 4 | 1562366 |
+| 8–10 | 374 | 3 | 1562362 |
+| 10–15 | 375 | 3 | 1562361 |
+| 15–25 | 377 | 3 | 1562366 |
+| 25–35 | 381 | 3 | 1562361 |
+| 35–45 | 384 | 2 | 1562366 |
+| 45–60 | 388 | 2 | 1562361 |
+| 60–75 | 393 | 2 | 1562362 |
+| 75–90 | 400 | 2 | 1562367 |
+| 90–105 | 410 | 2 | 1562362 |
+| 105–125 | 419 | 2 | 1562368 |
+| 125–150 | 430 | 2 | 1562376 |
+| 150–190 | 444 | 2 | 1562385 |
+| 190–225 | 465 | 2 | 1562373 |
+| 225–244 | 482 | 1 | 1562380 |
+| 244–300 | 490 | 1 | 1562398 |
+| 300–365 | 513 | 1 | 1562423 |
+| 365–443 | 534 | 1 | 1562398 |
 
 We can use a designated cap in this subball. For an ordinary cap use it unchanged. For an ordinary wedge with line distance at least $.54$ the line misses the open subball. For a three-plane exception we have $s=a$ and $c>.55$, so only the first two planes can cut the subball. The first two planes' line misses it too. To see this, use the convex exclusion of Section 4.1 with $C_0=1$ and the following $B_0$.
 
-* In the first twelve rows, up to $a=.075$, use $B_0=a/3+.943r_0$. Hence $b>a/3+.943r_0$. The line distance squared is $a^2+9(b-a/3)^2/8>r_0^2$.
-* In the remaining rows use $B_0=r_0$, so even the second plane misses the open subball.
+Let $m$ be the actual lower endpoint of the row and let $D$ be $\sqrt{r_0^2-m^2}$ rounded down on the $1/C$ grid. Use the affine bound
+$$
+ B_0(a)=a/3+.943(r_0^2-am)/D.
+$$
+Indeed $(r_0^2-am)^2-(r_0^2-a^2)(r_0^2-m^2)=r_0^2(a-m)^2\ge0$. The denominator and numerator are positive and $.943^2>8/9$. Thus $B_0(a)\ge a/3+\sqrt{8(r_0^2-a^2)/9}$. Checking the corners as in Section 4.1 gives $b>B_0(a)$, so the line distance squared is $a^2+9(b-a/3)^2/8>r_0^2$.
 
 In each row $a<r_0$. Where needed, enlarge the designated wedge to its first cap **only in this subball** and delete swallowed pieces as in Section 3.2. If the two plane disks are disjoint, the region outside the first cap has the center in its closure. If a plane is redundant, the first cap is smaller by the order of the thresholds. The centered wedge stays. Every other piece in this subball is also a cap or wedge if present. The void there remains below $\varepsilon$ in original units.
 
 **Selection and ordering.** After this change we can apply the first three rank requirements afresh since $r_0>.244$. Order the neighbors other than the designated cap by actual entry distance in this subball.
 
-* In rows ending at or before $.244$ select the first two of them. They must reach by $.173,.244$ in original units since setting the designated cap aside loses at most one neighbor. Before the second of these enters, at most three pieces including the owner can occur.
-* In the last three rows the designated cap cannot enter the open ball of radius $.244$. Select the first three other neighbors, which must reach by $.125,.173,.244$. Before the last of these enters there are again at most three pieces.
+* In rows ending at or before $.244z$ select the first two of them. They must reach by $.173,.244$ in original units since setting the designated cap aside loses at most one neighbor. Before the second of these enters, at most three pieces including the owner can occur.
+* In the last three rows $a\ge .244z$, so the designated cap cannot enter the open ball of radius $.244$. Select the first three other neighbors, which must reach by $.125,.173,.244$. Before the last of these enters there are again at most three pieces.
 
-Thus the final selected slot gets credit $\delta=.10817$ in both cases. Use (5) with $T=1$ in units of $r_0$ and list the designated cap first. The table `tests` in the checker subdivides the entry distance of the final selected slot from zero to $.244/r_0$, rounding the upper limit up to thousandths. For each subinterval restrict all the other selected neighbors besides the cap to enter by its upper endpoint. Intersect with the individual entry bounds just proved, also rounded up. The designated cap uses its own row limits, rounded outwards.
+Thus the final selected slot gets credit $\delta=.10817$ in both cases. Use (5) with $T=1$ in units of $r_0$ and list the designated cap first. The table `tests` in the checker subdivides the entry distance of the final selected slot from zero to $.244/r_0$, rounding the upper limit up to thousandths. For each subinterval restrict all the other selected neighbors besides the cap to enter by its upper endpoint. Intersect with the individual entry bounds just proved, also rounded up. The designated cap uses its own row limits, rounded outwards. To reuse bounds on the selected distances we may replace $r_0$ by the smaller $r_0/z$ when dividing the upper limits $.125,.173,.244$ by the test radius. This only widens the search. For the designated cap the factor $z$ cancels in both endpoints.
 
 **Using the cap's position.** In subball units let the cap have plane threshold $-q$. Consider any other neighbor, selected or extra. Write its sorted thresholds as $-a,y$, with $a\ge0$, replacing it by its identical cap inside the ball if $y\ge1$. Represent a cap by $y=1$. We use a stronger consequence of Section 1.3 in this step.
 
@@ -556,7 +575,7 @@ Return to the unit ball, undoing changes made only for Section 4.3. Under the sm
 
 First we have $s_i<c_i$ with
 $$
- (c_1,c_2,c_3,c_4)=(.095,.153,.229,.416).
+ (c_1,c_2,c_3,c_4)=(.096,.154,.230,.415).
 $$
 For rank $i$, let $m=5-i$, $z=1-2\delta_i/m$ and $r=c_i/z<.815$. If $s_i\ge c_i$, the owner and the earlier neighbors leave void of at least $\delta_i r^3$ within radius $r$. Each of the $m$ remaining wedges covers at most a cap with plane distance $c_i$ by the supporting plane through its nearest point. No tip enters. The checker verifies
 $$
@@ -564,21 +583,21 @@ $$
 $$
 in each case, a contradiction.
 
-Use (5) with $T=t$ and $\delta=.02$ for slot four since the owner and at most three neighbors enter before $s_4<.416$. Every test has weight at least $.0056$ on $F_1$, so all other pieces contribute nonpositively. Put the first two arrivals in slots one and two in increasing order of **line** distance. By (1) their thresholds satisfy
+Use (5) with $T=t$ and $\delta=.0206$ for slot four since the owner and at most three neighbors enter before $s_4<.415$. Every test has weight at least $.0056$ on $F_1$, so all other pieces contribute nonpositively. Put the first two arrivals in slots one and two in increasing order of **line** distance. By (1) and $x_2\le0$ their thresholds satisfy
 $$
- y_1+1.667x_1+1.633x_2\le0 .
+ \max(0,y_1+1.667x_1)+1.633x_2\le0 .
 $$
 Subtract a nonnegative multiple of this expression when bounding the sum as in Section 3.3.
 
-The tree `LATE` uses coordinates $s_4\in[l,h]$, $s_3\in[u,v]$, $s_2\in[w,b]$ in the original order of entry, starting with $[0,c_4],[0,c_3],[0,c_2]$. Axis 0, 1 or 2 subdivides the corresponding interval in two closed halves. Axis 3 considers the two possible slots for the first arrival. Skips for $u\ge h$, $w\ge v$ or $w\ge h$ are valid by closure from strict orders of the scalar coordinates, as in Section 3.3. Put $r=\min(b,v,h)$. Before splitting on the order of the first pair, both slots use $[0,r]$. After splitting, use $[0,\min(c_1,r)]$ for the earlier and $[w,r]$ for the later slot. Use $[u,\min(v,h)]$ and $[l,h]$ for the final two slots. The 44 leaves give the measures, coupling coefficient and four upper bounds with the same scaling as in Section 3.3. Over 251,384 rectangles the minimum certified void is at least $.001530156>\varepsilon$.
+The tree `LATE` uses coordinates $s_4\in[l,h]$, $s_3\in[u,v]$, $s_2\in[w,b]$ in the original order of entry, starting with $[0,c_4],[0,c_3],[0,c_2]$. Axis 0, 1 or 2 subdivides the corresponding interval in two closed halves. Axis 3 considers the two possible slots for the first arrival. Skips for $u\ge h$, $w\ge v$ or $w\ge h$ are valid by closure from strict orders of the scalar coordinates, as in Section 3.3. Put $r=\min(b,v,h)$. Before splitting on the order of the first pair, both slots use $[0,r]$. After splitting, use $[0,\min(c_1,r)]$ for the earlier and $[w,r]$ for the later slot. Use $[u,\min(v,h)]$ and $[l,h]$ for the final two slots. The 113 leaves give the measures, coupling coefficient and four upper bounds with the same scaling as in Section 3.3. Over 538,339 rectangles the minimum certified void is at least $.001559293>\varepsilon$.
 
 ### 4.6. Five selected neighbors and arbitrary extra pieces
 
-It remains to consider at least five neighbors other than tips entering the open ball of radius $t$. Select the five closest such neighbors in increasing order of entry, with ties arbitrary. Below the smaller of the fifth entry distance and $.785$, only the owner and a subset of the first four wedges can occur. Indeed the tips have distance greater than $.815$. Thus the credit with $\delta=.002325$ from Section 3 is valid for the two volume weights, at $.585$ and $.785$, even if a tip arrives before the fifth selected piece. The weight on $F_1$ is $.319775$, so (T) handles all tips.
+It remains to consider at least five neighbors other than tips entering the open ball of radius $t$. Select the five closest such neighbors in increasing order of entry, with ties arbitrary. Below the smaller of the fifth entry distance and $.785$, only the owner and a subset of the first four wedges can occur. Indeed the tips have distance greater than $.815$. Thus the credit with $\delta=.002370$ from Section 3 is valid for the two volume weights, at $.585$ and $.785$, even if a tip arrives before the fifth selected piece. The weight on $F_1$ is $.319775$, so (T) handles all tips.
 
-Use $T=t$. The fourth entry distance can be bounded more tightly here by $.428$, since $\delta_4(.428)^3\ge\varepsilon$ and the argument in Section 4.2 applies at that radius. The exclusion of three-plane neighbors still extends out to $.443$ by Section 4.3. The upper bounds on the modified contributions, in units of $10^{-7}$, are
+Use $T=t$. The fourth entry distance can be bounded more tightly here by $.423$, since $\delta_4(.423)^3\ge\varepsilon$ and the argument in Section 4.2 applies at that radius. The exclusion of three-plane neighbors still extends out to $.443$ by Section 4.3. The upper bounds on the modified contributions, in units of $10^{-7}$, are
 $$
- -104522,\quad -104522,\quad -103170,\quad -98716,\quad -37887.
+ -104522,\quad -104522,\quad -103170,\quad -98904,\quad -37941.
 $$
 The first four tests impose the new line bound, while the fifth allows an ordinary wedge with line distance up to one or a cap. The preliminary unit-ball reduction of Section 4.1 justifies that upper limit.
 
@@ -604,7 +623,7 @@ Here $V_t$ is the two-plane volume divided by the volume of the unit ball, with 
 
 For each strip the checker rounds the surface allowance up after multiplying by the weight of $F_1$, then subtracts the lower bound on removed volume. It tightens the fifth bound by the **maximum** of these corrections before checking the two-plane objective for this $a$ interval and all $b$ from $b_0$ to one, without a line-distance restriction.
 
-The fifth estimate applies individually to every further non-tip piece entering by $t$, since only that piece's parameter ranges entered its verification. Adding back at most $.002325\sum_j q_j l_j^3$ still leaves the bound negative. Only the actual fifth slot receives the credit in (5). Pieces farther away have $V_T=0$ and hence $J\le0$. The final 8,392 rectangles give a lower bound in (5) of at least $.001534862>\varepsilon$, proving (3).
+The fifth estimate applies individually to every further non-tip piece entering by $t$, since only that piece's parameter ranges entered its verification. Adding back at most $.002370\sum_j q_j l_j^3$ still leaves the bound negative. Only the actual fifth slot receives the credit in (5). Pieces farther away have $V_T=0$ and hence $J\le0$. The final 8,745 rectangles give a lower bound in (5) of at least $.001559062>\varepsilon$, proving (3).
 
 ## 5. Global charge to edge length
 
@@ -916,9 +935,9 @@ $$
  N S_0(4\pi/3)\varepsilon\ \le\ (L+E)|\Omega|,\qquad
  E=\lambda_2\frac{\varepsilon}{(t h_2)^3}\frac{2r'}{.135}.
 $$
-In particular $E/L<.00351$. The argument allows void to be highly clustered. There is no independence or uniformity assumption about the positions of the gaps.
+In particular $E/L<.00357$. The argument allows void to be highly clustered. There is no independence or uniformity assumption about the positions of the gaps.
 
-Dividing by occupied volume $N\sqrt2/12$ gives a lower bound $\beta$ on the void-to-occupied ratio, using outward rounding in the program. The resulting empty fraction $\beta/(1+\beta)$ is greater than $1/17555$.
+Dividing by occupied volume $N\sqrt2/12$ gives a lower bound $\beta$ on the void-to-occupied ratio, using outward rounding in the program. The resulting empty fraction $\beta/(1+\beta)$ is greater than $1/17229$.
 
 For an infinite packing take the finite subfamily meeting a ball of radius $A$. Finiteness follows from positive volume and bounded diameter. Its whole volume and all the void charged for this subfamily lie inside radius $A+1+r'$. Only emptiness relative to the finite subfamily is needed for this comparison. Thus the original occupied volume inside radius $A$ is at most the enlarged ball's volume divided by $1+\beta$. The enlargement factor tends to 1 uniformly in the center. The same argument works for cubes. Taking the upper limit and supremum gives the claimed upper bound.
 
