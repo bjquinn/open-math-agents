@@ -3,12 +3,14 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{17125}{17126}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{17099}{17100}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/17126$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/17100$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Section 5.16 uses the integer number of neighbors in one of two length classes around a shifted vertex. It gives a stronger estimate for their combined length. The resulting minimum empty fraction improves from $1/17129$ to $1/17126$ for unrestricted packings. The geometric argument and the correspondence of the interval computation with the geometric bounds still need independent review.
+**Update.** Section 5.17 uses some of the edge length already covered by the corner estimate to pay for additional, smaller measurements. It improves the proposed minimum empty fraction from $1/17126$ to $1/17100$ for unrestricted packings. The full argument needs independent review.
+
+**Whole neighbors.** Section 5.16 uses the integer number of neighbors in one of two length classes around a shifted vertex. It gives a stronger estimate for their combined length. The resulting minimum empty fraction improves from $1/17129$ to $1/17126$ for unrestricted packings. The geometric argument and the correspondence of the interval computation with the geometric bounds still need independent review.
 
 **Previous calculation.** Section 5.15 uses a closer lower bound on the distance to a tetrahedron's end plane in two of the sphere tests. This decreases the estimated edge length interrupted by nearby corners, improving the proposed minimum empty fraction from $1/17145$ to $1/17129$. The interval calculations still require independent review of the underlying geometry.
 
@@ -1620,6 +1622,40 @@ $$
        +M(i_1)-M(i_b)\right]>\frac{138000}{10^{12}} .
 $$
 This is a direct sum against nonnegative weight increments on exactly the levels where the stronger estimate is used. There is no assumption about which numbers of neighbors occur or about a common orientation. Section 5.8 now gives a minimum empty fraction greater than $1/17126$.
+
+### 5.17. A second measurement near the ends of the edges
+
+On the earliest levels the deletion test IA counts a full unit of length at a point in the band, even though Section 5.5 uses only a quarter of it. We can pay for additional measurements from that difference. The new balls can be concentric with the original ones. The calculation checks their combined contribution at each void point.
+
+**New measurements.** Keep the first and second families of Sections 5.9–5.16. On each unit edge, use distance $s$ from its nearer endpoint in units of $\rho=\rho_*$. For $i=1,\ldots,8$ use the interval
+$$
+ I_i=(1.22+.02(i-1),1.22+.02i],\qquad
+ (10000 h_i)_{i=1}^8=(4771,4583,4389,4189,3982,3770,3550,3363).
+$$
+Let $J_0=1620000=.4n$. If the last surviving first-family level at the point is $J\ge1$, use one additional copy of the measurement of Section 5.6 at level $J'=\min(J,J_0)$ with multiplier $h_i$. The surviving sets are nested. This copy uses the original cubic weights $R_j^3$, without the short-radius multiplier of Section 5.13. Include it in the first-family density $C$ and in its convolution error. If no level survives there is no contribution.
+
+**Cost near a shifted vertex.** On $j\le J_0$ the physical length $1.22\rho$ exceeds $2.25r_j$ and $J_0\le i_0=1627359$. Consequently no point on any $I_i$ is trimmed at these levels, and the deletion bound uses ordinary length from test IA alone. With $\mu=(.51/.5085)^3$, the original charged increments on the band are $\tfrac14\mu\Delta_j$. The new total on $I_i$ is $(\tfrac14\mu+h_i)\Delta_j\le\mu\Delta_j$. Thus each deleted point still costs at most the ordinary increment used in that test. This includes coincident edges with their original multiplicities. The volume charges, all unused test remainders in Sections 5.11–5.12 and every calculation above $J_0$ remain available. The improvement before subtraction of the same deletion bounds, per tetrahedron inside the common factor $NP$ of (15), is
+$$
+ S_{\rm band}=12(.02)\rho\Big(\sum_i h_i\Big)(.4R_*)^3>987080/10^{12}.
+$$
+Here there are six edges with two ends each. The calculation takes the difference between the two guaranteed lower bounds. It does not assert that every additional ball survives.
+
+**Overlap at a void point.** Replace the first length in (11) only when an additional interval can contribute positive length. For all other bodies keep the previous bounds. Use $\rho$ as length unit. A contributing position is within $.4$ of the relevant edge line. The projection coordinate $z$ of the void point from that end satisfies $.76\le z\le1.38+.4=1.78$. In fact $z\ge1.22-.4$. No second edge on the body can contribute by Section 5.13 since $.4<.51$. The first-family ordinary radii are still constrained by $\kappa s$ with $\kappa=435/1174$, also valid for the extra copy since $.4<1.22\kappa$. With incident margins $x\le y$, line distance $d$, and near end margin $\sqrt{2/3}z-(x+y)/2$, all margin and vertex arguments in Section 5.13 continue to apply. In particular $x\le0$, the other end plane can be ignored, and only the $.005$ vertex charge may apply.
+
+Let $w,w_a$ be the original first-family lengths in (21) before the short-radius adjustment. A sufficient replacement for $\widetilde w$ is
+$$
+ w+.009w_a+
+ \sum_i h_i\left|I_i\cap[z-\sqrt{.4^2-d^2},z+\sqrt{.4^2-d^2}]\right|.
+$$
+Indeed each copy uses a density between zero and one before multiplication by its weight. Every new radius is at most $.4$. This estimate adds the two contributions even if both use exactly the same air. It is bounded by the full chord $2\sqrt{1-d^2}$ needed for the second option of Section 5.7. To see this, the main part begins at $2.1>z$, so its length is at most one. The band contributes at most $.37/4$ and $w_a\le w$. The display is bounded by $1.009(1+.37/4)+.48(.16)<2(.91)$, whereas $\sqrt{1-d^2}>.91$.
+
+Function **band_test** checks (11) with this replacement by subdivision of $[-.4,0]\times[-.4,.4]\times[.76,1.78]$ for $x,y,z$, tightening the order as in **paired_edge_boxes**. For a lower bound $r_0^2$ on $d^2$, skip if $r_0^2\ge.4^2$. Otherwise round $\sqrt{.4^2-r_0^2}$ up, use the lower endpoint of $z$ minus this quantity and the upper endpoint plus it, and intersect with each $I_i$. Skip if no positive length is possible. Use the ordinary and short spans of Section 5.13 and the same second-family, volume, sphere and vertex bounds. The sum in the code is in units of $1/(4C\cdot10000)$, where $C=10^8$ denotes the integer scale. This is a separate check of the full combined inequality wherever the new measurement can occur.
+
+**Integrated error.** Write $u_i$ for the upper endpoint of $I_i$, $c_i=\kappa u_i$. At every point on $I_i$ the original last level satisfies $J/n\le c_i$ since $2r_J\le s\rho$. In units of $R_*^3$ the short-radius weights satisfy both $T_J/R_*^3\le(\mu^{1/3}c_i)^3$ and $T_J/R_*^3\le\max(.51,c_i)^3$. Thus the two terms together use at most
+$$
+ \frac14\min\{\mu c_i^3,\max(.51,c_i)^3\}+h_i(.4)^3<.055.
+$$
+The program verifies all eight comparisons. In the exchange of integrals in Section 5.8 both centers coincide, both radii are at most $\rho$, and their total charge satisfies the original band allowance. The two options of Section 5.7 therefore still apply. The face reserves at projected depth at least $.838\rho$ used in Sections 5.11–5.13 are unchanged since the new balls reach only $.4\rho$ and the original exclusion of edges outside the face still holds. With $S_{\rm band}$ added, the finite-family estimate and the same limit give minimum empty fraction greater than $1/17100$.
 
 ## 6. Reproduction and rounding
 

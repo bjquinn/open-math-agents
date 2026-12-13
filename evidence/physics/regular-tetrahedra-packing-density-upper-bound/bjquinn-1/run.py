@@ -1454,6 +1454,72 @@ def paired_edge_boxes(price,amax,boost,ep):
     print("Full and short chord tests",count,flush=True)
 
 
+def band_test(price,ep,amax,rows):
+    # Unit rho, first majorant with full chord, second with short weights.
+    end=rows[-1][0]*C//100
+    n,d=435,1174
+    u,v=n*n,d*d
+    m,l=580,1761
+    g,h=m*m,l*l
+    cap=C//4
+    minz=76*C//100
+    stack=[([-amax,-amax,minz],[0,amax,end+amax])]
+    count=0
+    while stack:
+        (x,y,z),(X,Y,Z)=stack.pop()
+        y=max(x,y)
+        X=min(X,Y)
+        if x>X or y>Y:continue
+        r2=(8*X*X+max(0,x+3*y,-X-3*Y)**2)//8
+        if r2>=amax**2:continue
+        a=u*Z*Z-(v-u)*r2
+        if a<0:continue
+        b=1+isqrt(C*C-r2)
+        ba=1+isqrt(amax**2-r2)
+        rr=d*(1+isqrt(a))
+        s,t=(v*z-rr)//(v-u),divup(v*Z+rr,v-u)
+        def span(k):
+            left=max(z-k,s)
+            right=min(Z+k,t)
+            w=4*max(0,right-max(left,210*C//100))
+            w+=max(0,min(right,159*C//100)-max(left,122*C//100))
+            return min(w,8*k)
+        added=min(Z+ba,end)-max(z-ba,122*C//100)
+        if added<=0: continue
+        left=122*C//100
+        w=span(b)*10000+90*span(1+isqrt((51*C//100)**2-r2))
+        for stop,boost in rows:
+            right=stop*C//100
+            w+=4*boost*max(0,min(Z+ba,right)-max(z-ba,left))
+            left=right
+        count+=1
+        w2=0
+        a1=g*Z*Z-(h-g)*r2
+        if r2<cap**2 and a1>=0:
+            R=l*(1+isqrt(a1))
+            b1=1+isqrt(cap*cap-r2)
+            i=max(z-b1,(h*z-R)//(h-g),0)
+            j=min(Z+b1,divup(h*Z+R,h-g))
+            if i<j:
+                low=mx=0
+                for cut,rate in ep:
+                    hi=cut*C//100
+                    if hi>i:mx=max(mx,rate)
+                    w2+=rate*max(0,min(hi,j)-max(low,i))
+                    low=hi
+                w2=min(w2,2*b1*mx)
+        q=81649658*z//C-divup(X+Y,2)
+        Q1=divup(81649659*Z,C)-(x+y)//2
+        V=volume_cost(-X,Y,Q1,80*C//100)
+        req=3030*V+divup(1910*W*w,8*C*10000)+divup(W*w2,2*cap)
+        if z*z+r2<=(143*C//100)**2:req+=50*W
+        if occupied(price,-x,y,q)>=req:continue
+        if max(X-x,Y-y,Z-z)<3 or count>1250000:
+            raise ArithmeticError((x,y,z,X,Y,Z,count))
+        stack.extend(halve([x,y,z],[X,Y,Z]))
+    print("Extra band boxes",count,flush=True)
+
+
 def opposed_chords(price,scale,t,rmax,rho,eps,L,lam2,penalty,cost,A0,A1,last,den,trim,a,b):
     # Nominal weights for the first family. Keep the old second family.
     lo=Q('.5085')
@@ -1748,11 +1814,37 @@ def packing():
     fan_check()
     total+=central_gain(price,more,price2,rho,L,cost_per_half,eps,t,scale)
     total+=opposed_chords(price2,scale,t,rmax,rho,eps,L,lam2,penalty,cost,A0,A1,last,den,trim,a,b)
+    # Extra charge at a fixed maximum level on a subset of the end band.
+    rates=[4771,4583,4389,4189,3982,3770,3550,3363]
+    rows=[(124+2*i,v) for i,v in enumerate(rates)]
+    J0=1620000
+    require(J0*5==2*last and J0<=1627359 and J0<2059425)
+    require(Q('2.25')*J0/den<=a and Q('.4')*rho<t*scale*rmax)
+    require(Q('.4')<Q('1.22')*Q(435,1174))
+    require(Q('1.38')+Q('.4')==Q('1.78'))
+    require(Q('1.78')<Q('2.1') and Q('.4')<Q('.51'))
+    require(Q('1.22')*(1-Q(435,1174))>Q('.76'))
+    require((Q('.866')-Q(435,1174))*Q('1.22')>Q('.4'))
+    require(Q('.816')*Q('.76')>Q('.578')*Q('.4'))
+    require(Q('1.78')*rho<Q('.5') and Q('.91')**2<1-Q('.4')**2)
+    require(Q('1.009')*(1+Q('.37')/4)+Q('.48')*Q('.16')<2*Q('.91'))
+    require(Q(138,100)*Q(435,1174)>Q('.51'))
+    require(len(rows)==8 and rows[-1][0]==138)
+    for endpt,amt in rows:
+        require(0<amt<=4800 and Q(amt,10000)+Q(1,4)<=1)
+        cap=Q(endpt,100)*Q(435,1174)
+        mx=min((Q(5100,5085)*cap)**3,max(Q('.51'),cap)**3)
+        require(mx/4+Q(amt,10000)*Q('.4')**3<Q('.055'))
+    band_test(price2,[(254,137),(349,40),(1000,19)],40*C//100,rows)
+    innerBand=12*Q('.02')*rho*Q(sum(rates),10000)*(scale*J0/den)**3
+    require(innerBand>Q(987080,10**12))
+    print("Extra band gain, lower trillionths",int(10**12*innerBand))
+    total+=innerBand
     beta=total*(4*P/3)*eps*12/(Q("1.414214")*(L+error))
     print("Packing deficit in units of 1e-12, rounded down:",
           int(10**12*beta/(1+beta)))
     print("Reciprocal deficit, upper thousandths",int(1000*(1+beta)/beta)+1)
-    ceiling=Q(17125,17126)
+    ceiling=Q(17099,17100)
     require(1/(1+beta)<=ceiling)
     print(json.dumps({"interval":["4000/4671",str(ceiling)]}))
 
