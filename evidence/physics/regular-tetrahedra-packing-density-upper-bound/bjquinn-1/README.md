@@ -3,12 +3,14 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{17228}{17229}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{17217}{17218}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/17229$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/17218$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Section 3 measures how the occupied directions change across several concentric spheres. Section 4 uses these stronger local bounds and a tangent estimate to enlarge the balls used to test a nearby face. Section 5 retains an extra band near each end of an edge with weight one quarter. The smaller measuring balls in the band permit two separate overlap bounds, one for the local charge and another for the integrated error. Section 5.1 bounds how many broad faces from other tetrahedra can approach a shifted vertex. This allows different weights in the first sphere test. The calculation retains the correction from revision 25. In Section 5.4 the earlier program could substitute the enlarged cone estimate for the first two-plane term in inclusion-exclusion. That substitution was invalid. The program now takes the minimum of independent upper bounds, includes a direct check at zero thresholds, and uses a shorter cone when the apex is the nearest point. The revised code keeps those independent estimates.
+**Update.** Section 5.5 uses two different endpoint cutoffs to estimate the length removed by a vertex. At small radii the longer cutoff still covers all the edge points being counted. At intermediate radii only the central part needs full weight. A second test on six spheres gives a smaller deletion bound in those regimes. Section 5.6 pays both costs of this change at their larger rates. The local geometric bound and the two overlap tests are unchanged from revision 28. The full argument remains subject to review.
+
+**Previous changes.** Section 3 measures how the occupied directions change across several concentric spheres. Section 4 uses these stronger local bounds and a tangent estimate to enlarge the balls used to test a nearby face. Section 5 retains an extra band near each end of an edge with weight one quarter. The smaller measuring balls in the band permit two separate overlap bounds, one for the local charge and another for the integrated error. Section 5.1 bounds how many broad faces from other tetrahedra can approach a shifted vertex. This allows different weights in the first sphere test. The calculation retains the correction from revision 25. In Section 5.4 the earlier program could substitute the enlarged cone estimate for the first two-plane term in inclusion-exclusion. That substitution was invalid. The program now takes the minimum of independent upper bounds, includes a direct check at zero thresholds, and uses a shorter cone when the apex is the nearest point. The revised code keeps those independent estimates.
 
 ## Method and sources
 
@@ -855,6 +857,45 @@ $$
 $$
 This splits off the constant length up to $i_a$ followed by linear decrease through $i_b$. The checker obtains $S_0>.0006607600$. This is a finite sum and needs no limiting approximation.
 
+#### A second deletion test using the physical trim
+
+For a shifted vertex take **test IA**, a second instance of test I. Keep the center, units and both volume radii. Use ordinary edge length after trimming $M'=2.25$ in local units, $H'=2.60$, $g=1$, $\lambda'=2.16$ and $\lambda'_s=.165$. Use **zero** broad-face allowance. The weighted sphere fraction is
+$$
+ F^{\rm IA}=.1394F_{.13}+.5397F_{.70}+.7991F_{1.77}
+       +1.4343F_{2.12}+3.8972F_{2.40}+.5589F_{2.60}.
+$$
+With $w'$ the new ordinary length, the checker verifies
+$$
+ F^{\rm IA}\ge 2.16V+.165V_s+w'/2 .
+$$
+The same proof as Sections 5.2 through 5.4 applies. Here are the dependencies on scale.
+
+* In the edge test, $M'>2$ still leaves only one eligible edge, and $.816 M'-1>D/3$. The estimate $2(H'+1)r_*<.816$ still excludes one of the end planes. In the nonedge test $3H'r_*<.816$ still excludes the largest threshold. These checks refer to the **largest** test sphere. Only the presence of the edge, the geometry of the wedge and the largest sphere determine which plane may be ignored. The volume bounds still use both radii $.75$ and $.25$.
+* Evaluate the retained halfspaces separately for each sphere using Section 5.2. There is no requirement that the smallest sphere contain the volume balls. If the first threshold is at most minus the sphere radius the area is zero. Even the smallest radius $.13$ is greater than $D/3$, so the owner's three positive rounded-down thresholds are strictly below every test radius. Use the outside-vertex formula for any sphere missing the common vertex. The opposite plane of the owner is absent since $(H'+D)r_*<.816$.
+
+Use $v'_0$ for the lower owner sum for these six spheres. With the same $v_1,v_s$ as before, the length deleted in this new ordinary test at a shifted vertex is bounded by
+$$
+ 2r_j(A_1+\lambda' U_j(v)+\lambda'_s U_{s,j}(v)),\qquad
+ A_1=\sum_R a'_R-v'_0-\lambda'(1-v_1)-\lambda'_s(1-v_s)<4.843142 ,
+$$
+where $a'_R$ are the displayed six coefficients. The calculation checks $0<A_1<A_0$.
+
+Put $d=50000000$, $i_0=\lfloor a_*d/M'\rfloor=1627359$ and $i_1=\lfloor m_*d/M'\rfloor=2801192$. Use mixing fractions
+$$
+ z_j=1\ (j\le i_0),\quad z_j=3/4\ (i_0<j\le i_1),\quad z_j=0\ (j>i_1).
+$$
+Write $I,I'$ for the two ordinary deletion indicators for a fixed vertex at this level. The actual weighted deletion is at most $(1-z_j)I+z_j I'$ pointwise on every edge. At the first levels the longer trim still includes every positive-weight point of the original deletion. At the middle levels the longer trim still includes the entire deleted main interval. A band point can contribute at most $1/4$, covered by the ordinary test I alone with coefficient $1/4$. At the last levels use test I alone. The two tests share the same vertex ball. This comparison changes only the bound on deleted length. The actual surviving sets and their order by inclusion are unchanged.
+
+Consequently in (8) we may increase $S_0$ by
+$$
+ 8(A_0-A_1)\sum_{j=1}^n z_j r_j\Delta_j
+  =2(A_0-A_1)\frac{(\sigma/d)^3}{d}
+   \big(M_1(i_0)+3M_1(i_1)\big),\qquad
+ M_1(k)=k^4-(k(k-1)/2)^2 ,
+$$
+since $M_1(j)-M_1(j-1)=j(j^3-(j-1)^3)$. The factor 8 comes from the four vertices and the diameter factor 2 in each deletion estimate. In return use
+$B'_j(v)=2.16U_j(v)+.165U_{s,j}(v)$ in place of $B_j(v)$ at **every** level. These coefficients dominate both tests, because the void fractions are nonnegative. From here on $S_0$ includes the increase and (8) uses $B'_j$. The increased sum exceeds $.00066121$.
+
 ### 5.6. Sharing the cost of overlapping measurements
 
 Let $\mathcal V$ be the complement of the finite union of the closed bodies and write $B(y,r)$ for the open ball. Set $\rho=\rho_*$, $\lambda_2=.303$, $h_2=.80$, $G=.191$. For a void point $y$ put
@@ -885,7 +926,7 @@ Let $\Omega$ be the void within distance $r'=(1+h_2)\rho$ of the bodies. It cont
 $$
  N S_0(4\pi/3)\varepsilon\ \le\ \int_\Omega(C(y)+P_0 k(y)+P_s k_s(y))\,dy ,
 $$
-with $(\lambda,\lambda_s,g)=(2.006,.1186,1.000)$ from test I and
+with $(\lambda,\lambda_s,g)=(2.16,.165,1.000)$ from the larger rates in test IA and
 $$
  P_0=\varepsilon\frac{2\lambda}{g}(\sigma/.75)^3\,3r_* <
  \frac{.005 L}{1+\lambda_2},\qquad
@@ -937,7 +978,7 @@ $$
 $$
 In particular $E/L<.00357$. The argument allows void to be highly clustered. There is no independence or uniformity assumption about the positions of the gaps.
 
-Dividing by occupied volume $N\sqrt2/12$ gives a lower bound $\beta$ on the void-to-occupied ratio, using outward rounding in the program. The resulting empty fraction $\beta/(1+\beta)$ is greater than $1/17229$.
+Dividing by occupied volume $N\sqrt2/12$ gives a lower bound $\beta$ on the void-to-occupied ratio, using outward rounding in the program. The resulting empty fraction $\beta/(1+\beta)$ is greater than $1/17218$.
 
 For an infinite packing take the finite subfamily meeting a ball of radius $A$. Finiteness follows from positive volume and bounded diameter. Its whole volume and all the void charged for this subfamily lie inside radius $A+1+r'$. Only emptiness relative to the finite subfamily is needed for this comparison. Thus the original occupied volume inside radius $A$ is at most the enlarged ball's volume divided by $1+\beta$. The enlargement factor tends to 1 uniformly in the center. The same argument works for cubes. Taking the upper limit and supremum gives the claimed upper bound.
 

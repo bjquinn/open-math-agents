@@ -1146,6 +1146,24 @@ def packing():
     print("Inner owner upper billionths",int(vsmall*10**9)+1)
     A0=(numerator(price,pay)-small*(1-vsmall)+broad)/10000
     require(A0>0)
+    # Test IA applies to ordinary length with a longer trim.
+    more=[(r*C//100,k) for r,k in [(13,1394),(70,5397),(177,7991),
+           (212,14343),(240,38972),(260,5589)]]
+    cut=Q(9,4)
+    cap=Q(13,5)
+    require(g==1 and mt==2 and cap==Q(more[-1][0],C))
+    require(more==sorted(more) and all(k>0 and r>C*D for r,k in more[2:]))
+    require(all(k>0 and r>C*D/3 for r,k in more))
+    require(3*cap*rmax<Q(".816") and 2*(cap+1)*rmax<Q(".816"))
+    require((cap+D)*rmax<Q(".816") and cut*rmax<Q(1,2))
+    require(cut>mt and cut*C==225*C//100)
+    high,inner=21600,1650
+    require(0<pay<=high and 0<small<=inner)
+    other_bodies(more,75*C//100,high,small=inner)
+    affected_edges(more,75*C//100,225*C//100,high,10000,small=inner)
+    A1=(numerator(more,high)-inner*(1-vsmall))/10000
+    require(0<A1<A0)
+    print("Long trim cost, upper billionths",int(A1*10**9)+1)
     print("Upper cost in billionths",int(A0/g*10**9)+1)
     # Affine on either side of the trim crossing. For a - b*j,
     # sum (a-b*j)*(j^3-(j-1)^3) by telescoping the first moments.
@@ -1167,6 +1185,17 @@ def packing():
     print("Band indices and extra sum in trillionths",i,j,int(add*10**12))
     require(add>0)
     total+=add
+    # The long trim covers all weight up to u. Up to v it covers
+    # at least the main interval, so use 3/4 long and 1/4 ordinary.
+    u,v=int(a*den/cut),int(trim*den/cut)
+    require(0<u<v<split and cut*u<=a*den<cut*(u+1))
+    require(cut*v<=trim*den<cut*(v+1))
+    def moment(n):
+        return n**4-(n*(n-1)//2)**2
+    gain=(scale/den)**3*2*(A0-A1)/den*(moment(u)+3*moment(v))
+    require(gain>0)
+    print("Long trim indices and gain, lower trillionths",u,v,int(gain*10**12))
+    total+=gain
     print("Trim crossing and level count",split,last)
     print("Survival sum, lower trillionths",int(total*10**12))
     # An active vertex reserves extra area in test II.
@@ -1178,7 +1207,7 @@ def packing():
     area=sum(Q(k,10000)*omega*max(0,1-d/(Q(R,C)*rho))**2 for R,k in price2)
     require(area>bonus)
     L=2*rho/G
-    penalty=eps*(scale/h)**3*2*lam/g*3*rmax
+    penalty=eps*(scale/h)**3*2*Q(high,10000)/g*3*rmax
     allowance=L*bonus/(1+lam2)
     require(penalty<allowance)
     print("Cost and allowance, outward millionths",
@@ -1189,7 +1218,7 @@ def packing():
     reserve=Q(105,10000)
     cone=sum(Q(k,10000)*omega*max(0,1-dsmall/(Q(R,C)*rho))**2 for R,k in price2)
     require(cone>bonus+reserve)
-    cost=eps*(4*scale)**3*2*Q(small,10000)/g*3*rmax
+    cost=eps*(4*scale)**3*2*Q(inner,10000)/g*3*rmax
     allowed=L*reserve/(1+lam2)
     require(cost<allowed)
     print("Extra cost and allowance, outward millionths",
@@ -1201,7 +1230,7 @@ def packing():
     print("Packing deficit in units of 1e-12, rounded down:",
           int(10**12*beta/(1+beta)))
     print("Reciprocal deficit, upper thousandths",int(1000*(1+beta)/beta)+1)
-    ceiling=Q(17228,17229)
+    ceiling=Q(17217,17218)
     require(1/(1+beta)<=ceiling)
     print(json.dumps({"interval":["4000/4671",str(ceiling)]}))
 
