@@ -1520,6 +1520,78 @@ def band_test(price,ep,amax,rows):
     print("Extra band boxes",count,flush=True)
 
 
+def gap_test(price,ep,rows):
+    # All gap radii contribute to the same pointwise cost.
+    amax=28*C//100
+    bands={}
+    for left,right,r,k in rows:
+        bands.setdefault(r*C//100,[]).append((left*C//100,right*C//100,k))
+    bands=sorted(bands.items(),reverse=True)
+    n,d=435,1174
+    u,v=n*n,d*d
+    m,l=580,1761
+    g,h=m*m,l*l
+    cap=C//4
+    minz=178*C//100
+    stack=[([-amax,-amax,minz],[0,amax,238*C//100])]
+    count=0
+    while stack:
+        (x,y,z),(X,Y,Z)=stack.pop()
+        y=max(x,y)
+        X=min(X,Y)
+        if x>X or y>Y:continue
+        r2=(8*X*X+max(0,x+3*y,-X-3*Y)**2)//8
+        if r2>=amax**2:continue
+        a=u*Z*Z-(v-u)*r2
+        if a<0:continue
+        b=1+isqrt(C*C-r2)
+        rr=d*(1+isqrt(a))
+        s,t=(v*z-rr)//(v-u),divup(v*Z+rr,v-u)
+        def span(k):
+            left=max(z-k,s)
+            right=min(Z+k,t)
+            w=4*max(0,right-max(left,210*C//100))
+            w+=max(0,min(right,159*C//100)-max(left,122*C//100))
+            return min(w,8*k)
+        extra=0
+        for radius,intervals in bands:
+            if radius*radius<=r2:break
+            width=1+isqrt(radius*radius-r2)
+            lo=z-width
+            hi=Z+width
+            for left,right,rate in intervals:
+                if lo<right and hi>left:
+                    extra+=rate*(min(hi,right)-max(lo,left))
+        if not extra:continue
+        w=span(b)*10000+90*span(1+isqrt((51*C//100)**2-r2))+4*extra
+        count+=1
+        w2=0
+        a1=g*Z*Z-(h-g)*r2
+        if r2<cap**2 and a1>=0:
+            R=l*(1+isqrt(a1))
+            b1=1+isqrt(cap*cap-r2)
+            i=max(z-b1,(h*z-R)//(h-g),0)
+            j=min(Z+b1,divup(h*Z+R,h-g))
+            if i<j:
+                low=mx=0
+                for cut,rate in ep:
+                    hi=cut*C//100
+                    if hi>i:mx=max(mx,rate)
+                    w2+=rate*max(0,min(hi,j)-max(low,i))
+                    low=hi
+                w2=min(w2,2*b1*mx)
+        q=81649658*z//C-divup(X+Y,2)
+        Q1=divup(81649659*Z,C)-(x+y)//2
+        V=volume_cost(-X,Y,Q1,80*C//100)
+        req=3030*V+divup(1910*W*w,8*C*10000)+divup(W*w2,2*cap)
+        if z*z+r2<=(143*C//100)**2:req+=50*W
+        if occupied(price,-x,y,q)>=req:continue
+        if max(X-x,Y-y,Z-z)<3 or count>950000:
+            raise ArithmeticError((x,y,z,X,Y,Z,count))
+        stack.extend(halve([x,y,z],[X,Y,Z]))
+    print("Gap boxes",count,flush=True)
+
+
 def opposed_chords(price,scale,t,rmax,rho,eps,L,lam2,penalty,cost,A0,A1,last,den,trim,a,b):
     # Nominal weights for the first family. Keep the old second family.
     lo=Q('.5085')
@@ -1840,11 +1912,52 @@ def packing():
     require(innerBand>Q(987080,10**12))
     print("Extra band gain, lower trillionths",int(10**12*innerBand))
     total+=innerBand
+    # Gap between the original end interval and the main part (Section 5.18).
+    gaps=[
+        (186,190,8,3890), (190,192,10,1170), (190,192,12,1400),
+        (192,194,8,340), (192,194,14,290), (196,198,8,470),
+        (198,200,8,1690), (200,202,8,1730), (200,202,10,600),
+        (200,202,14,400), (202,204,8,2610), (202,204,10,1540),
+        (202,204,12,1570), (202,204,14,1450), (202,204,16,550),
+        (204,206,10,1560), (204,206,12,740), (204,206,14,1210),
+        (204,206,16,1280), (204,206,18,1050), (204,206,20,1430),
+        (204,206,22,190), (204,206,24,700), (206,208,14,440),
+        (206,208,16,1360), (206,208,18,360), (206,208,20,1440),
+        (206,208,22,150), (206,208,24,800), (206,208,28,3560),
+        (208,210,8,360), (208,210,16,1120), (208,210,18,450),
+        (208,210,20,1550), (208,210,22,840), (208,210,24,1610),
+        (208,210,26,670), (208,210,28,1550),
+    ]
+    require(len(gaps)==38 and last%100==0 and last*28//100==1134000)
+    require(1134000<1627359 and 1134000<2059425)
+    require(Q('2.25')*1134000/den<Q('1.86')*rho)
+    require(Q('.28')<Q('1.86')*Q(435,1174))
+    require(Q('1.78')>Q('1.44') and Q('2.38')*rho<Q('.5'))
+    require(Q('.816')*Q('1.78')-Q('.28')>0)
+    require((Q('2.38')+Q('.28')+T)*rho<Q('.816'))
+    for left,right,r,k in gaps:
+        require(0<k<10000 and 0<r<=28 and 186<=left<right<=210)
+        require(left-r>=178 and right+r<=238)
+    for i in range(186,210):
+        charge=sum(k for left,right,r,k in gaps if left<=i<right)
+        require(charge<=10000)
+    require(Q('.28')**3<Q('.055'))
+    require(sum((right-left)*k for left,right,r,k in gaps)<100000)
+    require(Q('.96')**2==1-Q('.28')**2)
+    require(Q('1.009')*(Q('.96')+Q('.28')+Q('.37')/4)+Q('.1')
+            <2*Q('.96')-Q('.013'))
+    gap_test(price2,[(254,137),(349,40),(1000,19)],gaps)
+    gapUnits=sum((right-left)*k*r**3 for left,right,r,k in gaps)
+    require(gapUnits==545439200)
+    gapGain=12*rho*(scale*rmax)**3*Q(gapUnits,10**12)
+    require(gapGain>Q(129037,10**12))
+    print("Gap gain, lower trillionths",int(10**12*gapGain))
+    total+=gapGain
     beta=total*(4*P/3)*eps*12/(Q("1.414214")*(L+error))
     print("Packing deficit in units of 1e-12, rounded down:",
           int(10**12*beta/(1+beta)))
     print("Reciprocal deficit, upper thousandths",int(1000*(1+beta)/beta)+1)
-    ceiling=Q(17099,17100)
+    ceiling=Q(17096,17097)
     require(1/(1+beta)<=ceiling)
     print(json.dumps({"interval":["4000/4671",str(ceiling)]}))
 

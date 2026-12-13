@@ -3,12 +3,14 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{17099}{17100}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{17096}{17097}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/17100$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/17097$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Section 5.17 uses some of the edge length already covered by the corner estimate to pay for additional, smaller measurements. It improves the proposed minimum empty fraction from $1/17126$ to $1/17100$ for unrestricted packings. The full argument needs independent review.
+**Update.** Section 5.18 counts additional small neighborhoods on a previously unused stretch of each edge. The proposed minimum empty fraction increases from $1/17100$ to $1/17097$. This step works with arbitrary rotations. Independent review of the geometry is still needed.
+
+**Previous update.** Section 5.17 uses some of the edge length already covered by the corner estimate to pay for additional, smaller measurements. It improves the proposed minimum empty fraction from $1/17126$ to $1/17100$ for unrestricted packings. The full argument needs independent review.
 
 **Whole neighbors.** Section 5.16 uses the integer number of neighbors in one of two length classes around a shifted vertex. It gives a stronger estimate for their combined length. The resulting minimum empty fraction improves from $1/17129$ to $1/17126$ for unrestricted packings. The geometric argument and the correspondence of the interval computation with the geometric bounds still need independent review.
 
@@ -1657,8 +1659,49 @@ $$
 $$
 The program verifies all eight comparisons. In the exchange of integrals in Section 5.8 both centers coincide, both radii are at most $\rho$, and their total charge satisfies the original band allowance. The two options of Section 5.7 therefore still apply. The face reserves at projected depth at least $.838\rho$ used in Sections 5.11–5.13 are unchanged since the new balls reach only $.4\rho$ and the original exclusion of edges outside the face still holds. With $S_{\rm band}$ added, the finite-family estimate and the same limit give minimum empty fraction greater than $1/17100$.
 
+### 5.18. Measurements in the gap between the two intervals
+
+Use distance $s$ along an edge from its nearer end in units of $\rho$. The original weight is zero when $1.59<s<2.10$. In this interval the ordinary deletion tests still charged length. We can use part of it while keeping the same estimates for both types of overlap. The second family and the additional measurements of Section 5.17 stay unchanged.
+
+**Weights and deletion.** Use the 38 tuples $(l,u,r,k)$ in **gaps** in the verifier. A tuple adds measurements at points with $l/100<s<u/100$, up to null sets of endpoints. Its multiplier is $k/10000$, its final permitted level is $J_r=rn/100$, and $n=4050000$. All these levels are integers. At these points, although the old edge weight was zero, apply the same trim and shifted vertex exclusions as in Section 5.5. Use the last surviving level at or below $J_r$, or contribute nothing if there is none. Each tuple uses the ordinary cubic weights $R_j^3$, without the increase in Section 5.13. Its measurement is otherwise the same as the extra copy of Section 5.17, counted in the first family.
+
+All tuples have $1.86\le l/100<u/100\le2.10$ and $r\le28$. Thus
+$$
+ J_r\le1134000<i_0,\qquad 2.25r_{J_r}<1.86\rho .
+$$
+In particular all points are eligible for the longer trim through the levels in use. Test IA charges ordinary deleted length on this entire part of each edge at all such levels. For every hundredth of the coordinate the sum of all applicable multipliers is at most one, even before removing copies whose last level has passed. Thus at each deleted point the additional weighted increments sum to at most $\Delta_j$, below the $\mu\Delta_j$ available from the already charged length there. We do not change the deletion estimate, the vertex costs or any allowance from a later level. We keep the original baseline estimates on the main and end intervals. This argument uses a bound on the total deleted length, without presuming that a particular new measurement survives.
+
+The increase in the guaranteed sum inside the common factor $NP$ of (15) is therefore the nominal sum before exclusions,
+$$
+ S_{\rm gap}=12\rho R_*^3\sum_{(l,u,r,k)}
+          \frac{(u-l)kr^3}{10^{12}}
+       =12\rho R_*^3\frac{545439200}{10^{12}}
+       >\frac{129037}{10^{12}} .
+$$
+There are two ends per edge. The denominator in the summand accounts for the interval width, multiplier and cube of the radius ratio.
+
+**Simultaneous local cost.** Work at a void point in units of $\rho$. Use the bounds below on any body with positive additional length from this section. The line distance $d$ is at most $.28$, and the axial projection from the near end is $1.78\le z\le2.38$ by the bounds on $(l-r)/100$ and $(u+r)/100$. No contribution of positive length from Section 5.17 can occur on this same edge at that point, since its projection must be below $1.78$ from the corresponding end. The opposite end is too far away. The new radii are below $\kappa s$ since $.28<1.86\kappa$. As in Section 5.3 there is only one contributing edge on this body. Two incident positions at distances $s,s'$ from their common endpoint are at least $(s+s')/2$ apart, exceeding the sum of the allowed radii. Opposite edges cannot both contribute. The second family's allowed radius coefficient $580/1761$ is smaller than $\kappa$.
+
+The near end plane has positive clearance at least $.816(1.78)-.28$, and the far plane misses all test spheres since $(2.38+.28+2.68)\rho<.816$. Neither endpoint is an active vertex since the near endpoint distance is at least $1.78\rho>1.44\rho$ and the far endpoint is farther. The other vertices are at line distance $\sqrt3/2$ in physical units. Thus with ordered incident margins $x\le y$ we have $-.28\le x\le0$, $x\le y\le.28$, and the same end margin $\sqrt{2/3}z-(x+y)/2$ as in Section 5.17.
+
+For each tuple set $b_r=\sqrt{(r/100)^2-d^2}$ if real, omitting that tuple otherwise. In (11) replace the first length by
+$$
+ w+.009w_a+
+ \sum_{(l,u,r,k)}\frac{k}{10000}
+ \left|(l/100,u/100)\cap[z-b_r,z+b_r]\right|.
+$$
+This overestimates all the new contributions, adding the full permitted chords even for measurements with a common center. As in Section 5.17 the ordinary and short lengths $w,w_a$ are taken before the increase of Section 5.13. The new sum is less than $.1$ even if every interval contributes in full. With $B=\sqrt{1-d^2}\ge.96$, the main length is at most $B+.28$ since it starts at $2.10$ and $z\le2.38$. Hence the display is at most
+$$
+ 1.009(B+.28+.37/4)+.1<2B-.013 .
+$$
+This retains the full chord estimate for the second option of Section 5.7.
+
+The function **gap_test** checks (11) with the displayed first length over the box of incident margins and projections just given. It uses the outward bounds of **band_test** for the original two families and all sphere and volume terms. For each distinct radius it subtracts a lower bound on $d^2$, rounds the square root upwards, expands the projection interval by this amount in both directions and intersects with each applicable strip. Each weighted length enters separately even where strips coincide. The new part is summed before comparison to the occupied sphere bound. A box with no possible new positive length needs only the preceding sections. All other bodies also use those preceding estimates.
+
+**Exchange of integrals and face reserves.** In units of $R_*^3$ the total weight at each of the new positions is at most $.28^3<.055$, because the sum of multipliers there is at most one. The enlarged ball estimate in Section 5.7 uses $.945 L_{1.1666}+.055 L_{.67}$, so the $.055$ allowance extends to this interval as well. Its distance from the near end in enlarged units is at least $1.86/1.8>.67$. The new balls have radius at most $.28\rho$ and cannot reach the face reserves at projected depth at least $.838\rho$ from the edges in that face. Edges outside that face still obey the trim $2r_j$. Thus the integrated error and the face arguments remain valid. With $S_{\rm gap}$ included, (15) and the limit in Section 5.8 yield minimum empty fraction greater than $1/17097$.
+
 ## 6. Reproduction and rounding
 
-I selected the test measures by floating-point numerical optimization. The verifier checks the three-piece comparison on intervals of two line distances and a face offset. It takes the measures as rational witnesses and checks the two-variable inequalities over the entire threshold regions. It then checks the derivative estimates, the five radii, the ray bounds for tips, the joint entry ranges of the early neighbors, the joint surface and volume inequality, the three-plane cases, the box checks including the extra end bands, the owner’s two shell sums, the sum over all trimming levels, the cost of active corners, the two alternatives for the convolution error, the combined cost of both measurements, the numerical bounds for the five transitions, the face reserves, the two cap scales, the projected margin constraints, the loss for opposite chord positions, the two endpoint length bounds, the revised level sum, both band corrections, the two stronger length coefficients, the two alternatives for each neighbor, the integer count and the final ratio. In addition to the arctangent calculation of Section 3.5, I use alternating series for Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$ and cosine for the dihedral angle. Square roots are bounded by integer square roots or by squaring nonnegative bounds. The upper endpoint is rounded outward.
+I selected the test measures by floating-point numerical optimization. The verifier checks the three-piece comparison on intervals of two line distances and a face offset. It takes the measures as rational witnesses and checks the two-variable inequalities over the entire threshold regions. It then checks the derivative estimates, the five radii, the ray bounds for tips, the joint entry ranges of the early neighbors, the joint surface and volume inequality, the three-plane cases, the box checks including the extra end bands, the owner’s two shell sums, the sum over all trimming levels, the cost of active corners, the two alternatives for the convolution error, the combined cost of both measurements, the numerical bounds for the five transitions, the face reserves, the two cap scales, the projected margin constraints, the loss for opposite chord positions, the two endpoint length bounds, the revised level sum, both band corrections, the two stronger length coefficients, the two alternatives for each neighbor, the integer count, the combined gap measurements and the final ratio. In addition to the arctangent calculation of Section 3.5, I use alternating series for Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$ and cosine for the dihedral angle. Square roots are bounded by integer square roots or by squaring nonnegative bounds. The upper endpoint is rounded outward.
 
 The program checks the arithmetic. The continuum arguments, geometry and passage to arbitrary packings require mathematical review.
