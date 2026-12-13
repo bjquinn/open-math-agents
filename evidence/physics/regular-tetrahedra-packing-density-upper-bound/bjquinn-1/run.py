@@ -1080,6 +1080,88 @@ def numerator(spheres,pay):
     return sum(k for H,k in spheres)-Q(v0,W)-pay*(1-v1)
 
 
+def corner_layer(price):
+    bound=45*C//100
+    stack=[([-bound]*3,[0,bound,bound])]
+    count=0
+    while stack:
+        (a,b,c),(A,B,D)=stack.pop()
+        b=max(b,a)
+        c=max(c,b)
+        B=min(B,D)
+        A=min(A,B)
+        if a>A or b>B or c>D:continue
+        r2=sum(max(x,0,-y)**2 for x,y in [(a,A),(b,B),(c,D),(a+b+c,A+B+D)])
+        if 3*r2>4*bound**2:continue
+        count+=1
+        need=3030*volume_cost(-A,B,D,80*C//100)+165*W
+        if occupied(price,-a,b,c)>=need:continue
+        require(count<60000)
+        stack.extend(halve([a,b,c],[A,B,D]))
+    print("Corner layer",count,flush=True)
+
+
+def second_layer(price):
+    # Distances are in rho units. The new length has three rates.
+    cm=25
+    ep=[(254,137),(349,40),(1000,19)]
+    n,d=435,1174
+    u,v=n*n,d*d
+    cap=cm*C//100
+    end=380*C//100
+    m,l=580,1761
+    g,h=m*m,l*l
+    zs=[0,267*C//100,312*C//100,end]
+    stack=[([-cap,-cap,a],[0,cap,b]) for a,b in zip(zs,zs[1:])]
+    count=0
+    while stack:
+        (x,y,z),(X,Y,Z)=stack.pop()
+        y=max(x,y)
+        X=min(X,Y)
+        if x>X or y>Y:continue
+        r2=(8*X*X+max(0,x+3*y,-X-3*Y)**2)//8
+        if r2>cap**2 or 8*r2>Z*Z:continue
+        count+=1
+        a1=g*Z*Z-(h-g)*r2
+        if a1<0:continue
+        R=l*(1+isqrt(a1))
+        b1=1+isqrt(cap*cap-r2)
+        i=max(z-b1,(h*z-R)//(h-g),0)
+        j=min(Z+b1,divup(h*Z+R,h-g))
+        if j<=i:continue
+        w2=mx=0
+        low=0
+        for cut,rate in ep:
+            hi=cut*C//100
+            if hi>i:mx=max(mx,rate)
+            w2+=rate*max(0,min(hi,j)-max(low,i))
+            low=hi
+        w2=min(w2,2*b1*mx)
+        b=1+isqrt(C*C-r2)
+        a=u*Z*Z-(v-u)*r2
+        w=0
+        if a>=0:
+            r=d*(1+isqrt(a))
+            left=max(z-b,(v*z-r)//(v-u))
+            right=min(Z+b,divup(v*Z+r,v-u))
+            w=4*max(0,right-max(left,210*C//100))
+            w+=max(0,min(right,159*C//100)-max(left,122*C//100))
+            w=min(w,8*b)
+        q=81649658*z//C-divup(X+Y,2)
+        Q1=divup(81649659*Z,C)-(x+y)//2
+        V=volume_cost(-X,Y,Q1,80*C//100)
+        req=3030*V+divup(1910*W*w,8*C)
+        if z*z+r2<=(143*C//100)**2:req+=50*W
+        if z*z+r2<=(75*C//100)**2:req+=105*W
+        req+=divup(W*w2,2*cap)
+        if z*z+r2<=(45*C//100)**2:req+=10*W
+        if occupied(price,-x,y,q)>=req:continue
+        require(count<=350000)
+        stack.extend(halve([x,y,z],[X,Y,Z]))
+    print('Second layer boxes',count,flush=True)
+
+
+
 def packing():
     angles()
     scale=Q(500,587)
@@ -1226,11 +1308,43 @@ def packing():
     error=lam2*eps/(t*h2)**3*2*outer/Q(".135")
     print("Convolution error over L, upper millionths",int(error/L*10**6)+1)
     require(Q("1.414214")**2>2)
+    # A second, smaller family of measuring balls on all six edges.
+    require(last==4050000 and last%4==0 and scale==Q(500,587))
+    n2=last//4
+    r2=Q(n2,den)
+    p2=rho/4
+    require(p2==t*scale*r2 and cut==Q(9,4))
+    k=Q(435,1174)
+    k2=Q(580,1761)
+    require(k2==t*scale/cut and 9*k2**2<1 and k< Q('.371'))
+    require(Q('.060')<rho<Q('.0601') and p2<Q('.016'))
+    require(Q('.866')**2<Q(3,4) and Q('.866')-Q('.371')>Q(1,4)/Q('1.22'))
+    require(Q('.81649658')**2<Q(2,3)<Q('.81649659')**2)
+    require(Q('.816')*Q('3.8')-Q('.25')>T and T==Q('2.68'))
+    require(k*Q('2.8')>1 and Q('3.55')*k2>Q('.25'))
+    require((D+h)*r2<Q('.45')*rho and (1-k)*Q('1.22')>Q('.45'))
+    require(cut*r2<Q('2.54')*rho and Q('4.8')*rho<Q(1,2))
+    corner_layer(price2)
+    second_layer(price2)
+    rate=Q(137,10000)
+    base=(6*19+12*rho*(Q('2.54')*97+Q('3.49')*21))/10000
+    slope=rate*(12*cut+8*A1)/den
+    require(base>slope*n2)
+    S2=(scale/den)**3*primitive(base,slope,n2)
+    require(S2>0)
+    factor=L/(2*p2*(1+lam2))
+    charge=factor*rate*(penalty+cost)/4
+    budget=L*Q('.001')/(1+lam2)
+    require(charge<budget)
+    print("Second layer cost and allowance, outward billionths",
+          int(charge*10**9)+1,int(budget*10**9))
+    print("Second layer gain, lower trillionths",int(factor*S2*10**12))
+    total+=factor*S2
     beta=total*(4*P/3)*eps*12/(Q("1.414214")*(L+error))
     print("Packing deficit in units of 1e-12, rounded down:",
           int(10**12*beta/(1+beta)))
     print("Reciprocal deficit, upper thousandths",int(1000*(1+beta)/beta)+1)
-    ceiling=Q(17217,17218)
+    ceiling=Q(17172,17173)
     require(1/(1+beta)<=ceiling)
     print(json.dumps({"interval":["4000/4671",str(ceiling)]}))
 

@@ -3,12 +3,14 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{17217}{17218}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{17172}{17173}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/17218$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/17173$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Section 5.5 uses two different endpoint cutoffs to estimate the length removed by a vertex. At small radii the longer cutoff still covers all the edge points being counted. At intermediate radii only the central part needs full weight. A second test on six spheres gives a smaller deletion bound in those regimes. Section 5.6 pays both costs of this change at their larger rates. The local geometric bound and the two overlap tests are unchanged from revision 28. The full argument remains subject to review.
+**Update.** Section 5.9 uses a second family of smaller balls along all six edges, with the most weight near their ends. One inequality limits the total claimed by both measurements even where they overlap. The base estimate in Section 5.8 is retained as an intermediate result. The full argument remains subject to mathematical review.
+
+**Earlier endpoint change.** Section 5.5 uses two different endpoint cutoffs to estimate the length removed by a vertex. At small radii the longer cutoff still covers all the edge points being counted. At intermediate radii only the central part needs full weight. A second test on six spheres gives a smaller deletion bound in those regimes. Section 5.6 pays both costs of this change at their larger rates. The local geometric bound and the two overlap tests are unchanged from revision 28. The full argument remains subject to review.
 
 **Previous changes.** Section 3 measures how the occupied directions change across several concentric spheres. Section 4 uses these stronger local bounds and a tangent estimate to enlarge the balls used to test a nearby face. Section 5 retains an extra band near each end of an edge with weight one quarter. The smaller measuring balls in the band permit two separate overlap bounds, one for the local charge and another for the integrated error. Section 5.1 bounds how many broad faces from other tetrahedra can approach a shifted vertex. This allows different weights in the first sphere test. The calculation retains the correction from revision 25. In Section 5.4 the earlier program could substitute the enlarged cone estimate for the first two-plane term in inclusion-exclusion. That substitution was invalid. The program now takes the minimum of independent upper bounds, includes a direct check at zero thresholds, and uses a shorter cone when the apex is the nearest point. The revised code keeps those independent estimates.
 
@@ -982,8 +984,90 @@ Dividing by occupied volume $N\sqrt2/12$ gives a lower bound $\beta$ on the void
 
 For an infinite packing take the finite subfamily meeting a ball of radius $A$. Finiteness follows from positive volume and bounded diameter. Its whole volume and all the void charged for this subfamily lie inside radius $A+1+r'$. Only emptiness relative to the finite subfamily is needed for this comparison. Thus the original occupied volume inside radius $A$ is at most the enlarged ball's volume divided by $1+\beta$. The enlargement factor tends to 1 uniformly in the center. The same argument works for cubes. Taking the upper limit and supremum gives the claimed upper bound.
 
+### 5.9. A second measurement on the same edges
+
+The preceding argument leaves part of the sphere budget unused very near an edge. We use it at a smaller scale. Both sets of measurements are made in the original packing. They may overlap even on the same edge. The bound below on their **sum** is what permits their simultaneous use.
+
+Use $n_2=1012500$, exactly a quarter of the original number of levels. Keep the same $r_j,R_j,t,\sigma,D,\Delta_j$. Set
+$$
+ p=\rho/4=t R_{n_2},\qquad c=9/4,\qquad
+ \kappa_2=t\sigma/c=580/1761.
+$$
+In this section $c$ is the new endpoint trim multiplier. For each labeled edge coordinate $s$ (physical length) take $a=\min(s,1-s)/\rho$. The new weight $\xi(s)$ is $.0137$ up to $a=2.54$, $.0040$ for $2.54<a\le3.49$ and $.0019$ beyond that. At level $j\le n_2$ apply the trim $c r_j$ at both ends and delete the same shifted vertex balls of radius $r_j$ as in Section 5.5. Use test IA on the entire deletion, and multiply its length estimate by $\xi_{\max}=.0137$. Before any deletion the total weighted length per body after trimming is
+$$
+ B_j=\frac{6(19)+12\rho(97\cdot2.54+21\cdot3.49)}{10000}-12 c r_j\xi_{\max}.
+$$
+This follows by adding the two increases in weight above the central rate. The trim never reaches the first change of weight.
+
+The surviving sets for this second family are nested. On each edge take the last surviving radius for this family and form $C_2$ just as for $C$ in Section 5.6, now with $\xi$ instead of $\eta$. The local theorem (3) applies for the same reasons. Let $k_2$ count vertices which can contribute either vertex correction for this family at any of these levels. Each such vertex is within $(D+.75)r_{n_2}<.45\rho$. Denote by $P_0,P_s$ the final larger rates in Section 5.6, so the same calculation over a quarter as many levels gives
+$$
+\begin{aligned}
+ S_2 &= \sum_{j=1}^{n_2} (B_j-8\xi_{\max} A_1 r_j)\Delta_j,\\
+ N(4\pi/3)\varepsilon S_2
+ &\le \int_\Omega (C_2+\xi_{\max}(P_0+P_s)k_2/4).
+\end{aligned} \tag{10}
+$$
+Both errors have been charged at their maxima. The affine sum uses the same closed formula as in Section 5.5, with $n_2$ terms. No factor in the geometric ball radius has been changed for a fixed index.
+
+#### Combined bound for a single tetrahedron
+
+Work in units of $\rho$ about a void point. The main eligible length $w$ is the body's contribution to $l/\rho$ in Section 5.6. Define $w_2$ similarly with weight $\xi$, replacing the physical eligibility radii by $\min(p,\kappa_2 s,\kappa_2(1-s))$. For this body let $i,i_s,i_2$ be the indicators for $k,k_s,k_2$. The strengthened version of test II is
+$$
+ F\ \ge\ .303 V+.191 w/2+\frac{w_2}{2(p/\rho)}
+               +.005 i+.0105 i_s+.001 i_2 . \tag{11}
+$$
+Only $w_2>0$ or $i_2=1$ needs a new check.
+
+If $i_2=1$ and $w_2=0$, then $w=0$ by the lower limit $(1-\kappa)1.22>.45$ on vertex distance for an eligible point on an incident edge, and the distance to nonincident edges. The three inward plane margins at the close vertex are in $[-.45,.45]$. Their squared sum plus the square of their sum, multiplied by $3/4$, is the squared distance to that vertex by the inverse Gram matrix of Section 4.1. The opposite face is irrelevant since $.45+2.68$ in local units is less than an altitude. Function **corner_layer** sorts the three margins, takes the smallest nonpositive, rejects boxes by this squared distance and checks $F\ge.303V+.0165$ with the sphere and volume rules of Sections 5.2 to 5.4.
+
+Now suppose $w_2>0$. The void point is at most $.25$ from a contributing edge line, in the same local units. No other edge can contribute either length. For an adjacent edge, a candidate center at distance $b$ from the common endpoint has distance at least $(\sqrt3/2)b$ from the first line. A main contribution requires $b\ge1.22$ and radius at most $\kappa b$, impossible since $(.866-.371)1.22>.25$. Two new contributions would require the direction of the void point from the common vertex to be within $\arcsin\kappa_2<30^\circ$ of both edges. Opposite edges are farther apart than $1.25\rho$ in physical units.
+
+Let $z$ be the projected coordinate along the line from the nearer endpoint. The projection is between the two endpoints since each new radius is less than the distance of the center to either endpoint. Let $x\le y$ be the inward margins at the two incident planes and $d_\perp$ the distance to the line. The near and far end margins are
+$$
+ q=\sqrt{2/3}\,z-(x+y)/2,\qquad
+ q'=\sqrt{2/3}\,(1/\rho-z)-(x+y)/2,\qquad
+ d_\perp^2=x^2+(x+3y)^2/8 .
+$$
+These follow by projection on the incident normals and the edge direction. In particular $q'$ exceeds $2.68$. A new contributing coordinate $b$ must satisfy $(b-z)^2+d_\perp^2\le\kappa_2^2 b^2$. Completing the square gives $8d_\perp^2\le z^2$ since $9\kappa_2^2<1$. Thus $q>0$ and $x\le0$ by the void condition.
+
+For $z\ge3.8$ one can check $z=3.8$ alone. Both end faces miss all test spheres and the volume ball. There is no vertex cost. The full main chord has weight one and the full new chord has constant weight $.0019$, as their points are at least $2.8$ and $3.55$ respectively from either end. These distances make the radius restrictions redundant.
+
+The **second_layer** computation covers $-.25\le x\le0$, $x\le y\le .25$, $0\le z\le3.8$. For a box with lower corner $(x,y,z)$ and upper corner $(X,Y,Z)$, a lower bound on $d_\perp^2$ is
+$$
+ r_0^2=X^2+\max(0,x+3y,-X-3Y)^2/8 .
+$$
+Round down on the integer grid. Reject when this exceeds $.25^2$ or $Z^2/8$. For either pair $(r,k)=(1,\kappa),(.25,\kappa_2)$ intersect the intervals
+$$
+ [z-b,Z+b]\quad\text{and}\quad
+ [(z-m)/(1-k^2),(Z+m)/(1-k^2)],\qquad
+ b=\sqrt{r^2-r_0^2},\quad m=\sqrt{k^2 Z^2-(1-k^2)r_0^2}.
+$$
+The second interval follows by completing the square again. Negative radicand means no contribution. Round roots and endpoints outwards. The main length is bounded by its intersection lengths with $[2.10,\infty)$ and $[1.22,1.59]$ at the previous weights, capped by $2b$. The small length is bounded by intersections with its three ranges, capped by $2b$ times the largest rate possible in those ranges. The limit 10 in the code is beyond the end of every small interval considered. The opposite end cannot affect the rates since $4.8\rho<1/2$.
+
+Take lower margins for $F$ and upper margins for $V$. Bound $\sqrt{2/3}$ between $.81649658$ and $.81649659$. The smallest incident margin is nonpositive, and **volume_cost** uses the bound with its sign reversed as the first argument. Include the three vertex bonuses when $z^2+r_0^2$ is at most the square of $1.43,.75,.45$ respectively, since $(D+.75)r_*<1.43\rho$. No other vertex can be this close. The code uses the same units as before, multiplying (11) by $10000 W$ with $W=10^7$ the integer precision of the fraction bounds. A box that does not pass is split, with no acceptance by sampling or depth cutoff.
+
+#### Paying for both measurements
+
+Since $C_2\le\rho\sum w_2$, summing (11) gives
+$$
+ C/L+C_2/(2p)+.005k+.0105k_s+.001k_2\le 1+\lambda_2 U .
+$$
+Set $J=L/(2p(1+\lambda_2))$. The main vertex terms have already been priced in Section 5.6. The new ones satisfy
+$$
+ J\xi_{\max}(P_0+P_s)/4 < .001 L/(1+\lambda_2).
+$$
+Divide the combined pointwise bound by $1+\lambda_2 U$ and weaken the terms after $C/L$ by using $1+\lambda_2$ in their denominators. Then use $C-C/(1+\lambda_2 U)\le\lambda_2 U C$. This gives
+$$
+ C+P_0 k+P_s k_s+J(C_2+\xi_{\max}(P_0+P_s)k_2/4)\le L+\lambda_2 U C .
+$$
+In particular the integrated error in Section 5.8 still involves only the first measurement. Combining (10) with the first bound now gives
+$$
+ N (4\pi/3)\varepsilon(S_0+J S_2)\le(L+E)|\Omega| ,
+$$
+where $S_0$ includes the improvement from test IA. The second family lies in the same neighborhood $\Omega$. Use the same infinite-packing limit as in Section 5.8. With this larger numerator the certified lower bound on empty fraction exceeds $1/17173$.
+
 ## 6. Reproduction and rounding
 
-I selected the test measures by floating-point numerical optimization. The verifier checks the three-piece comparison on intervals of two line distances and a face offset. It takes the measures as rational witnesses and checks the two-variable inequalities over the entire threshold regions. It then checks the derivative estimates, the five radii, the ray bounds for tips, the joint entry ranges of the early neighbors, the joint surface and volume inequality, the three-plane cases, the box checks including the extra end bands, the owner’s two shell sums, the sum over all trimming levels, the cost of active corners, the convolution error and the final ratio. In addition to the arctangent calculation of Section 3.5, I use alternating series for Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$ and cosine for the dihedral angle. Square roots are bounded by integer square roots or by squaring nonnegative bounds. The upper endpoint is rounded outward.
+I selected the test measures by floating-point numerical optimization. The verifier checks the three-piece comparison on intervals of two line distances and a face offset. It takes the measures as rational witnesses and checks the two-variable inequalities over the entire threshold regions. It then checks the derivative estimates, the five radii, the ray bounds for tips, the joint entry ranges of the early neighbors, the joint surface and volume inequality, the three-plane cases, the box checks including the extra end bands, the owner’s two shell sums, the sum over all trimming levels, the cost of active corners, the convolution error, the combined cost of both measurements and the final ratio. In addition to the arctangent calculation of Section 3.5, I use alternating series for Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$ and cosine for the dihedral angle. Square roots are bounded by integer square roots or by squaring nonnegative bounds. The upper endpoint is rounded outward.
 
 The program checks the arithmetic. The continuum arguments, geometry and passage to arbitrary packings require mathematical review.
