@@ -1006,7 +1006,7 @@ def ends(price,h,pay,credit,extra,mt,weight,end):
     print('Additional edges',mt,weight,count,flush=True)
 
 
-def expanded_edges(H,mt,credit,weight):
+def expanded_edges(H,mt,credit,weight,price):
     # Local units are the radius of the enlarged ball about a void point.
     def chord(x,X,y,Y,Z):
         if y>=C:
@@ -1028,6 +1028,8 @@ def expanded_edges(H,mt,credit,weight):
     require(weight==55)
     stack=[([-C,-C,-C],[0,C,H])]
     count=0
+    paid=0
+    require(H==170*C//100 and credit==153 and mt==11666*C//10000)
     while stack:
         lo,hi=stack.pop()
         x,y,z=lo
@@ -1044,9 +1046,22 @@ def expanded_edges(H,mt,credit,weight):
         count+=1
         if 2000*C*surface(-x,y,z,H)>=credit*W*w:
             continue
+        # Alternative: the same body's unused test II credit at this point.
+        # The two large margins exclude all vertices and all but one edge.
+        if 5*z>=4*C:
+            x0,y0,z0=x*9//5,y*9//5,z*9//5
+            x1,y1,z1=divup(X*9,5),divup(Y*9,5),divup(Z*9,5)
+            r0=x1*x1+max(0,x0+3*y0,-x1-3*y1)**2//8
+            if r0>=(C//4)**2:
+                b=isqrt(C*C-r0)+1 if r0<C*C else 0
+                slack=(occupied(price,-x0,y0,z0)-3030*volume_cost(-x1,y1,z1,80*C//100)
+                       -divup(1910*W*b,C))
+                if 20*C*slack>=63*W*w:
+                    paid+=1
+                    continue
         require(count<=300000)
         stack.extend(halve(lo,hi))
-    print("Enlarged ball checks",count,flush=True)
+    print("Enlarged ball checks and slack payments",count,paid,flush=True)
 
 
 def owner(h):
@@ -1198,7 +1213,7 @@ def packing():
     affected_edges(price2,h2,mt2,pay2,credit2,extra)
     ends(price2,h2,pay2,credit2,extra,122*C//100,250,159)
     # Test III for the convolution error. More than one edge can contribute.
-    expanded_edges(190*C//100,11666*C//10000,135,55)
+    expanded_edges(170*C//100,11666*C//10000,153,55,price2)
     H,h,mt=Q(H,C),Q(h,C),Q(mt,C)
     lam,g=Q(pay,10000),Q(credit,10000)
     mt2,T,G=Q(mt2,C),Q(price2[-1][0],C),Q(credit2,10000)
@@ -1220,7 +1235,7 @@ def packing():
         require(2*(u+1)*s<Q(".816") and Q(".816")*m-1>D/3)
     require(0<h<H and 3*H*rmax<Q(".816") and H>3*h/2)
     outer=(1+h2)*rho
-    require(3*T*rho<Q('.816') and 3*Q('1.90')*outer<Q('.816'))
+    require(3*T*rho<Q('.816') and 3*Q('1.70')*outer<Q('.816'))
     require(a>=Q('.67')*outer)
     require(trim>=Q('1.1666')*outer and outer>Rmax)
     require(D+1<mt and (H+D)*rmax<Q(".816"))
@@ -1305,7 +1320,12 @@ def packing():
     require(cost<allowed)
     print("Extra cost and allowance, outward millionths",
           int(cost*10**6)+1,int(allowed*10**6))
-    error=lam2*eps/(t*h2)**3*2*outer/Q(".135")
+    require(outer==Q("1.8")*rho and Q("1.7")*outer>T*rho)
+    require(Q(".8")*outer>max(d,dsmall,rho) and G==Q(".191") and lam2==Q(".303"))
+    cost_per_half=lam2*eps/(t*h2)**3*2*outer
+    require(cost_per_half*(1+lam2)<Q(".00063")*L)
+    error=cost_per_half/Q(".153")
+    require(error/L<Q(".00315"))
     print("Convolution error over L, upper millionths",int(error/L*10**6)+1)
     require(Q("1.414214")**2>2)
     # A second, smaller family of measuring balls on all six edges.
@@ -1344,7 +1364,7 @@ def packing():
     print("Packing deficit in units of 1e-12, rounded down:",
           int(10**12*beta/(1+beta)))
     print("Reciprocal deficit, upper thousandths",int(1000*(1+beta)/beta)+1)
-    ceiling=Q(17172,17173)
+    ceiling=Q(17165,17166)
     require(1/(1+beta)<=ceiling)
     print(json.dumps({"interval":["4000/4671",str(ceiling)]}))
 

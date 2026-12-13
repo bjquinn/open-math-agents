@@ -3,12 +3,14 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{17172}{17173}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{17165}{17166}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/17173$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/17166$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Section 5.9 uses a second family of smaller balls along all six edges, with the most weight near their ends. One inequality limits the total claimed by both measurements even where they overlap. The base estimate in Section 5.8 is retained as an intermediate result. The full argument remains subject to mathematical review.
+**Update.** Sections 5.7 and 5.8 use the area left over from one sphere test when estimating the error of another. This improves the unrestricted proposed empty fraction from $1/17173$ to $1/17166$. The estimate requires no frequency assumption about local configurations.
+
+**Two measurements.** Section 5.9 uses a second family of smaller balls along all six edges, with the most weight near their ends. One inequality limits the total claimed by both measurements even where they overlap. The base estimate in Section 5.8 is retained as an intermediate result. The full argument remains subject to mathematical review.
 
 **Earlier endpoint change.** Section 5.5 uses two different endpoint cutoffs to estimate the length removed by a vertex. At small radii the longer cutoff still covers all the edge points being counted. At intermediate radii only the central part needs full weight. A second test on six spheres gives a smaller deletion bound in those regimes. Section 5.6 pays both costs of this change at their larger rates. The local geometric bound and the two overlap tests are unchanged from revision 28. The full argument remains subject to review.
 
@@ -945,7 +947,13 @@ Replacing the first term by $C(y)$ costs at most $\lambda_2 U(y)C(y)$. The next 
 
 ### 5.7. Test III on an enlarged ball
 
-Fix an arbitrary void point $z$. Count the main part at unit weight and the extra band at weight $.055$. The resulting total length in $B(z,r')$ is at most $2r'/.135$. To prove this, use units $r'$ and test sphere radius $H=1.90$ about $z$. The trims $m_*,a_*$ are at least $1.1666r',.67r'$ respectively because $r'=1.80\rho$. We prove the sphere fraction is at least $.135 w/2$ for its total weighted length $w$ in these units. Sum over bodies to obtain the claim.
+Fix an arbitrary void point $z$. Use units $r'=1.80\rho$ and a test sphere of radius $H=1.70$ about $z$. With the main interval counted at unit weight and the extra band at $.055$, let $w'_i$ be the weighted length of body $i$ in $B(z,r')$ divided by $r'$. Write $S_i$ for its fraction of the test sphere. The trims $m_*,a_*$ are at least $1.1666r',.67r'$ respectively.
+
+Use **the same point** $z$ in test II, with that test's original units $\rho$. Define $D_i\ge0$ to be the left side minus the right side of the single-body bound in Section 5.6, including both vertex bonuses. In Section 5.9 use instead the smaller remainder in (11), after the second measurement and its bonus as well. We verify for every body
+$$
+ S_i\ge .153\, w'_i/2 \qquad\text{or}\qquad D_i\ge .00063\, w'_i/2 .
+$$
+Thus we may sum $w'_i/2\le S_i/.153+D_i/.00063$ over all bodies. Only the first term uses the sphere of radius $H$. The second term will cancel against a remainder already available at $z$.
 
 As in Section 5.4, $3Hr'<.816$ implies the largest threshold exceeds $H$. Its plane cannot be incident to any edge meeting the unit ball. Write the other three sorted thresholds as $x\le y\le u$, clipping $u$ above at $H$. We need only $-1\le x\le0$ and $y\le1$, as any contributing point is in the body within the unit ball and two incident planes intersect that ball. Any of the three pairs among these remaining planes may contribute an edge. The edges can be counted together even when they come from a single vertex.
 
@@ -959,7 +967,19 @@ $$
 $$
 Indeed the second trim includes both the main interval and the band. Only the main interval needs the remaining $.945$. Enlarging the intervals between them does no harm.
 
-The checker covers $[-1,0]\times[-1,1]\times[-1,H]$ by closed boxes, enforces the ordering and takes lower endpoints for the sphere fraction of Section 5.2. For each of the three pairs use separate minima of the squared terms in $b^2$'s subtractions, round $b$ up by integer square root plus one unit, and use the upper endpoints for $Z$ with factor $1.225>\sqrt{3/2}$ for a nonnegative upper argument and $1.224<\sqrt{3/2}$ for a negative one. Round the extra $.055$ times the difference of the two computed length bounds up to a grid unit. Sum these three length bounds. Bisect a longest side if necessary. The calculation visits 104,365 nonempty candidate boxes.
+The checker covers $[-1,0]\times[-1,1]\times[-1,H]$ by closed boxes, enforces the ordering and takes lower endpoints for the sphere fraction of Section 5.2. For each of the three pairs use separate minima of the squared terms in $b^2$'s subtractions, round $b$ up by integer square root plus one unit, and use the upper endpoints for $Z$ with factor $1.225>\sqrt{3/2}$ for a nonnegative upper argument and $1.224<\sqrt{3/2}$ for a negative one. Round the extra $.055$ times the difference of the two computed length bounds up to a grid unit. Sum these three length bounds.
+
+#### Using the remainder of test II
+
+The second option is tested only if the lower bound on the third margin $u$ is at least $.80$. Both this plane and the omitted plane then have margins at least $1.44$ in units of $\rho$. Every vertex lies on at least one of them. This excludes all bonuses, since the largest relevant distance is less than $1.44\rho$. Only the edge formed by the first two planes can contribute to either test II length. Clipping $u$ at $H$ does not affect test II because $1.8 H>2.68$.
+
+In units of $\rho$ round the lower endpoints of the three margins down to $x_0,y_0,u_0$ and the upper endpoints up to $x_1,y_1,u_1$ on the $1/C$ grid. With $x_1\le0$, use the squared distance bound
+$$
+ r_0^2=x_1^2+\max(0,x_0+3y_0,-x_1-3y_1)^2/8
+$$
+rounded down on the $1/C^2$ grid. Only use this option if $r_0^2\ge .25^2$. This excludes any positive length for the small measurement in Section 5.9, including at tangency. The full chord of the first measurement is at most $2b_0$ with $b_0=\sqrt{\max(0,1-r_0^2)}$, rounded up. Use zero for $r_0^2\ge1$. In particular this estimate requires no trim or endpoint assumptions.
+
+Evaluate $F$ from below at the lower margins and $V$ from above at the upper margins as in Sections 5.2 to 5.4. Subtract $.303 V+.191 b_0$ from $F$ to get a lower bound on either version of $D_i$. In the program **slack** is this lower bound in units $1/(10000 W)$, where $W=10^7$. With **w** the upper bound on $C w'_i$, the comparison is $20 C\cdot\mathrm{slack}\ge63 W\cdot\mathrm{w}$. A box is accepted if either comparison passes. Otherwise bisect a longest side. The calculation visits 46,090 nonempty candidate boxes and uses the second option on 6,409 of them.
 
 ### 5.8. Integrating the error and passing to density
 
@@ -973,14 +993,27 @@ For each fixed $z$, an edge center $x$ contributing to the inner integral must s
 $$
  \eta(x)(R_x/R_*)^3\le \tfrac14(b_* /(2r_*))^3 < .055 .
 $$
-By test III the weighted length in question is at most $2r'/.135$. Hence
+Let $\mathcal D(z)=\sum_i D_i(z)$ for the remainders defined in Section 5.7. This sum is measurable because the fractions, lengths and indicators are measurable. In (9) we discarded $\mathcal D(y)$ from the right side inside the parentheses. Retaining it gives
 $$
- N S_0(4\pi/3)\varepsilon\ \le\ (L+E)|\Omega|,\qquad
- E=\lambda_2\frac{\varepsilon}{(t h_2)^3}\frac{2r'}{.135}.
+ C(y)+P_0 k(y)+P_s k_s(y)+\frac{L}{1+\lambda_2}\mathcal D(y)
+ \le L+\lambda_2 U(y)C(y).
 $$
-In particular $E/L<.00357$. The argument allows void to be highly clustered. There is no independence or uniformity assumption about the positions of the gaps.
+Here $1+\lambda_2 U\le 1+\lambda_2$ and each remainder is nonnegative. Let
+$$
+ K=\lambda_2\frac{\varepsilon}{(t h_2)^3}\,2r',\qquad E=K/.153.
+$$
+After multiplication by $\lambda_2$ and division by $(4\pi/3)(h_2\rho)^3$, the inner integral at $z$ is bounded above by
+$$
+ K\sum_i w'_i(z)/2 \ \le\ E + K \mathcal D(z)/.00063
+ \ \le\ E + L \mathcal D(z)/(1+\lambda_2).
+$$
+The first inequality uses $\sum_i S_i\le1$, the second uses $(1+\lambda_2)K/L<.00063$. Upon integration over the same $\Omega$, the $\mathcal D$ terms cancel. This proves
+$$
+ N S_0(4\pi/3)\varepsilon\ \le\ (L+E)|\Omega|.
+$$
+In particular $E/L<.00315$. The argument allows void to be highly clustered. There is no independence or uniformity assumption about the positions of the gaps.
 
-Dividing by occupied volume $N\sqrt2/12$ gives a lower bound $\beta$ on the void-to-occupied ratio, using outward rounding in the program. The resulting empty fraction $\beta/(1+\beta)$ is greater than $1/17218$.
+Dividing by occupied volume $N\sqrt2/12$ gives a lower bound $\beta$ on the void-to-occupied ratio, using outward rounding in the program. The resulting empty fraction $\beta/(1+\beta)$ is greater than $1/17210$.
 
 For an infinite packing take the finite subfamily meeting a ball of radius $A$. Finiteness follows from positive volume and bounded diameter. Its whole volume and all the void charged for this subfamily lie inside radius $A+1+r'$. Only emptiness relative to the finite subfamily is needed for this comparison. Thus the original occupied volume inside radius $A$ is at most the enlarged ball's volume divided by $1+\beta$. The enlargement factor tends to 1 uniformly in the center. The same argument works for cubes. Taking the upper limit and supremum gives the claimed upper bound.
 
@@ -1048,9 +1081,9 @@ Take lower margins for $F$ and upper margins for $V$. Bound $\sqrt{2/3}$ between
 
 #### Paying for both measurements
 
-Since $C_2\le\rho\sum w_2$, summing (11) gives
+Since $C_2\le\rho\sum w_2$, retain the remainders $D_i$ now defined using (11). Summing gives
 $$
- C/L+C_2/(2p)+.005k+.0105k_s+.001k_2\le 1+\lambda_2 U .
+ C/L+C_2/(2p)+.005k+.0105k_s+.001k_2+\mathcal D\le 1+\lambda_2 U .
 $$
 Set $J=L/(2p(1+\lambda_2))$. The main vertex terms have already been priced in Section 5.6. The new ones satisfy
 $$
@@ -1058,16 +1091,16 @@ $$
 $$
 Divide the combined pointwise bound by $1+\lambda_2 U$ and weaken the terms after $C/L$ by using $1+\lambda_2$ in their denominators. Then use $C-C/(1+\lambda_2 U)\le\lambda_2 U C$. This gives
 $$
- C+P_0 k+P_s k_s+J(C_2+\xi_{\max}(P_0+P_s)k_2/4)\le L+\lambda_2 U C .
+ C+P_0 k+P_s k_s+J(C_2+\xi_{\max}(P_0+P_s)k_2/4)+\frac{L\mathcal D}{1+\lambda_2}\le L+\lambda_2 U C .
 $$
-In particular the integrated error in Section 5.8 still involves only the first measurement. Combining (10) with the first bound now gives
+The integrated error in Section 5.8 still involves only the first measurement. The second option in Section 5.7 excludes all positive lengths for the small measurement and all bonuses. On those boxes the remainder is unchanged. On other boxes it suffices that (11) holds. Thus the cancellation in Section 5.8 still applies. Combining (10) with the first bound now gives
 $$
  N (4\pi/3)\varepsilon(S_0+J S_2)\le(L+E)|\Omega| ,
 $$
-where $S_0$ includes the improvement from test IA. The second family lies in the same neighborhood $\Omega$. Use the same infinite-packing limit as in Section 5.8. With this larger numerator the certified lower bound on empty fraction exceeds $1/17173$.
+where $S_0$ includes the improvement from test IA. The second family lies in the same neighborhood $\Omega$. Use the same infinite-packing limit as in Section 5.8. With this larger numerator the certified lower bound on empty fraction exceeds $1/17166$.
 
 ## 6. Reproduction and rounding
 
-I selected the test measures by floating-point numerical optimization. The verifier checks the three-piece comparison on intervals of two line distances and a face offset. It takes the measures as rational witnesses and checks the two-variable inequalities over the entire threshold regions. It then checks the derivative estimates, the five radii, the ray bounds for tips, the joint entry ranges of the early neighbors, the joint surface and volume inequality, the three-plane cases, the box checks including the extra end bands, the owner’s two shell sums, the sum over all trimming levels, the cost of active corners, the convolution error, the combined cost of both measurements and the final ratio. In addition to the arctangent calculation of Section 3.5, I use alternating series for Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$ and cosine for the dihedral angle. Square roots are bounded by integer square roots or by squaring nonnegative bounds. The upper endpoint is rounded outward.
+I selected the test measures by floating-point numerical optimization. The verifier checks the three-piece comparison on intervals of two line distances and a face offset. It takes the measures as rational witnesses and checks the two-variable inequalities over the entire threshold regions. It then checks the derivative estimates, the five radii, the ray bounds for tips, the joint entry ranges of the early neighbors, the joint surface and volume inequality, the three-plane cases, the box checks including the extra end bands, the owner’s two shell sums, the sum over all trimming levels, the cost of active corners, the two alternatives for the convolution error, the combined cost of both measurements and the final ratio. In addition to the arctangent calculation of Section 3.5, I use alternating series for Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$ and cosine for the dihedral angle. Square roots are bounded by integer square roots or by squaring nonnegative bounds. The upper endpoint is rounded outward.
 
 The program checks the arithmetic. The continuum arguments, geometry and passage to arbitrary packings require mathematical review.
