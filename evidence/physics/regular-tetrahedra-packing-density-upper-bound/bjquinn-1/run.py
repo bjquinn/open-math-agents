@@ -1756,7 +1756,50 @@ def affected_edges(price,h,mt,pay,credit,extra=0,small=0,broad=0):
     print('Edges',count,flush=True)
 
 
-def expanded_edges(H,mt,credit):
+def ends(price,h,pay,credit,extra,mt,weight,end):
+    # Distances below are in units of rho. Only visit bodies with
+    # positive length in the extra band near one endpoint.
+    require(mt==122*C//100 and weight==250 and end==159)
+    require(pay==3030 and credit==1910 and extra==50)
+    n,d=435,1174
+    require(2*n<d and (d-n)*mt>76*d*C//100)
+    u,v=n*n,d*d
+    stack=[([-C,-C,mt*(d-n)//d],[0,C,divup(end*C*(d+n),100*d)])]
+    count=0
+    while stack:
+        (x,y,Z),(X,Y,U)=stack.pop()
+        y=max(x,y)
+        X=min(X,Y)
+        if x>X or y>Y:
+            continue
+        z2=(8*X*X+max(0,x+3*y,-X-3*Y)**2)//8
+        if z2*d*d>n*n*(end*C//100)**2:
+            continue
+        b=1+isqrt(C*C-z2)
+        a=u*U*U-(v-u)*z2
+        if a<0:
+            continue
+        r=d*(1+isqrt(a))
+        left=max(mt,Z-b,(v*Z-r)//(v-u))
+        right=min(U+b,divup(v*U+r,v-u))
+        if left>=end*C//100 or right<=left:
+            continue
+        count+=1
+        w0=max(0,right-210*C//100)
+        w1=min(right,end*C//100)-left
+        q=816*Z//1000-divup(X+Y,2)
+        vol=radial(X,Y,h,True)
+        need=pay*vol+divup(credit*W*(1000*w0+weight*w1),2000*C)
+        if Z<=144*C//100:
+            need+=extra*W
+        if occupied(price,-x,y,q)>=need:
+            continue
+        require(count<=350000)
+        stack.extend(halve([x,y,Z],[X,Y,U]))
+    print('Additional edges',mt,weight,count,flush=True)
+
+
+def expanded_edges(H,mt,credit,weight):
     # Local units are the radius of the enlarged ball about a void point.
     def chord(x,X,y,Y,Z):
         if y>=C:
@@ -1770,11 +1813,12 @@ def expanded_edges(H,mt,credit):
         if Z>=H:
             return 2*b
         q=2*Z+X+Y
-        if q<=0:
-            return 0
-        u=divup(1225*q,2000)
-        return max(0,min(2*b,u+b-mt))
-    require(1225**2*2>3*1000**2 and mt>C)
+        u=divup((1225 if q>=0 else 1224)*q,2000)
+        w=max(0,min(2*b,u+b-mt))
+        L=max(0,min(2*b,u+b-67*C//100))
+        return w+divup(weight*(L-w),1000)
+    require(1225**2*2>3*1000**2>1224**2*2 and mt>C)
+    require(weight==55)
     stack=[([-C,-C,-C],[0,C,H])]
     count=0
     while stack:
@@ -1793,7 +1837,7 @@ def expanded_edges(H,mt,credit):
         count+=1
         if 2000*C*surface(-x,y,z,H)>=credit*W*w:
             continue
-        require(count<=200000)
+        require(count<=300000)
         stack.extend(halve(lo,hi))
     print("Enlarged ball checks",count,flush=True)
 
@@ -1863,8 +1907,9 @@ def packing():
     require(sum(k for r,k in price2)==10000+pay2)
     other_bodies(price2,h2,pay2,extra)
     affected_edges(price2,h2,mt2,pay2,credit2,extra)
+    ends(price2,h2,pay2,credit2,extra,122*C//100,250,159)
     # Test III for the convolution error. More than one edge can contribute.
-    expanded_edges(190*C//100,11666*C//10000,135)
+    expanded_edges(190*C//100,11666*C//10000,135,55)
     H,h,mt=Q(H,C),Q(h,C),Q(mt,C)
     lam,g=Q(pay,10000),Q(credit,10000)
     mt2,T,G=Q(mt2,C),Q(price2[-1][0],C),Q(credit2,10000)
@@ -1876,6 +1921,10 @@ def packing():
     Rmax=scale*rmax
     rho=t*Rmax
     trim=mt2*rho
+    a,b=Q('1.22')*rho,Q('1.59')*rho
+    require(0<a<b<trim and Q('1.59')*rho*(1+Q(435,1174))+T*rho<Q(".816"))
+    require(2*rho<Q(".7") and 2*b<1 and Q(".816")>Q(435,1174))
+    require(Q(".25")*(b/(2*rmax))**3<Q(".055"))
     # Single-edge and single-end hypotheses, other-body reduction.
     for m,u,s in [(mt,H,rmax),(mt2,T,rho)]:
         require(m>=2 and u>1 and m*s<Q(1,2))
@@ -1883,6 +1932,7 @@ def packing():
     require(0<h<H and 3*H*rmax<Q(".816") and H>3*h/2)
     outer=(1+h2)*rho
     require(3*T*rho<Q('.816') and 3*Q('1.90')*outer<Q('.816'))
+    require(a>=Q('.67')*outer)
     require(trim>=Q('1.1666')*outer and outer>Rmax)
     require(D+1<mt and (H+D)*rmax<Q(".816"))
     vsmall=owner(C//4)
@@ -1902,6 +1952,14 @@ def packing():
     end=mid+12*mt/den
     total=(scale/den)**3*(primitive(6-12*trim,mid,split)
             +primitive(6,end,last)-primitive(6,end,split))
+    # A quarter of the length between a and b at each of 12 ends.
+    i,j=int(a*den/2),int(b*den/2)
+    require(0<i<j<split and 2*i<=a*den<2*(i+1) and 2*j<=b*den<2*(j+1))
+    add=(scale/den)**3*(3*(b-a)*i**3
+        +primitive(3*b,Q(6,den),j)-primitive(3*b,Q(6,den),i))
+    print("Band indices and extra sum in trillionths",i,j,int(add*10**12))
+    require(add>0)
+    total+=add
     print("Trim crossing and level count",split,last)
     print("Survival sum, lower trillionths",int(total*10**12))
     # An active vertex reserves extra area in test II.
@@ -1936,7 +1994,7 @@ def packing():
     print("Packing deficit in units of 1e-12, rounded down:",
           int(10**12*beta/(1+beta)))
     print("Reciprocal deficit, upper thousandths",int(1000*(1+beta)/beta)+1)
-    ceiling=Q(17638,17639)
+    ceiling=Q(17554,17555)
     require(1/(1+beta)<=ceiling)
     print(json.dumps({"interval":["4000/4671",str(ceiling)]}))
 
