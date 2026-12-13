@@ -1507,6 +1507,117 @@ def tracked_gain(price,more,price2,rho,L,K,eps,t,scale):
     return Q(4,5)*Q(3204000,10**12)
 
 
+def reserved_gain(price,more,price2,rho,L,K,eps,t,scale):
+    require(tracked_gain(price,more,price2,rho,L,K,eps,t,scale)==Q(2563200,10**12))
+    # Preserve the two alternatives for IA using .05 of a large remainder.
+    require(Q('.001')>=max(Q('1.001'),Q('1.0008'))-1)
+    require(20*Q('.05')==1 and Q('1.001')*20>1)
+    require(1/Q('1.0008')>Q('.95') and 20/(20*Q('1.001')+1)>Q('.95'))
+    require(41*50000<2059425<2065500<42*50000 and 54*50000<4050000)
+    require(3*Q('2.6')*Q('.054')<Q('.816'))
+    inset=Q('.075')
+    height=Q('.00000164')
+    slope=Q('.00001936')
+    top=height+slope
+    require(height<slope*Q('.085') and top==Q('.000021') and slope<Q('.000020'))
+    D=Q(359,1174)
+    require(D<Q('.306') and D/3>Q('.101') and C%1000==0)
+    require(top/Q('.013')<Q('.002') and 371*top<Q('.6')*Q('.013'))
+    require((1+D)*Q('.054')<inset and Q('.9428')*inset>Q('.054'))
+    require(4*Q('.0222')<Q('.816') and 3*K/L<Q('.00145'))
+    require(50000000%1000==0)
+    def net(v):
+        return v/Q('1.303')-Q('.00145')
+    require(flat_credit(price2,942,0,371,[(3030,80)])>Q('.0495'))
+    require((inset+Q('.085'))*Q('.9428')>Q('2.510')*rho and height<rho/1000)
+    require(flat_credit(price2,2510,0,1,[(3030,80)])>Q('.49'))
+    area=Q('.433')*(1-2*Q('1.733')*(inset+Q('.085')))**2
+    require(1-2*Q('1.733')*(inset+Q('.085'))>0)
+    prism=L*net(Q('.49'))*height*area/(Q(88,21)*eps)
+    # The largest clear ball covers all smaller parameter ranges.
+    radius=Q('.0222')
+    require(inset-radius>Q('.879')*rho and top+radius<Q('.371')*rho)
+    require(2*inset-radius>Q('2.129')*rho)
+    require(2*Q('2.129')-Q('.879')<4*Q('1.732'))
+    central_boxes(price2,879*C//1000,371*C//1000,2129*C//1000,49500)
+    table={
+        13:[1698,1875,1992,2109,2187,2255,2206,2070,1875,1669,1464,1289,1210],
+        16:[1698,1845,1953,2050,2089,2070,1933,1718,1503,1328,1151],
+        18:[1698,1825,1933,1982,1992,1904,1679,1474,1289,1122],
+        20:[1698,1815,1865,1875,1865,1640,1435,1250,1093],
+        22:[1679,1757,1786,1786,1601,1396,1220,1054],
+        23:[1659,1718,1737,1679,1464,1289,1112,1054],
+        24:[1640,1679,1698,1562,1367,1190,1015],
+        25:[1601,1640,1640,1425,1250,1073,1015],
+        26:[1581,1601,1523,1328,1151,995],
+        27:[1542,1562,1406,1210,1054,976],
+        28:[1503,1484,1289,1112,956],
+        29:[1464,1367,1171,1015,956],
+        30:[1435,1250,1083,927],
+        31:[1328,1151,976,917],
+        32:[1220,1044,898],
+        33:[1112,956,898],
+        34:[1015,859],
+        35:[917,859],
+        36:[839],
+        37:[839],
+    }
+    tails={
+        13:[1015,976,781,664,585,507,312,117],
+        16:[976,937,742,625,546,390,156],
+        18:[976,898,703,625,546,273,117],
+        20:[937,859,703,585,429,195],
+        22:[993,918,843,731,675,637,600,506,356,243,150,75],
+        23:[975,900,843,712,675,618,581,431,318,206,112],
+        24:[956,881,825,712,656,618,525,393,262,168,93],
+        25:[937,881,806,693,656,600,468,337,225,131,56],
+        26:[918,862,787,693,637,543,412,300,187,112],
+        27:[918,843,787,675,637,487,356,243,150,75],
+        28:[900,825,768,656,562,431,318,206,131],
+        29:[881,825,750,656,506,393,281,187,93],
+        30:[862,806,750,600,450,337,243,150,56],
+        31:[862,787,731,543,412,300,206,112],
+        32:[843,768,712,487,375,262,168,75],
+        33:[825,768,712,431,318,225,131,56],
+        34:[806,750,656,393,281,187,112],
+        35:[703,585,195],
+        36:[625,546,156],
+        37:[585,468,156],
+    }
+    require(table.keys()==tails.keys())
+    cases=[prism]
+    cap=Q(0)
+    count=0
+    for j in sorted(table):
+        require(13<=j<=37)
+        left=j
+        saved=Q(0)
+        for gain in table[j]:
+            h=min(left+2,38)
+            require(j<=left<h<=38 and gain>0)
+            count+=tracked_boxes(price,more,left,h,j,gain)
+            saved+=Q(3,2)*scale**3*Q(gain,1000)*(Q(h,1000)**4-Q(left,1000)**4)
+            left=h
+        require(left==38)
+        width=1 if 22<=j<=34 else 2
+        for gain in tails[j]:
+            if left==41:
+                left=42
+            h=41 if left==40 else left+width
+            require((38<=left<h<=41 or 42<=left<h<=54) and gain>51)
+            count+=tracked_boxes(price,more,left,h,j,gain)
+            residual=Q('.95')*Q(gain-51,1000)
+            saved+=Q(3,2)*scale**3*residual*(Q(h,1000)**4-Q(left,1000)**4)
+            left=h
+        cases.append(cap+saved)
+        cap=L*net(Q('.0495'))*Q(3*j,5000)**3*Q('.0299')/eps
+    cases.append(cap)
+    print("Reserved corner boxes",count)
+    print("Wider range, lower trillionths",*[int(x*10**12) for x in cases])
+    require(min(cases)>Q(4607000,10**12))
+    return Q(4,5)*Q(4607000,10**12)
+
+
 def fan_check():
     # Inradius of a face lies between .288675 and .288676.
     u=Q('.066')
@@ -2090,7 +2201,7 @@ def packing():
     fan_check()
     asymmetric_fan()
     projected_fan()
-    total+=tracked_gain(price,more,price2,rho,L,cost_per_half,eps,t,scale)
+    total+=reserved_gain(price,more,price2,rho,L,cost_per_half,eps,t,scale)
     total+=opposed_chords(price2,scale,t,rmax,rho,eps,L,lam2,penalty,cost,A0,A1,last,den,trim,a,b)
     # Extra charge at a fixed maximum level on a subset of the end band.
     rates=[4771,4583,4389,4189,3982,3770,3550,3363]
@@ -2163,7 +2274,7 @@ def packing():
     print("Packing deficit in units of 1e-12, rounded down:",
           int(10**12*beta/(1+beta)))
     print("Reciprocal deficit, upper thousandths",int(1000*(1+beta)/beta)+1)
-    ceiling=Q(17045,17046)
+    ceiling=Q(17016,17017)
     require(1/(1+beta)<=ceiling)
     print(json.dumps({"interval":["4000/4671",str(ceiling)]}))
 
