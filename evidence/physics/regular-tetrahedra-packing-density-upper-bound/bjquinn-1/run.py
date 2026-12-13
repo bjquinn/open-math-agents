@@ -1753,9 +1753,156 @@ def deep_boxes(price,more,left,h,blocked,gain):
         stack.extend(halve([a,m],[A,M]))
     return count
 
-def two_points(price,more,price2,rho,L,K,eps,t,scale):
-    # As in 5.23 plus a separate lower bound for the late rows.
-    require(integrated_gain(price,more,price2,rho,L,K,eps,t,scale)==Q(6012000,10**12))
+def disk_clearance():
+    # Section 5.27, units r for distances, R for the nearest-face boxes.
+    D=Q(359,1174)
+    R=Q('.694')
+    require(R+D<1 and R<Q('.816'))
+    require(Q('.000012')*371<R*Q('.010'))
+    require(Q('1.155')**2>Q(4,3))
+    for p in [0,R]:
+        for w in [2*p/3,Q('1.155')*p]:
+            require(p*p+D*w+D*D<1)
+            require(p*p+Q(3,2)*(R-w/2)**2-2*D*(R-w)+D*D<1)
+    # c at most 1 up to a=1/3, then use the first cap support.
+    # If a<.57 the full first plane disk cannot fit.
+    require((Q('.57')+Q('.003'))**2<Q(1,3))
+    require(Q(1,371)<Q('.003'))
+    peak=Q(0)
+    for j in range(1000):
+        x,X=Q(j,1000),Q(j+1,1000)
+        u=Q(1)
+        if j>=334:
+            u=min(u,X/3+Q(1+isqrt(8*(1000000-j*j)),3000))
+        ub=min(u,5*X/3+Q('.006')) if j<570 else u
+        for a in [x,X]:
+            for b in [x/3,ub]:
+                for c in [x/3,u]:
+                    g=Q(3,2)*R**2*(a*a+b*b+c*c-a*(b+c)+b*c)-2*D*R*(-a+b+c)+D**2
+                    peak=max(peak,g)
+    require(peak<1)
+    print("Squared distance bound, nearest face, upper millionths",1+int(peak*10**6))
+
+
+def late_face(after,u,block,left,h,gain):
+    # Intervals of levels (left,h] in thousandths. block is first obstruction.
+    p=u*C//h
+    shift=divup(C*(306*left+694*block),1000*left)
+    err=2*C//1000
+    low=101*C//1000
+    high=shift+err
+    stack=[([low,p-shift,0],[high,3*C,2*C])]
+    count=0
+    while stack:
+        (a,m,w),(A,M,W0)=stack.pop()
+        count+=1
+        dist2=shift*shift-(a-err)**2
+        require(dist2>=0)
+        m=max(m,p-isqrt(dist2)-1)
+        if m>M:continue
+        b=94280904*m//C+a//3
+        B=divup(94280905*M,C)+divup(A,3)
+        chord=1+isqrt(C*C-a*a-m*m) if a*a+m*m<C*C else 0
+        W0=min(W0,2*chord)
+        if w>W0:continue
+        m2=m
+        for i in range(1,9):
+            m2=max(m2,(i+1)*p-i*M-isqrt((i*i-i+1)*dist2)-1)
+        if w>0:
+            m2=max(m2,((2*C-chord+w)*173205080//C-M)//2)
+        c=94280904*m2//C+a//3
+        v=radial(-a,B,75*C//100,True) if a<75*C//100 else 0
+        vs=radial(-a,B,C//4,True) if a<C//4 else 0
+        if occupied(after,A,b,c)-29850*v-1810*vs-divup(W*10000*W0,2*C)>=gain*10*W:
+            continue
+        require(count<35000)
+        stack.extend(halve([a,m,w],[A,M,W0]))
+    return count
+
+
+def later_bands(after,scale,rows):
+    # Same blocked vertex. The last test starts before .057.
+    require(2801192<57*50000 and 50000*72<=4050000)
+    require(3*Q('2.4')*Q('.072')<Q('.816'))
+    require(Q('.306')+Q('.694')*Q(25,57)<Q('.611'))
+    require(Q('.079')>Q('.072')*Q('.611'))
+    require(Q('.9428')*Q('.079')>Q('.072'))
+    require(Q('1.306')*Q('.025')<Q('.079'))
+    require(Q('.000012')/Q('.057')<Q('.002'))
+    require(2*Q('.816')>1 and Q('.072')*3<Q('.288675'))
+    tests={}
+    count=0
+    for u,j,prices in rows:
+        require(u in (79,85) and 11<=j<=25 and 1<=len(prices)<=5)
+        bonus=Q(0)
+        left=57
+        for gain in prices:
+            h=left+3
+            require(h<=72 and gain>0)
+            count+=late_face(after,u,j,left,h,gain)
+            bonus+=Q(3,2)*scale**3*Q(gain,1000)*(Q(h,1000)**4-Q(left,1000)**4)
+            left=h
+        tests[u,j]=bonus
+    print("Late face boxes",count)
+    return tests
+
+
+def more_faces(after,scale):
+    rows=[
+        (79,11,[290,191,122]),
+        (79,13,[218,131,80,52]),
+        (79,15,[178,111,66,43]),
+        (79,17,[146,94,58,40]),
+        (79,18,[125,85,49,33,10]),
+        (79,19,[117,75,46,30,10]),
+        (79,20,[105,70,45,28]),
+        (79,21,[100,66,45]),
+        (79,22,[90,60,38]),
+        (79,23,[82,51]),
+        (79,24,[75]),
+        (79,25,[60]),
+        (85,16,[265,190,115,74]),
+        (85,19,[211,135,97]),
+        (85,21,[195,141]),
+        (85,23,[145]),
+    ]
+    return later_bands(after,scale,rows)
+
+
+def face_radius(j):
+    return Q(694*j,10**6)
+
+
+def face_rate(j):
+    return {11:112,13:109,14:107,15:106,16:104,17:102,18:101,19:99,20:98,21:96,
+            22:95,23:93,24:92,25:90,26:89,27:87,28:86,29:84,30:83,31:81,32:80,
+            33:78,34:77,35:75,36:74,37:70}[j]
+
+
+def second_point(j,L,eps,scale):
+    if j>29:
+        return Q(0)
+    b=Q({25:210,26:199,27:180,28:160,29:140}.get(j,220),10000)
+    r=Q(j,1000)
+    require(Q('.014')<=b<=Q('.022'))
+    require(r+b+Q('.306')*abs(r-b)<Q('.048'))
+    R=Q('.694')*b
+    require(R<=Q('.0156') and Q('.025678')+R<Q('.048'))
+    require(Q('.0000105')*371<R)
+    clear=L*(Q('.0425')/Q('1.303')-Q('.00145'))*R**3*Q('.0299')/eps
+    # corner_boxes in central_gain already checks each of these gains.
+    bands=[(22,24,1500),(24,26,1480),(26,27,1480),(27,30,1150),(30,32,970),
+           (32,33,870),(33,34,680),(34,35,500),(35,36,330),(36,37,230),(37,38,50)]
+    blocked=sum(Q(3,2)*scale**3*Q(g,1000)*(Q(h,1000)**4-Q(l,1000)**4)
+                for l,h,g in bands)
+    require(blocked>Q(1308782,10**12))
+    return min(blocked,clear)
+
+
+def two_points(price,more,price2,rho,L,K,eps,t,scale,after):
+    disk_clearance()
+    tests=more_faces(after,scale)
+    paired=integrated_gain(price,more,price2,rho,L,K,eps,t,scale,tests)
     # Alternative 1. A point over the deeper triangle.
     rows={
         11:[1704,1811,1901,1979,2046,2105,2156,2202,2240,2271,2299,2322,2342,2360,2375,2389,2347,2338,2307,2267,2199,2096,2013,1916,1819,1736,1648,1565,1483,1403,1251,1166,1102,1041,979,921,866,813,763,718,677,639],
@@ -1801,10 +1948,10 @@ def two_points(price,more,price2,rho,L,K,eps,t,scale):
             residual=Q(gain,1000) if h<=38 else Q('.95')*Q(gain-51,1000)
             saved+=Q(3,2)*scale**3*residual*(Q(h,1000)**4-Q(left,1000)**4)
             left=h
-        deep.append(cap+saved)
-        # Keep exactly the clear-ball bounds for the .079 triangle.
-        radius=Q(3*j,5000)
-        v=Q(min(110,(384-4*j)//3),1000)
+        extra=max([Q(0)]+[v for (u,k),v in tests.items() if u==85 and k>=j])
+        deep.append(cap+saved+extra)
+        radius=face_radius(j)
+        v=Q(face_rate(j),1000)
         cap+=L*(v/Q('1.303')-Q('.00145'))*(radius**3-old**3)*Q('.0299')/eps
         old=radius
     deep.append(cap)
@@ -1835,21 +1982,14 @@ def two_points(price,more,price2,rho,L,K,eps,t,scale):
     require(Q('.079')-Q('.27')*sep>Q('.066'))
     require(1-Q('3.466')*inset>Q('.70') and Q('.70')*Q('.96')>sep)
     require(1-Q('.27')**2/2>Q('.96'))
-    require(sep>Q('.0222')+Q('.0114'))
-    # A common vertex would have to bridge a longer distance than allowed.
-    require(sep>Q('.019')+Q('.026')+Q('.306')*Q('.007'))
-    def lower(a,v):
-        return Q(3,2)*scale**3*Q(v,1000)*(Q(a,1000)**4-Q('.019')**4)
-    early=Q(7515000,10**12)
-    late=Q(7759000,10**12)
-    clear=L*(Q('.046')/Q('1.303')-Q('.00145'))*Q('.0114')**3*Q('.0299')/eps
-    vals=[min(deep),mean,early+clear,early+lower(30,970),late+lower(26,1480)]
-    print("Two-point alternatives, lower trillionths",*[int(v*10**12) for v in vals])
-    require(min(vals)>Q(8115000,10**12))
-    return Q(4,5)*Q(8115000,10**12)
+    require(sep==Q('.048'))
+    vals=[min(deep),mean,paired]
+    print("Three improved alternatives, lower trillionths",*[int(v*10**12) for v in vals])
+    require(min(vals)>Q(10200000,10**12))
+    return Q(4,5)*Q(10200000,10**12)
 
 
-def integrated_gain(price,more,price2,rho,L,K,eps,t,scale):
+def integrated_gain(price,more,price2,rho,L,K,eps,t,scale,tests):
     require(layered_gain(price,more,price2,rho,L,K,eps,t,scale)==Q(4692000,10**12))
     integrated_fan()
     def net(v):
@@ -1909,7 +2049,10 @@ def integrated_gain(price,more,price2,rho,L,K,eps,t,scale):
     require(C%1000==0 and 50000000%1000==0)
     require(top/Q('.011')<Q('.002') and 371*top<Q('.6')*Q('.011'))
     require(Q('.9428')**2<Q(8,9))
-    cases=[layers]
+    require(layers>Q(7515000,10**12))
+    cases=[]
+    require(face_radius(37)==Q('.025678') and 4*face_radius(37)<Q('.816'))
+    require(Q('.9428')*inset>face_radius(37))
     cap=Q(0)
     oldradius=Q(0)
     corners=pairs=0
@@ -1924,14 +2067,16 @@ def integrated_gain(price,more,price2,rho,L,K,eps,t,scale):
             residual=Q(gain,1000) if h<=38 else Q('.95')*Q(gain-51,1000)
             saved+=Q(3,2)*scale**3*residual*(Q(h,1000)**4-Q(left,1000)**4)
             left=h
-        cases.append(cap+saved)
-        # First compute the lower credit throughout this ball.
-        radius=Q(3*j,5000)
+        extra=max([Q(0)]+[v for (u,k),v in tests.items() if u==79 and k>=j])
+        cases.append(cap+saved+extra+second_point(j,L,eps,scale))
+        radius=face_radius(j)
         mn=int(1000*(inset-radius)/rho)*C//1000
         sm=int(1000*(2*inset-radius)/rho)*C//1000
         ax=(1+int(1000*(top+radius)/rho))*C//1000
-        require(mn>838*C//1000 and ax<=371*C//1000 and 2*sm-mn<4*173205080)
-        d=min(110,(384-4*j)//3)
+        require(mn>838*C//1000 and ax<=429*C//1000 and 2*sm-mn<4*173205080)
+        d=face_rate(j)
+        if oldradius:require(d<=previous)
+        previous=d
         pairs+=pair_boxes(price2,max(C,mn),ax,sm,1000*d)
         if mn<C:
             pairs+=central_boxes(price2,mn,ax,sm,1000*d)
@@ -1941,11 +2086,8 @@ def integrated_gain(price,more,price2,rho,L,K,eps,t,scale):
         oldradius=radius
     cases.append(cap)
     print("Integrated checks, shifted and clear boxes",corners,pairs)
-    print("Integrated layers, first obstruction and all clear, lower trillionths",*[int(x*10**12) for x in cases])
-    require(min(cases)>Q(7515000,10**12))
-    # Skip the layers and scales 11, 13, ..., 26.
-    require(min(cases[16:])>Q(7759000,10**12))
-    return Q(4,5)*Q(7515000,10**12)
+    print("Revised paired rows, lower trillionths",*[int(x*10**12) for x in cases])
+    return min(cases)
 
 
 def layered_gain(price,more,price2,rho,L,K,eps,t,scale):
@@ -2782,7 +2924,7 @@ def packing():
     fan_check()
     asymmetric_fan()
     projected_fan()
-    total+=two_points(price,more,price2,rho,L,cost_per_half,eps,t,scale)
+    total+=two_points(price,more,price2,rho,L,cost_per_half,eps,t,scale,after)
     total+=opposed_chords(price2,scale,t,rmax,rho,eps,L,lam2,penalty,cost,A0,A1,last,den,trim,a,b)
     # Extra charge at a fixed maximum level on a subset of the end band.
     rates=[4771,4583,4389,4189,3982,3770,3550,3363]
@@ -2855,7 +2997,7 @@ def packing():
     print("Packing deficit in units of 1e-12, rounded down:",
           int(10**12*beta/(1+beta)))
     print("Reciprocal deficit, upper thousandths",int(1000*(1+beta)/beta)+1)
-    ceiling=Q(16896,16897)
+    ceiling=Q(16854,16855)
     require(1/(1+beta)<=ceiling)
     print(json.dumps({"interval":["4000/4671",str(ceiling)]}))
 

@@ -3,12 +3,14 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{16896}{16897}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{16854}{16855}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/16897$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/16855$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Section 5.26 accounts for how long a fixed void point can stay inside each moving ball. It replaces the comparison of Section 5.25 and improves the proposed minimum empty fraction from $1/16922$ to $1/16897$ for arbitrary rotations and translations. Independent mathematical review is still needed.
+**Update.** Section 5.27 increases the proposed minimum empty fraction from $1/16897$ to $1/16855$ for arbitrary rotations and translations. It uses the broad face below an edge to admit a larger measuring ball and tracks which part of a chord survives the removal of an edge's ends. The proof still requires independent mathematical review.
+
+**Earlier update.** Section 5.26 accounts for how long a fixed void point can stay inside each moving ball. It replaces the comparison of Section 5.25 and improves the proposed minimum empty fraction from $1/16922$ to $1/16897$ for arbitrary rotations and translations. Independent mathematical review is still needed.
 
 **Earlier update.** Section 5.25 measures the other tetrahedra on eight spheres about each shifted vertex at the last 1,248,808 levels. This improves the proposed minimum empty fraction from $1/16946$ to $1/16922$ for unrestricted rotations and translations. Independent review of the geometry and its reduction to the calculation is still needed.
 
@@ -2335,10 +2337,116 @@ At a far vertex the outer ball can reach only levels with $2479j\ge1305n$, hence
 
 In the gain formula at the end of Section 5.25 put $A_4$ in place of $A_3$. This single replacement gives a gain over Section 5.24 greater than $1952295/10^{12}$ and a final minimum empty fraction greater than $1/16897$.
 
+### 5.27. A larger clear ball and the end of an edge
+
+Use the same failures, geometry and three alternatives as in Section 5.24. We change the payments at points over the insets $.079$ and $.085$, including the second point at projected distance $.048$. The formula of Section 5.26 for the last levels remains valid. Here we also keep some of the remainder from its ten-sphere test. In particular the new use of that remainder **starts after** the last mixed level.
+
+#### Why the broad face permits a larger clear ball
+
+Let $x$ be one of our points on a foreign edge over face $F$. Let $r$ be a clear scale in the sense of Section 5.12, with $.010\le r\le .037$. The height of $x$ above $F$ is at most $.000012$ and the projected depth at least $.066$. Put
+$$
+ R=.694r,\qquad D=359/1174 .
+$$
+We claim that at least $.0299$ of the ball of radius $R$ about $x$ is empty. As in Section 5.12, the owner gives a centered wedge $K$, since its other planes are beyond $.816r$. Body $i$ gives a cap with plane distance less than $R/371$, since $.9428(.066)>R$. The fourth plane of any other body can be ignored, since $4R<.816$. We show that every such piece in the ball is a cap or a wedge up to boundaries. It then suffices to apply the first designated-cap row exactly as in Section 5.12, with the same two rank comparisons. This argument only concerns a clear scale, with all shifted vertices at distance greater than $r$.
+
+Use units $r$ temporarily and write $R_0=.694$. For a three-plane piece use Section 4.1. If the nearest point is its vertex, its distance is greater than $1-D>R_0$. For a nearest edge, (4) and convexity as in Section 5.12 give the two expressions
+$$
+ p^2+Dw+D^2,\qquad
+ p^2+\tfrac32(R_0-w/2)^2-2D(R_0-w)+D^2 .
+$$
+Taking $p=0,R_0$ and $w=2p/3,1.155p$ gives upper bounds less than 1. This contradicts clearance.
+
+It remains to handle a nearest face. Now take units $R$, inward margins $-a\le b\le c$ with $a/3\le b$ and $0\le a<1$. If the third plane is redundant inside the first cap in the ball, we are done. Otherwise
+$$
+ c\le C(a)=
+ \begin{cases}1 & a\le1/3,\\
+ a/3+\sqrt{8(1-a^2)/9}&a>1/3 .
+ \end{cases}
+$$
+This is the maximum of the third outward projection in the first cap, since the two outward normals have dot product $-1/3$.
+
+For $a<.57$ we also have
+$$
+ b\le 5a/3+.006. \tag{30}
+$$
+To see this, let $e$ point into the first plane's body normally. The disk on that plane centered at $ae$ of radius
+$$
+ l=\min\{\sqrt{1-a^2},(3b-a)/\sqrt8\}
+$$
+lies in the body. Both remaining inequalities hold there since $c\ge b$. Put $s=\sqrt{a^2+l^2}$. The broad face of body $i$ gives the cap $u\cdot X\le -q$ with $q\le1/371$. By Section 1.3 there is a polar direction $v$ of $K$ with $v\cdot X\ge0$ on the disk, and $\angle(u,v)\ge\theta-\arcsin q$. Indeed separation uses the entire actual convex piece in this ball against the infinite open wedge. Also $u\cdot X\ge-q$ throughout the disk.
+
+If $l=0$ then (30) holds immediately. Otherwise $s/\sqrt3\le a+q$. For a proof, suppose the opposite. Then $a/s,q/s<1/\sqrt3$, so $l/s>\sqrt{2/3}$. In particular $se$ lies in the piece, since the other two outward projections there are $s/3<b\le c$. This supplies an angle restriction in addition to the disk. Write $\beta=\arcsin(a/s)$ and $\eta=\arcsin(q/s)<\pi/4$. For the angle $\gamma$ from $e$ to $u$, the disk gives $\sin(\beta-\gamma)\ge-q/s$ and the point $se$ gives $\gamma\le\pi/2+\eta$. Therefore $\gamma-\beta<\pi-\eta$ and $\gamma\le\beta+\eta$. The angle to $v$ is at most $\beta$ by the same argument with zero offset. It follows that $\theta\le 2\beta+\eta+\arcsin q\le 2(\beta+\eta)$. Since $\beta,\eta<\pi/4$,
+$$
+ 1/\sqrt3=\sin(\theta/2)\le\sin(\beta+\eta)\le(a+q)/s,
+$$
+a contradiction. Thus $s\le\sqrt3(a+q)<1$ when $a<.57$. Substitution of $l=(3b-a)/\sqrt8$ into $l^2\le 2a^2+6aq+3q^2\le2(a+3q/2)^2$ gives (30).
+
+The function **disk_clearance** uses intervals of width $.001$ in $a$ with endpoints $x,X$. For $x\ge.334$ use $X/3+\sqrt{8(1-x^2)/9}$ rounded up as an additional upper bound on $c$. For $X\le .57$ use $5X/3+.006$ as an additional upper bound on $b$, using the same strict argument also at $.57$. Both have lower bound $x/3$. At every corner of the resulting boxes,
+$$
+ \tfrac32 R_0^2(a^2+b^2+c^2-a(b+c)+bc)-2D R_0(-a+b+c)+D^2<.974527 .
+$$
+This is the squared shifted-vertex distance in units $r$, a convex quadratic. Thus a nonredundant third plane is impossible in this case as well.
+
+#### The larger clear-ball payments
+
+Use $j=11,13,14,\ldots,37$ and $r=j/1000$. In **integrated_gain** the revised ball radii are $.694r$, reaching $.025678$. The calculation of Section 5.23 still applies with these radii. In units $\rho$ the projected side distances exceed $.838$, the height for a void point is between zero and $.429$, and the lower bound on the sum of any two distances is $(.158-.694r)/\rho$, rounded down at $.001$. As before, at projected distances below one the bound on the sum is imposed by **central_boxes**, and above one by **pair_boxes**. Every face vertex is farther than $2(.838)\rho$ and every edge outside the face is still excluded by its normal depth on the trimmed part. The fourth plane is still farther than $2.68\rho$. The projected distances alone give the small-radius and band exclusions of Section 5.21. The calculation uses 11,124 boxes. The resulting **face_rate** bounds in thousandths are
+$$
+ 112,109,107,106,104,102,101,99,98,96,95,93,92,90,89,87,86,84,83,81,80,78,77,75,74,70 .
+$$
+Use the nonincreasing rates and the differences of the cubes of the radii as in Section 5.22. Stop strictly before the first obstructed scale. If all are clear use the whole list. Over the deeper triangle the same bounds are available.
+
+#### Saving length at later levels
+
+Suppose the first obstruction is at $j/1000$ over $F_{u/1000}$, with $u=79$ or $85$. In addition to the previous savings through $.054$, use one row of **more_faces** for this $u$ with row index $k\ge j$. We may pick the row with the largest verified gain. If none is available this term is zero. All these rows have $k\le25$. Their entries are lower bounds in thousandths on a single body's remainder
+$$
+ F_4-2.985V-.181 V_s-w/2 \tag{31}
+$$
+from Section 5.26, omitting the nonnegative broad allowance. The first entry is used on levels with scale in $(.057,.060]$. Each subsequent entry covers the next $.003$ up to at most $.072$. This is after $i_1/d$ and there is no longer a plateau or a test mixture. In the notation of Section 5.26 use the same vertex as for the earlier obstruction. Body $i$ here is the body with face $F$ in the failure test. It cannot own the obstructing vertex since $(1+D)(.025)<.079$.
+
+For one of these intervals $(l/1000,h/1000]$ center coordinates at the obstructing vertex shifted for the current level, in units of its scale. As in Section 5.20 the displacement from $x$ is at most
+$$
+ s=.306+.694k/l<.611 ,
+$$
+by moving the same vertex through the intervening shifts. Its projected foot stays inside $F$ since $.611(.072)<.079$. All other inward margins are positive by $.9428(.079)>.072$. Thus the center is normally outside $F$, and the normalized height $a$ is in $[.101,s+.002]$ by the inscribed ball and the bound on the height of $x$. Its planar displacement is at most $\sqrt{s^2-(a-.002)^2}$. Write $m\le m_2\le m_3$ for the three projected side distances. With $p=u/h$, the previous displacement inequalities give
+$$
+ m\ge p-\sqrt{s^2-(a-.002)^2},\qquad
+ m_2\ge (i+1)p-im-\sqrt{(i^2-i+1)(s^2-(a-.002)^2)}
+ \quad(1\le i\le8).
+$$
+The nearest side's inward margin is $b=\sqrt{8/9}\,m+a/3$ and the next is $c=\sqrt{8/9}\,m_2+a/3$. The fourth margin is beyond the spheres by $3(2.4)(.072)<.816$. For $m>3$ we can use $m=m_2=3$ since there is no length and both margins exceed $2.4$, so the truncation does not affect the two volume costs either.
+
+Here is the extra constraint used in **late_face**. Let $B=\sqrt{\max(0,1-a^2-m^2)}$. At most one trimmed edge contributes positive length, by Section 5.3. No edge leaving $F$ can do so, by its normal depth. Since $m_3\ge1/(\sqrt{12}\cdot.072)>3$, the contributing edge, if any, must be one of the first two sides. The relevant half chord is at most $B$. Measure along that edge from the common endpoint of those two sides. The axial coordinate of the projection is either $(m+2m_2)/\sqrt3$ or $(m_2+2m)/\sqrt3$ by the equilateral triangle geometry. The trimmed interval starts no earlier than coordinate 2. Consequently
+$$
+ w\le 2B,\qquad
+ w>0\quad\Longrightarrow\quad
+ m_2\ge \frac{\sqrt3(2-B+w)-m}{2}. \tag{32}
+$$
+This uses the actual interval length in the ball. Near a corner it can be much shorter than the full chord.
+
+Subdivide $(a,m,w)$ from $[.101,s+.002]\times[p-s,3]\times[0,2]$, tightening the lower bound for $m$ and the upper bound for $w$ at each subdivision. Use the lower endpoints of $a,m$ for an upper bound on $B$. Use (32) only when the box's lower length is positive. Use the lower bounds for $b,c$ with the upper height for the spheres, and only the first two planes with lower height and upper $b$ for the volume upper bounds. Thus a lower bound on (31) holds uniformly in the box. Round outward in the units of Section 5.12. In all, 59,963 boxes including subdivisions certify these rows.
+
+For an entry $v$ after division by 1,000, deduct $v$ from the previous upper bound for the sum of normalized half lengths at that vertex, by retaining the remainder (31) when adding the inequalities over the other bodies. The contribution to the numerator inside $NP$ in (15) is at least
+$$
+ \frac32 \sigma^3 v\left((h/1000)^4-(l/1000)^4\right).
+$$
+Indeed sum twice the level scale times the cubic weight increments as in Section 5.12, using right endpoints for the increasing scale factor. As before the shifted center has only one nonpositive margin on body $i$, determining the face uniquely. Different bodies have separate remainders. No first-family price or volume cost in Section 5.26 has been increased.
+
+#### The second point and the final minimum
+
+For the two-point case of Section 5.24 keep the same $x,y$ with $|x-y|\ge.048$. Use the first obstruction at $x$ to choose the single clearance test at $y$. If there is no obstruction at $x$, or $j\ge30$, use no second point. Otherwise take the following scale $b$ at $y$.
+
+| $j$ | through 24 | 25 | 26 | 27 | 28 | 29 |
+|---|---:|---:|---:|---:|---:|---:|
+| $b$ | .022 | .021 | .0199 | .018 | .016 | .014 |
+
+For each choice, $b+j/1000+.306|b-j/1000|<.048$, so no common vertex can obstruct the two selected tests. If obstructed at $y$, use the table of Section 5.12 on $(.022,.038]$. Nesting gives its hypotheses at all these levels. This contributes more than 1,308,782 trillionths. If clear, use the improved ball of radius $.694 b\le.0156$ with the rate $.0425$ of Section 5.12 on the full ball, since the height of $y$ is at most $.0000105$ and its projected depth is at least $.066$. Even the largest ball at $x$ has radius only $.025678$, so these balls are disjoint. The volume and length savings use the separate terms specified after (19).
+
+The three lower bounds per failed face in trillionths are now 10,368,556 for one low edge point over the deeper triangle, 15,874,027 for the unchanged clipped-height alternative, and 10,212,565 for the paired case. The minimum for the pair occurs at $j=16$, i.e. first obstruction at scale $.016$. We use the common lower bound $10200000/10^{12}$. With at least $4N/5$ failures, replace the old $6492000/10^{12}$ term by $8160000/10^{12}$ per body, leaving all other terms including Section 5.26 unchanged. The final computation and passage to upper density in Section 5.8 give an empty fraction greater than $1/16855$ for arbitrary rotations and translations.
+
 ## 6. Reproduction and rounding
 
 **Implementation note.** The verifier reuses integer products and square roots in the angular estimates. In **radial**, sorting the two arguments before scaling gives the same ordered pair because both rounding functions are nondecreasing. The unrounded minimum is nonpositive at the calls in this proof and the sign check is retained. In **weighted**, the sorted margins and the common quadratic expression of **surface** are computed once for each price list. The two-plane function and the termwise integer rounding are unchanged. The bounded caches use the full arguments of pure functions, including the ordered price list for a weighted sum. No cases, bounds or scales have been removed.
 
-I selected the test measures by floating-point numerical optimization. The verifier checks the three-piece comparison on intervals of two line distances and a face offset. It takes the measures as rational witnesses and checks the two-variable inequalities over the entire threshold regions. It then checks the derivative estimates, the five radii, the ray bounds for tips, the joint entry ranges of the early neighbors, the joint surface and volume inequality, the three-plane cases, the box checks including the extra end bands, the owner’s two shell sums, the sum over all trimming levels, the cost of active corners, the two alternatives for the convolution error, the combined cost of both measurements, the numerical bounds for the five transitions, the face reserves, the two cap scales, the projected margin constraints, the loss for opposite chord positions, the two endpoint length bounds, the revised level sum, both band corrections, the two stronger length coefficients, the two alternatives for each neighbor, the integer count, the combined gap measurements, the spin and slide inequalities, the 32 vertex tests for a unilateral crossing, the rotation estimate on return, the projected motion over 1,095 intervals, the multiscale vertex estimates, both coefficients for the reserved amounts, the wider intervals for following a shifted vertex, the layer and shell sums, the joint displacement estimates, the integrated rotation bounds on 1,180 intervals, the revised payments, the deeper inset and two-point comparisons, the ten-sphere prices and distance ranges on the last levels and the final ratio. In addition to the arctangent calculation of Section 3.5, I use alternating series for Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$ and cosine for the dihedral angle. Square roots are bounded by integer square roots or by squaring nonnegative bounds. The upper endpoint is rounded outward.
+I selected the test measures by floating-point numerical optimization. The verifier checks the three-piece comparison on intervals of two line distances and a face offset. It takes the measures as rational witnesses and checks the two-variable inequalities over the entire threshold regions. It then checks the derivative estimates, the five radii, the ray bounds for tips, the joint entry ranges of the early neighbors, the joint surface and volume inequality, the three-plane cases, the box checks including the extra end bands, the owner’s two shell sums, the sum over all trimming levels, the cost of active corners, the two alternatives for the convolution error, the combined cost of both measurements, the numerical bounds for the five transitions, the face reserves, the two cap scales, the projected margin constraints, the loss for opposite chord positions, the two endpoint length bounds, the revised level sum, both band corrections, the two stronger length coefficients, the two alternatives for each neighbor, the integer count, the combined gap measurements, the spin and slide inequalities, the 32 vertex tests for a unilateral crossing, the rotation estimate on return, the projected motion over 1,095 intervals, the multiscale vertex estimates, both coefficients for the reserved amounts, the wider intervals for following a shifted vertex, the layer and shell sums, the joint displacement estimates, the integrated rotation bounds on 1,180 intervals, the revised payments, the deeper inset and two-point comparisons, the ten-sphere prices and distance ranges on the last levels, the larger clear-ball estimates, the late face remainders and the final ratio. In addition to the arctangent calculation of Section 3.5, I use alternating series for Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$ and cosine for the dihedral angle. Square roots are bounded by integer square roots or by squaring nonnegative bounds. The upper endpoint is rounded outward.
 
 The program checks the arithmetic. The continuum arguments, geometry and passage to arbitrary packings require mathematical review.
