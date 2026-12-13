@@ -3,12 +3,12 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{16957}{16958}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{16945}{16946}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/16958$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/16946$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Sections 5.22 and 5.23 measure the missing space in layers, integrate the motion of each spin and account for the two different face planes at consecutive slides. The proposed minimum empty fraction improves from $1/17017$ through $1/16992$ to $1/16958$ for unrestricted rotations and translations. The written geometry and the reduction to the arithmetic still need independent review.
+**Update.** Section 5.24 integrates a clipped height on polygons and uses two points when a neighboring face covers a smaller triangle. This improves the proposed minimum empty fraction from $1/16958$ to $1/16946$ for unrestricted rotations and translations. The written geometry and the reduction to the arithmetic still need independent review.
 
 **Previous update.** Section 5.20 tracks an edge midpoint and a center along the same five transitions. It then follows the position of a single obstructing corner over a range of scales. The proposed minimum empty fraction increases from $1/17082$ to $1/17046$ for unrestricted packings. Independent mathematical review is still needed.
 
@@ -2165,8 +2165,68 @@ $$
 $$
 The rest of (15) is unchanged. The finite-family argument and the same passage to the limit give a minimum empty fraction of $1/16958$ with all orientations and translations allowed.
 
+### 5.24. Two points on one foreign edge
+
+We keep the failure test at $u=.079$ and the count from Section 5.23. Instead of applying the payment there immediately, we first inspect the smaller triangle $C=F_{.085}$, at heights from zero to $H=.000008$ over the failed face $F$. As before we use a strictly separated finite family.
+
+#### A low edge point over the smaller triangle
+
+If a foreign edge has such a point, repeat the edge calculation of Section 5.23 at that point. Retain the same concentric-ball bounds since we have greater depth and a lower height ceiling. In the shifted-vertex calculation **deep_boxes**, use $p=85/h$ in place of $79/h$, by the same displacement argument. The rows in **two_points** use exactly the interval convention of Section 5.23. The minimum including all clear is at least 8,786,911 trillionths.
+
+#### A mean gap when no single low plane covers the smaller triangle
+
+Now suppose no foreign edge has such a point, including at the boundary of $C$ or of the height interval. If there is a downward facing foreign triangle whose projection covers $C$ and whose height on $C$ stays in $[0,H]$, proceed to the next case. Otherwise let $g(p)$ be the first hit height over $p\in C$, clipped at $H$, using $H$ if there is no hit. We claim that for every concentric inset $D=F_d\subset C$,
+$$
+ \int_D g(p)\,dp\ge (H/3)\operatorname{area}(D). \tag{29}
+$$
+
+Take any face giving a first hit strictly below $H$ over some point of $C$. The hit is in its relative interior and the outward normal must have negative component along the upward ray. Extend its affine height $h$ to the entire plane. From this initial point trace the segment in projection to any point of $C$ where $h\le H$. The height stays at most $H$ along the segment. Exiting the projected triangle would require either an edge at a height in $[0,H]$ or first reaching zero height, contradicting separation. Thus the whole set $C\cap\{h\le H\}$ is covered by this face in its relative interior. In particular the affine heights are positive everywhere on $C$, and some corner has height at least $H$ by the case assumption.
+
+For each such active face, the plane is lowest among the active planes everywhere in $C\cap\{h<H\}$. Indeed it was strictly lowest at its initial hit, by the preceding coverage argument. Any reversal in the order between this plane and another active one requires equality somewhere on a segment within this region. Equality there would give a common point of the actual triangles. Distinct bodies are strictly separated, and distinct faces of one body can intersect only at an edge or vertex. Consequently the regions of active faces below $H$ are disjoint and $g=h$ on each of them.
+
+For each active plane meeting $D$ below $H$ consider the convex polygon $D\cap\{h\le H\}$. If it is all of $D$, the mean is the height at the centroid of $D$. This is also the centroid of $C$, where the average of the three corner heights is at least $H/3$. Otherwise triangulate the polygon from a point of its boundary on the line $h=H$. Each triangle has one height $H$ and the other two nonnegative. Its mean is the average of the three vertex values. Summing these integrals, ignoring boundaries and zero-area pieces, and using $g=H$ on the remainder gives (29).
+
+Use the 37 depths of Section 5.23. At depth $d_j$ take $c_j=L Z(v_j)/((88/21)\varepsilon)$ using **flat_credit** for $v_j$ as in Section 5.23, with $c_0=0$. The prices are nondecreasing and valid throughout the columns since $H<.001\rho$. On each column we can use all the price differences for the insets containing its base, since their sum is the last applicable price. Therefore (29) gives a contribution at least
+$$
+ \frac H3\sum_j (c_j-c_{j-1})\operatorname{area}(F_{d_j}).
+$$
+The program uses the same area bounds as before and gets at least 15,874,027 trillionths.
+
+#### A low plane that covers the smaller triangle
+
+In the remaining case let $G$ be the covering triangle and $P$ its orthogonal projection onto the plane of $F$. Its slope norm is at most $H/.61<.000014$ by the minimum width of $C$. Every point of $F_u$ is within $2(.085-u)=.012$ of $C$, as seen by matching corners and taking convex combinations. The affine height is therefore at most $H+.012(.000014)<.0000105$ there. It is strictly positive on $P\cap F_u$ by separation and connectedness. The projection cannot contain $F_u$, since then all the success conditions would hold.
+
+Decrease the inset distance from $.085$ toward $u$ until the last contained triangle $F_v\subset P$, so $u<v\le.085$. A supporting line of a side of $P$ touches $F_v$ at some vertex $x_0$ of $F_v$, including the possibility of an entire side of contact. The point $x$ of $G$ above $x_0$ is on a foreign edge. We show that this edge continues, in a suitable direction, to a point $y$ whose projected distance from $x_0$ is $.048$, with foot in $F_{.066}$.
+
+First bound the side directions. By the reflection and containment estimate of Section 5.20 at inset $.085$, the comparison triangle in the plane has spin less than $.269$. Indeed the upper bound on $T$ is negative at $.269$ and the support factor increases up to $\pi/3$. The direction of any projected unit side differs from its direction in that comparison triangle by less than $.00001$ radians. To see this, the change of the side vector is at most the difference of endpoint heights in absolute value times $\tan(\alpha/2)$, less than $.000014^2$, by linearity of the tangential correction in Section 5.10. Normalizing changes the vector by at most that much again. The two triangles have the same planar orientation under the correspondence, since projection and reflection agree on the line direction common to their planes, and the other tangential factor is positive. Equivalently the restriction of orthogonal projection relative to the reflected triangle has factors $1,\cos\alpha$.
+
+Thus each projected outward side normal is within $.270$ of a corresponding outward side normal of $F_v$. At a contact vertex the supporting normal is in the cone of the two incident side normals. The third normal is at angular distance at least $2\pi/3$ from that cone on the unit circle. Select the corresponding incident side and the unit direction along it from $x_0$ to its other endpoint $q$. Orient the supporting line of $P$ to make angle at most $.270$ with this direction.
+
+The triangle $P$ is acute. Each dot product of the two side vectors from a vertex was $1/2$ before projection and changes by at most $.000014^2$. Hence the orthogonal foot on the supporting line of any point of $P$ lies on its side segment, by projecting the three vertices and using convexity. In particular the foot of $q$ lies there at forward distance at least $.70(.96)>.048$ from $x_0$ by the side length of $F_v$ and the angle bound.
+
+The step of $.048$ on the supporting line reduces the distance to the selected side of $F_v$ in signed coordinates by at most $.270(.048)$. The distance to its other incident side increases since $.270<\pi/3$. The third side is initially at least $.61$ away in the coordinates of $F_v$. Thus in the original face $F$ all projected distances at the new point exceed $.079-.270(.048)>.066$. For its height, if the foot lies outside $F_u$, the earlier upper bound there need not apply. Instead use distance to $C$ at most $.012+.048=.060$ by going back through $x_0$. This gives the upper bound $H+.060(.000014)<.0000105$. Positivity follows along the edge by separation since the whole projected segment stays in $F$. We have proved the claim about $y$.
+
+#### Keeping both payments
+
+Use Section 5.23 at $x$ as before. Its contribution is at least 7,515,000 trillionths. For first obstructions at $.027$ or later, including all clear, the additional check on the last rows there gives at least 7,759,000 trillionths in total at $x$.
+
+Test $y$ only at scale $.019$, using Section 5.12. If clear, add (19) with $v=.046$ and ball radius $.0114$. This ball is disjoint from all the balls at $x$, since $.0114+.0222<.048\le |x-y|$.
+
+If obstructed at $y$, select a shifted vertex at that scale.
+
+* If the first obstruction at $x$ has scale $r\le.026$, the two vertices are distinct. Otherwise $.048\le |x-y|\le r+.019+D|r-.019|$ with $D=359/1174$. The right side increases with $r$ and is at most $.026+.019+.306(.007)<.048$. Use the selected vertex at $y$ on $(.019,.030]$, with common lower gain $.970$ by Section 5.12.
+* For the later rows at $x$, use the selected vertex at $y$ only on $(.019,.026]$, with gain $1.480$. Even if it is the same vertex, the levels do not intersect those charged at $x$.
+
+These savings are allowed simultaneously since they concern distinct vertex-level pairs for this face. The uniqueness of the nonpositive margin rules out reusing a pair for a different face of this body. All clear-ball contributions concern the separate integral remainder.
+
+The three alternatives in this last case give respective lower bounds of 8,119,604, 8,126,170 and 8,207,165 trillionths. Taking the minimum over all cases, replace the contribution per body of Section 5.23 by
+$$
+ \frac45\frac{8115000}{10^{12}}=\frac{6492000}{10^{12}} .
+$$
+With all other terms unchanged, (15) and the previous limit argument give a minimum empty fraction of $1/16946$ for unrestricted rotations and translations.
+
 ## 6. Reproduction and rounding
 
-I selected the test measures by floating-point numerical optimization. The verifier checks the three-piece comparison on intervals of two line distances and a face offset. It takes the measures as rational witnesses and checks the two-variable inequalities over the entire threshold regions. It then checks the derivative estimates, the five radii, the ray bounds for tips, the joint entry ranges of the early neighbors, the joint surface and volume inequality, the three-plane cases, the box checks including the extra end bands, the owner’s two shell sums, the sum over all trimming levels, the cost of active corners, the two alternatives for the convolution error, the combined cost of both measurements, the numerical bounds for the five transitions, the face reserves, the two cap scales, the projected margin constraints, the loss for opposite chord positions, the two endpoint length bounds, the revised level sum, both band corrections, the two stronger length coefficients, the two alternatives for each neighbor, the integer count, the combined gap measurements, the spin and slide inequalities, the 32 vertex tests for a unilateral crossing, the rotation estimate on return, the projected motion over 1,095 intervals, the multiscale vertex estimates, both coefficients for the reserved amounts, the wider intervals for following a shifted vertex, the layer and shell sums, the joint displacement estimates, the integrated rotation bounds on 1,180 intervals, the revised payments and the final ratio. In addition to the arctangent calculation of Section 3.5, I use alternating series for Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$ and cosine for the dihedral angle. Square roots are bounded by integer square roots or by squaring nonnegative bounds. The upper endpoint is rounded outward.
+I selected the test measures by floating-point numerical optimization. The verifier checks the three-piece comparison on intervals of two line distances and a face offset. It takes the measures as rational witnesses and checks the two-variable inequalities over the entire threshold regions. It then checks the derivative estimates, the five radii, the ray bounds for tips, the joint entry ranges of the early neighbors, the joint surface and volume inequality, the three-plane cases, the box checks including the extra end bands, the owner’s two shell sums, the sum over all trimming levels, the cost of active corners, the two alternatives for the convolution error, the combined cost of both measurements, the numerical bounds for the five transitions, the face reserves, the two cap scales, the projected margin constraints, the loss for opposite chord positions, the two endpoint length bounds, the revised level sum, both band corrections, the two stronger length coefficients, the two alternatives for each neighbor, the integer count, the combined gap measurements, the spin and slide inequalities, the 32 vertex tests for a unilateral crossing, the rotation estimate on return, the projected motion over 1,095 intervals, the multiscale vertex estimates, both coefficients for the reserved amounts, the wider intervals for following a shifted vertex, the layer and shell sums, the joint displacement estimates, the integrated rotation bounds on 1,180 intervals, the revised payments, the deeper inset and two-point comparisons and the final ratio. In addition to the arctangent calculation of Section 3.5, I use alternating series for Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$ and cosine for the dihedral angle. Square roots are bounded by integer square roots or by squaring nonnegative bounds. The upper endpoint is rounded outward.
 
 The program checks the arithmetic. The continuum arguments, geometry and passage to arbitrary packings require mathematical review.

@@ -1663,6 +1663,136 @@ def arc_boxes(price,more,left,h,blocked,gain):
         stack.extend(halve([a,m],[A,M]))
     return count
 
+def deep_boxes(price,more,left,h,blocked,gain):
+    p=85*C//h
+    shift=(C*306*left+C*694*blocked+1000*left-1)//(1000*left)
+    error=2*C//1000
+    low=101*C//1000
+    high=shift+error
+    stack=[([low,min(3*C,p-shift)],[high,3*C])]
+    count=0
+    while stack:
+        (a,m),(A,M)=stack.pop()
+        count+=1
+        # Planar motion is only the horizontal component.
+        dist2=shift*shift-(a-error)**2
+        require(dist2>=0)
+        m=max(m,min(3*C,p-isqrt(dist2)-1))
+        if m>M:continue
+        b=94280904*m//C+a//3
+        B=divup(94280905*M,C)+divup(A,3)
+        m2=m
+        for i in range(1,12):
+            m2=max(m2,(i+1)*p-i*M-isqrt((i*i-i+1)*dist2)-1)
+        c=94280904*m2//C+a//3
+        b=min(b,260*C//100)
+        c=min(c,260*C//100)
+        chord=1+isqrt(max(0,C*C-a*a-m*m)) if a*a+m*m<C*C else 0
+        v=radial(-a,B,75*C//100,True) if a<75*C//100 else 0
+        vs=radial(-a,B,C//4,True) if a<C//4 else 0
+        if all(occupied(pr,A,b,c)-pay*v-small*vs-divup(W*10000*chord,C)>=gain*10*W
+               for pr,pay,small in [(price,20060,1186),(more,21600,1650)]):
+            continue
+        require(count<10000)
+        stack.extend(halve([a,m],[A,M]))
+    return count
+
+def two_points(price,more,price2,rho,L,K,eps,t,scale):
+    # As in 5.23 plus a separate lower bound for the late rows.
+    require(integrated_gain(price,more,price2,rho,L,K,eps,t,scale)==Q(6012000,10**12))
+    # Alternative 1. A point over the deeper triangle.
+    rows={
+        11:[1704,1811,1901,1979,2046,2105,2156,2202,2240,2271,2299,2322,2342,2360,2375,2389,2347,2338,2307,2267,2199,2096,2013,1916,1819,1736,1648,1565,1483,1403,1251,1166,1102,1041,979,921,866,813,763,718,677,639],
+        13:[1704,1795,1875,1944,2006,2060,2109,2153,2192,2226,2255,2280,2302,2322,2300,2306,2276,2225,2160,2057,1971,1876,1784,1698,1615,1531,1449,1372,1218,1148,1080,1004,952,895,840,789,740,696,656,619],
+        14:[1704,1789,1864,1930,1989,2041,2089,2131,2170,2205,2235,2261,2284,2284,2278,2256,2203,2142,2038,1951,1856,1767,1682,1599,1515,1432,1356,1204,1133,1065,1003,934,882,827,777,729,686,646,610],
+        15:[1704,1784,1855,1918,1974,2024,2070,2112,2150,2185,2215,2242,2251,2256,2236,2183,2121,2053,1932,1838,1748,1659,1580,1499,1416,1340,1189,1117,1051,988,931,868,815,764,718,676,637,600],
+        16:[1704,1779,1846,1906,1960,2009,2054,2094,2131,2166,2196,2216,2236,2217,2164,2103,2034,1913,1819,1729,1642,1563,1481,1397,1321,1173,1102,1036,974,917,861,803,752,707,665,627,591],
+        17:[1704,1775,1839,1896,1948,1995,2038,2078,2114,2148,2177,2198,2195,2144,2085,2012,1893,1801,1711,1626,1541,1465,1383,1305,1157,1088,1022,960,901,848,784,741,693,652,617,582],
+        18:[1704,1771,1832,1887,1937,1983,2024,2063,2098,2131,2158,2169,2123,2068,1991,1873,1782,1692,1611,1527,1443,1367,1287,1142,1073,1007,945,888,838,785,726,683,640,602,572],
+        19:[1704,1768,1826,1879,1927,1971,2012,2049,2084,2116,2133,2104,2048,1972,1886,1763,1674,1595,1509,1425,1350,1271,1127,1059,994,933,875,822,773,727,670,631,593,559],
+        20:[1704,1765,1820,1871,1918,1960,2000,2036,2070,2099,2077,2031,1955,1866,1745,1656,1572,1491,1410,1334,1256,1113,1045,980,918,861,808,761,712,675,619,583,547],
+        21:[1704,1762,1815,1864,1909,1950,1989,2024,2058,2059,2014,1937,1847,1727,1637,1549,1469,1395,1318,1240,1098,1031,966,906,849,795,750,703,663,625,573,539],
+        22:[1704,1760,1811,1858,1901,1941,1979,2013,2036,1995,1913,1831,1707,1617,1526,1452,1379,1302,1224,1081,1016,952,893,836,782,735,693,652,617,581,522],
+        23:[1704,1757,1806,1852,1894,1933,1969,2003,1973,1896,1811,1718,1599,1510,1437,1359,1284,1208,1066,1002,939,879,823,770,721,683,640,606,573,506],
+        24:[1704,1755,1802,1846,1887,1925,1960,1952,1879,1794,1700,1580,1492,1421,1343,1267,1194,1052,986,924,866,810,757,710,669,631,591,560,481],
+        25:[1704,1753,1799,1841,1881,1918,1930,1859,1777,1681,1561,1476,1405,1326,1249,1178,1037,971,911,853,797,745,699,656,622,584,542,428],
+        26:[1704,1751,1795,1836,1875,1902,1839,1759,1665,1543,1460,1386,1309,1235,1162,1022,956,897,839,785,733,686,646,606,569,499,379],
+        27:[1704,1750,1792,1832,1869,1819,1742,1648,1553,1442,1370,1292,1218,1142,1007,943,882,826,772,721,676,635,595,556,446,333],
+        28:[1704,1748,1789,1828,1798,1723,1630,1534,1423,1352,1275,1202,1124,992,928,868,813,759,710,665,624,585,514,395,293],
+        29:[1704,1747,1787,1777,1700,1612,1518,1404,1330,1261,1185,1108,978,914,855,799,746,699,654,613,569,465,351,255],
+        30:[1704,1745,1754,1679,1594,1500,1386,1313,1245,1167,1095,963,900,841,785,734,687,644,603,531,416,311,220],
+        31:[1704,1727,1663,1576,1481,1399,1297,1228,1149,1080,948,886,827,772,721,675,633,584,481,373,274,187],
+        32:[1704,1643,1559,1464,1379,1282,1212,1134,1066,934,872,814,759,708,664,622,547,434,332,239,155],
+        33:[1623,1540,1447,1362,1268,1191,1118,1050,916,858,800,746,697,652,601,501,392,294,204,123],
+        34:[1521,1430,1346,1253,1176,1102,1031,903,844,787,734,685,640,565,455,351,257,170,94],
+        35:[1413,1326,1252,1162,1084,1015,890,830,774,721,673,619,522,412,311,220,138,65],
+        36:[1309,1236,1146,1069,1000,876,817,760,708,662,585,476,371,277,187,109],
+        37:[1216,1128,1053,983,862,799,747,696,640,542,432,331,238,155,80],
+    }
+    require(sorted(rows)==[11]+list(range(13,38)))
+    cap=Q(0)
+    old=Q(0)
+    corners=0
+    deep=[]
+    for j in sorted(rows):
+        saved=Q(0)
+        left=j
+        for gain in rows[j]:
+            if left==41:left=42
+            h=left+1
+            require((j<=left<h<=41 or 42<=left<h<=54) and gain>51)
+            corners+=deep_boxes(price,more,left,h,j,gain)
+            residual=Q(gain,1000) if h<=38 else Q('.95')*Q(gain-51,1000)
+            saved+=Q(3,2)*scale**3*residual*(Q(h,1000)**4-Q(left,1000)**4)
+            left=h
+        deep.append(cap+saved)
+        # Keep exactly the clear-ball bounds for the .079 triangle.
+        radius=Q(3*j,5000)
+        v=Q(min(110,(384-4*j)//3),1000)
+        cap+=L*(v/Q('1.303')-Q('.00145'))*(radius**3-old**3)*Q('.0299')/eps
+        old=radius
+    deep.append(cap)
+    print("Deeper boxes and minimum trillionths",corners,int(min(deep)*10**12))
+    # Alternative 2. Mean of a height clipped at top.
+    top=Q('.000008')
+    inset=Q('.085')
+    prev=mean=Q(0)
+    for i in range(95,276,5):
+        depth=Q(i,1000)
+        y=int(1000*depth*Q('.9428')/rho)
+        v=flat_credit(price2,y,0,1,[(3030,80)])
+        rate=L*(v/Q('1.303')-Q('.00145'))/(Q(88,21)*eps)
+        require(rate>=prev and depth>inset and top<rho/1000)
+        area=Q('.433')*(1-Q('3.466')*depth)**2
+        mean+=(rate-prev)*area*top/3
+        prev=rate
+    print("Mean profile lower trillionths",int(mean*10**12))
+    # Alternative 3. A low face covers the deeper triangle.
+    slope=Q('.000014')
+    require(Q('.866')-3*inset>Q('.61') and top<Q('.61')*slope)
+    require(top+2*Q('.006')*slope<Q('.0000105'))
+    g=Q('.269')
+    require((Q('.288675')-inset)*(1+g*(Q('1.732')*(1-g*g/6)-g/2))
+            >Q('.28867601'))
+    require(slope**2<Q('.00000001') and g+Q('.00001')<Q('.270'))
+    sep=Q('.048')
+    require(Q('.079')-Q('.27')*sep>Q('.066'))
+    require(1-Q('3.466')*inset>Q('.70') and Q('.70')*Q('.96')>sep)
+    require(1-Q('.27')**2/2>Q('.96'))
+    require(sep>Q('.0222')+Q('.0114'))
+    # A common vertex would have to bridge a longer distance than allowed.
+    require(sep>Q('.019')+Q('.026')+Q('.306')*Q('.007'))
+    def lower(a,v):
+        return Q(3,2)*scale**3*Q(v,1000)*(Q(a,1000)**4-Q('.019')**4)
+    early=Q(7515000,10**12)
+    late=Q(7759000,10**12)
+    clear=L*(Q('.046')/Q('1.303')-Q('.00145'))*Q('.0114')**3*Q('.0299')/eps
+    vals=[min(deep),mean,early+clear,early+lower(30,970),late+lower(26,1480)]
+    print("Two-point alternatives, lower trillionths",*[int(v*10**12) for v in vals])
+    require(min(vals)>Q(8115000,10**12))
+    return Q(4,5)*Q(8115000,10**12)
+
+
 def integrated_gain(price,more,price2,rho,L,K,eps,t,scale):
     require(layered_gain(price,more,price2,rho,L,K,eps,t,scale)==Q(4692000,10**12))
     integrated_fan()
@@ -1757,6 +1887,8 @@ def integrated_gain(price,more,price2,rho,L,K,eps,t,scale):
     print("Integrated checks, shifted and clear boxes",corners,pairs)
     print("Integrated layers, first obstruction and all clear, lower trillionths",*[int(x*10**12) for x in cases])
     require(min(cases)>Q(7515000,10**12))
+    # Skip the layers and scales 11, 13, ..., 26.
+    require(min(cases[16:])>Q(7759000,10**12))
     return Q(4,5)*Q(7515000,10**12)
 
 
@@ -2547,7 +2679,7 @@ def packing():
     fan_check()
     asymmetric_fan()
     projected_fan()
-    total+=integrated_gain(price,more,price2,rho,L,cost_per_half,eps,t,scale)
+    total+=two_points(price,more,price2,rho,L,cost_per_half,eps,t,scale)
     total+=opposed_chords(price2,scale,t,rmax,rho,eps,L,lam2,penalty,cost,A0,A1,last,den,trim,a,b)
     # Extra charge at a fixed maximum level on a subset of the end band.
     rates=[4771,4583,4389,4189,3982,3770,3550,3363]
@@ -2620,7 +2752,7 @@ def packing():
     print("Packing deficit in units of 1e-12, rounded down:",
           int(10**12*beta/(1+beta)))
     print("Reciprocal deficit, upper thousandths",int(1000*(1+beta)/beta)+1)
-    ceiling=Q(16957,16958)
+    ceiling=Q(16945,16946)
     require(1/(1+beta)<=ceiling)
     print(json.dumps({"interval":["4000/4671",str(ceiling)]}))
 
