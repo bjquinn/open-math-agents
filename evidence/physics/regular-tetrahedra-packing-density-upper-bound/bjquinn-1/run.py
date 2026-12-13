@@ -1345,8 +1345,8 @@ def central_gain(price,more,price2,rho,L,K,eps,t,scale):
     cases=[prism,corner,tail+caps[19],caps[26]]
     print("Prism, corner, mixed and large ball, lower trillionths",
           *[int(x*10**12) for x in cases])
-    require(min(cases)>Q(141,10**8))
-    return Q(2,5)*Q(141,10**8)
+    require(min(cases)>Q(1426300,10**12))
+    return Q(4,5)*Q(1426300,10**12)
 
 
 def fan_check():
@@ -1392,6 +1392,52 @@ def fan_check():
         require(Q('.408')**2*(Q(1,3)-Q('.00001')-x)>
                 (1-x)*Q('.07634')**2)
     print("Central triangle and five-step fan constants checked")
+
+
+def asymmetric_fan():
+    # One link may only cover the inset in one direction.
+    a,u,e,g0=Q('.288675'),Q('.066'),Q('.00000001'),Q('.183')
+    A,B=Q('.0763'),Q('.132001')
+    t=Q('.41')
+    # T <= u+e - (a-u)*g*(1.732*(1-g^2/6)-g/2).
+    require(2*(u+e)<B)
+    require(2*(a-u)*(Q('1.732')*(1-g0**2/6)-g0/2)>t)
+    # (A-t*g)*(.866-.274*g) - T has positive constant,
+    # positive quadratic and positive combined linear + cubic terms.
+    require(A>t*g0 and A*Q('.866')>u+e)
+    require(t*Q('.274')>(a-u)/2)
+    require((a-u)*Q('1.732')*(1-g0**2/6)>A*Q('.274')+t*Q('.866'))
+    # Lower support increment up to .70, capped above that angle.
+    r=Q('.205')
+    b=Q('.70')
+    cap=Q('.135')
+    def poly(x):
+        return a*(x-x**3/6)-r*x*x/2
+    require(a*(1-b*b/2)-r*b>0 and poly(b)>cap)
+    require(Q('.9428')**2<Q(8,9) and a*Q('.9428')-r*Q(2,3)>cap)
+    require(Q('1.23')-Q('.13')-5*Q('.00001')>Q('1.099')>5*g0)
+    arms=[Q(z,1000) for z in (0,385,642,428,29)]
+    base=Q('.04537')+5*(Q('.642')*Q('.00001')+Q('.00003'))+4*A+B
+    gaps=[]
+    for mask in range(32):
+        spins=[g0*((mask>>j)&1) for j in range(5)]
+        x=min(b,Q('1.099')-sum(spins))
+        distance=base+sum((v-t)*g for v,g in zip(arms,spins))
+        gaps.append(Q('.408')+min(cap,poly(x))-distance)
+    require(min(gaps)>Q('.0038'))
+    print("One-way fan, 32 vertex tests, minimum center margin in millionths",int(10**6*min(gaps)))
+    # Same-body case. A return requires almost all of the slide budget.
+    for m,c,s in [(3,-Q(1,2),Q(2)),(5,Q('.30902'),Q('.93'))]:
+        require(m*m*(Q(1,3)-Q('.00001')-c)>(1-c)*s*s)
+    require(3*(B+Q('.00004'))<Q('.408')*2)
+    require(4*A+B+5*Q('.00004')-t*Q('.15')<Q('.408')*Q('.93'))
+    # Composition close to identity cannot permute distinct vertices.
+    err=5*Q('.00001')
+    require(Q('.15')+err+Q('.13')<1)
+    # Projected change in the normal plane to the ideal edge.
+    require((Q('.15')**2/2+err)**2<2*(1-Q(241,243)))
+    require(Q(12,5*3)==Q(4,5))
+    print("One-way fan, return and failure-count tests passed")
 
 
 def paired_edge_boxes(price,amax,boost,ep):
@@ -1884,6 +1930,7 @@ def packing():
     print("Second layer gain, lower trillionths",int(factor*S2*10**12))
     total+=factor*S2
     fan_check()
+    asymmetric_fan()
     total+=central_gain(price,more,price2,rho,L,cost_per_half,eps,t,scale)
     total+=opposed_chords(price2,scale,t,rmax,rho,eps,L,lam2,penalty,cost,A0,A1,last,den,trim,a,b)
     # Extra charge at a fixed maximum level on a subset of the end band.
@@ -1957,7 +2004,7 @@ def packing():
     print("Packing deficit in units of 1e-12, rounded down:",
           int(10**12*beta/(1+beta)))
     print("Reciprocal deficit, upper thousandths",int(1000*(1+beta)/beta)+1)
-    ceiling=Q(17096,17097)
+    ceiling=Q(17081,17082)
     require(1/(1+beta)<=ceiling)
     print(json.dumps({"interval":["4000/4671",str(ceiling)]}))
 

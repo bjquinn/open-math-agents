@@ -3,12 +3,14 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{17096}{17097}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{17081}{17082}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/17097$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/17082$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Section 5.18 counts additional small neighborhoods on a previously unused stretch of each edge. The proposed minimum empty fraction increases from $1/17100$ to $1/17097$. This step works with arbitrary rotations. Independent review of the geometry is still needed.
+**Update.** Section 5.19 uses links that cover the central triangle of a face in just one direction. This doubles the guaranteed fraction of failed faces from one tenth to one fifth. With the existing payments it improves the minimum empty fraction from $1/17097$ to $1/17082$ for arbitrary rotations. The geometric argument and the link to the arithmetic still require independent review.
+
+**Previous update.** Section 5.18 counts additional small neighborhoods on a previously unused stretch of each edge. The proposed minimum empty fraction increases from $1/17100$ to $1/17097$. This step works with arbitrary rotations. Independent review of the geometry is still needed.
 
 **Previous update.** Section 5.17 uses some of the edge length already covered by the corner estimate to pay for additional, smaller measurements. It improves the proposed minimum empty fraction from $1/17126$ to $1/17100$ for unrestricted packings. The full argument needs independent review.
 
@@ -1700,8 +1702,98 @@ The function **gap_test** checks (11) with the displayed first length over the b
 
 **Exchange of integrals and face reserves.** In units of $R_*^3$ the total weight at each of the new positions is at most $.28^3<.055$, because the sum of multipliers there is at most one. The enlarged ball estimate in Section 5.7 uses $.945 L_{1.1666}+.055 L_{.67}$, so the $.055$ allowance extends to this interval as well. Its distance from the near end in enlarged units is at least $1.86/1.8>.67$. The new balls have radius at most $.28\rho$ and cannot reach the face reserves at projected depth at least $.838\rho$ from the edges in that face. Edges outside that face still obey the trim $2r_j$. Thus the integrated error and the face arguments remain valid. With $S_{\rm gap}$ included, (15) and the limit in Section 5.8 yield minimum empty fraction greater than $1/17097$.
 
+### 5.19. Counting matches that work in only one direction
+
+We strengthen (14) to $f\ge 4N/5$. Thus at least one fifth of the $4N$ faces fail the test of Section 5.10. The notion of failure and the four ways to measure its cost are unchanged. The improvement comes from using a one-way link in a walk even when its reverse does not cover the required central triangle.
+
+#### Crossing rules
+
+Use the same strictly separated finite family and directed links as in Section 5.10. A pair of faces joined in both directions is reciprocal. If exactly one direction succeeds, call the pair unilateral. Every face occurs in at most one pair by the common interior point argument of that section. A face in no pair is unlinked. Of the two faces in a unilateral pair, exactly one fails. Both faces in a reciprocal pair succeed, and every unlinked face fails.
+
+Allow transitions in **both** directions across either kind of pair. Carry the chosen edge using the same least-spin correspondence as before, and exit by the other incident face. For a unilateral pair use the inverse correspondence in the direction without coverage. This is still a partial injection on the $12N$ states. A step over a unilateral pair is counted as unilateral whichever way it is taken.
+
+We claim that five consecutive transitions must include at least **two** unilateral steps, counting occurrences. Suppose instead there are at most one. We will compare with the ideal chain from Section 5.10. The plane angle $\alpha$, slide length $d$ and magnitude of the least spin $\gamma$ of a link are the same in reverse. Indeed applying the reflecting isometry $B$ to the two coplanar triangles exchanges the comparison planes, and reversing the planar correspondence preserves these two magnitudes. The centroid motion bound $.00003$ holds in either direction. The height over the original face centroid is at most $.000011$ and the absolute height at the other centroid is at most $.000011+.000011\cdot 1$, using the slope and diameter. Twice the distance of the starting centroid to the bisector is therefore at most $.000022/\cos(.000005)<.00003$ in either direction.
+
+#### Sharper slide bounds
+
+In both cases $\gamma<.183$ by the support calculation in Section 5.10. Put $u=.066$, $e=10^{-8}$, $a_0=.288675$. The quantity $T$ there satisfies
+$$
+ T\le u+e-(a_0-u)\gamma\{\;1.732(1-\gamma^2/6)-\gamma/2\;\}.
+$$
+For a unilateral pair $d\le 2T$, and for a reciprocal pair $d(.866-.274\gamma)\le T$. Hence
+$$
+ d+.41\gamma \le
+ \begin{cases}
+ .0763 & \text{reciprocal},\\
+ .132001 & \text{unilateral}.
+ \end{cases} \tag{22}
+$$
+For the first row subtract the upper bound on $T$ from $(.0763-.41\gamma)(.866-.274\gamma)$. The constant and quadratic coefficients are positive. The linear and cubic terms taken together are nonnegative, using $\gamma^2\le .183^2$. For the second row double the upper bound and use the minimum of the expression in braces. The function **asymmetric_fan** checks these comparisons.
+
+Write $\Gamma=\sum_{j=0}^4\gamma_j$. For five steps with at most one unilateral step we have
+$$
+ \sum_j d_j+.41\Gamma\le 4(.0763)+.132001.
+$$
+
+#### A distinct last body would overlap the first
+
+Use the ideal-to-actual motions and the distance comparison to the terminal center from Section 5.10. In particular the arms in increasing index order have upper bounds $(0,.385,.642,.428,.029)$. In the following formula $b_j$ denotes the bound on $\ell_{4-j}$. We obtain
+$$
+ D_c\le D(\gamma)=.04537+5(.642\cdot .00001+.00003)+4(.0763)+.132001+
+              \sum_{j=0}^4(b_j-.41)\gamma_j .
+$$
+
+For a support direction making angle $\sigma$ to the nearest outward face normal of a body, the support is at least $r_{\rm in}+G(\sigma)$, where
+$$
+ p(x)=.288675(x-x^3/6)-.205x^2/2,\qquad
+ G(s)=\min\{.135,p(\min(s,.70))\}\quad(s\ge0).
+$$
+Indeed the incircle lower bound from Section 5.10 has increment $r_{\rm in}(\cos\sigma-1)+a\sin\sigma$ with $a=1/\sqrt{12}$. Up to $.70$ this is at least $p(\sigma)$. From $.70$ to $\theta$ the exact increment is concave and exceeds $.135$ at both endpoints, using $\sin\theta>.9428$. The polynomial $p$ is concave and increasing on $[0,.70]$, and $p(.70)>.135$. Hence $G$ is nondecreasing and concave, with $G(0)=0$. In particular $G(s)+G(t)\ge G(s+t)$, by applying concavity at the two fractions of $s+t$.
+
+If the first and last bodies are distinct, use opposing support directions along a separating normal. As in Section 5.10 the angles to the two nearest normals satisfy $\sigma_1+\sigma_2>1.099-\Gamma>0$. Thus
+$$
+ D_c\ge .408+G(1.099-\Gamma).
+$$
+Subtract $D(\gamma)$ from this lower bound. The result is concave on the entire box $[0,.183]^5$, so it is bounded below by its minimum at the 32 vertices. The checker evaluates them as rationals. All differences exceed $.0038$, a contradiction.
+
+#### The walk cannot return to the same body
+
+If the last entrance is the initial exit, uniqueness at that face forces body 4 to be body 1, giving a three-step return. The entrance on that shorter return differs from its first exit, since otherwise two consecutively linked bodies would coincide. We therefore have a cycle of length $m=3$ or $5$ with distinct entrance and exit at every occurrence, including closure. With $s$ the norm of the sum of actual exit normals, the cyclic shift estimate of Section 5.10 gives
+$$
+ s^2\ge m^2\frac{1/3-.00001-c_m}{1-c_m},
+ \qquad c_m=\cos(2\pi/m).
+$$
+Consequently $s>2$ for three steps and $s>.93$ for five. Each actual center increment differs from $2r_{\rm in}$ times its exit normal by at most $d_j+.00004$. The three-step case is impossible since $.408\cdot 2>3(.132001+.00004)$. In the five-step case closure and (22) require
+$$
+ .408(.93)<\sum_j d_j+5(.00004)\le4(.0763)+.132001-.41\Gamma+5(.00004),
+$$
+so $\Gamma<.15$.
+
+We now use the **directions** of the spins. The unit vector along the common ideal edge is denoted by $e_0$. By the motion factorization in Section 5.10, the linear part $A$ of $L_5$ is a product of five spins about ideal face normals perpendicular to $e_0$, interleaved with five rotations through angles $\alpha_j\le .00001$. This follows by multiplying $L_j^{-1}L_{j+1}$ in the initial ideal frame. Thus the five spin axes are measured in one ideal configuration.
+
+The ideal last body is the initial one rotated about the edge by a rotation with linear part $Q$, angle below $.13$ and cosine $241/243$. If the actual last body equals the initial one, $AQ$ permutes its centered vertices. The motion of a unit vector under $AQ$ has length at most $.15+.00005+.13<1$ by telescoping. The centered vertices have norm less than one and mutual distance one. Each must be fixed, so $A=Q^{-1}$.
+
+On the other hand, deleting the five small tilts from $A$ changes its action on any unit vector by at most $.00005$, by telescoping products of isometries. Apply the remaining spins to a unit vector initially in $e_0^\perp$, in their order of action. After spins of total magnitude $v$ its component along $e_0$ has magnitude at most $v$. A spin of magnitude $g$ about an axis in $e_0^\perp$ fixes the component on that axis and rotates the other two components. Thus the projection into $e_0^\perp$ changes by at most
+$$
+ (1-\cos g)+v\sin g\le g^2/2+vg=((v+g)^2-v^2)/2.
+$$
+Summing, the projected displacement under $A$ is at most $\Gamma^2/2+.00005<.012$. But $Q^{-1}$ moves the same vector within that plane by $\sqrt{2(1-241/243)}>.012$. This contradiction proves the claim in the return case too.
+
+#### Counting and volume
+
+Complete the partial injection on the finite state set to a permutation by matching its missing inputs to its missing outputs in any order. Give weight 2 to a state exiting at an unlinked face, 1 to a state crossing a unilateral pair, and 0 to a reciprocal crossing. Five consecutive states have total weight at least 2. This is immediate if an unlinked face occurs, and otherwise follows from the five-transition claim. Every state occurs five times over all such windows, including repetitions. Each unlinked face supplies three states of weight 2. Each unilateral pair supplies six states of weight 1. Thus the total weight is exactly $6f$, with $f$ the number of failed faces. It follows that
+$$
+ 24N\le5(6f),\qquad f\ge4N/5.
+$$
+
+Use the four payments in Section 5.12, whose minimum the program checks to be greater than $1426300/10^{12}$. Each is still used at most once per failed face. No new region is added to those payments. In (15) **replace** the previous total contribution $.000000564$ by
+$$
+ \frac45\frac{1426300}{10^{12}}=\frac{1141040}{10^{12}} .
+$$
+The other terms from Sections 5.13 through 5.18 are unchanged. This proves the stated upper endpoint by the same finite-family estimate, dilation and large-volume limit.
+
 ## 6. Reproduction and rounding
 
-I selected the test measures by floating-point numerical optimization. The verifier checks the three-piece comparison on intervals of two line distances and a face offset. It takes the measures as rational witnesses and checks the two-variable inequalities over the entire threshold regions. It then checks the derivative estimates, the five radii, the ray bounds for tips, the joint entry ranges of the early neighbors, the joint surface and volume inequality, the three-plane cases, the box checks including the extra end bands, the owner’s two shell sums, the sum over all trimming levels, the cost of active corners, the two alternatives for the convolution error, the combined cost of both measurements, the numerical bounds for the five transitions, the face reserves, the two cap scales, the projected margin constraints, the loss for opposite chord positions, the two endpoint length bounds, the revised level sum, both band corrections, the two stronger length coefficients, the two alternatives for each neighbor, the integer count, the combined gap measurements and the final ratio. In addition to the arctangent calculation of Section 3.5, I use alternating series for Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$ and cosine for the dihedral angle. Square roots are bounded by integer square roots or by squaring nonnegative bounds. The upper endpoint is rounded outward.
+I selected the test measures by floating-point numerical optimization. The verifier checks the three-piece comparison on intervals of two line distances and a face offset. It takes the measures as rational witnesses and checks the two-variable inequalities over the entire threshold regions. It then checks the derivative estimates, the five radii, the ray bounds for tips, the joint entry ranges of the early neighbors, the joint surface and volume inequality, the three-plane cases, the box checks including the extra end bands, the owner’s two shell sums, the sum over all trimming levels, the cost of active corners, the two alternatives for the convolution error, the combined cost of both measurements, the numerical bounds for the five transitions, the face reserves, the two cap scales, the projected margin constraints, the loss for opposite chord positions, the two endpoint length bounds, the revised level sum, both band corrections, the two stronger length coefficients, the two alternatives for each neighbor, the integer count, the combined gap measurements, the spin and slide inequalities, the 32 vertex tests for a unilateral crossing, the rotation estimate on return and the final ratio. In addition to the arctangent calculation of Section 3.5, I use alternating series for Machin's formula $\pi=16\arctan(1/5)-4\arctan(1/239)$ and cosine for the dihedral angle. Square roots are bounded by integer square roots or by squaring nonnegative bounds. The upper endpoint is rounded outward.
 
 The program checks the arithmetic. The continuum arguments, geometry and passage to arbitrary packings require mathematical review.
