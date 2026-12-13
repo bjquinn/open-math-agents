@@ -100,30 +100,37 @@ TAB=angle_table()
 require(S < 9*32**9)
 
 
+S2=S*S
+AT3,AT5,AT7=3*S,5*S2,7*S2*S
+PI2=PI//2
 def atan_scaled(t):
     # t/S belongs to [0,1]. Subtract arctan(k/32) before Taylor.
     k=32*t//S
     r=(32*t-k*S)*S//(32*S+k*t)
     z=r*r//S
-    return TAB[k]+r-r*z//(3*S)+r*z*z//(5*S**2)-r*z**3//(7*S**3)
+    rz=r*z
+    rzz=rz*z
+    return TAB[k]+r-rz//AT3+rzz//AT5-rzz*z//AT7
 
 
-@lru_cache(maxsize=98304)
+@lru_cache(maxsize=65536)
 def parts(n,m):
-    # Clipped arccos(n/sqrt(m)) and its circular segment factor.
-    if n*n>=m:
+    # Reuse the square root in the angle and segment calculations.
+    n2=n*n
+    if n2>=m:
         v=PI if n<0 else 0
         return v,v
     if n==0:
-        return PI//2,PI//2
-    k=m-n*n
-    if k<=n*n:
-        a=atan_scaled(isqrt(k*S*S)//abs(n))
+        return PI2,PI2
+    k=m-n2
+    root=isqrt(k*S2)
+    if k<=n2:
+        a=atan_scaled(root//abs(n))
     else:
-        a=PI//2-atan_scaled(isqrt(n*n*S*S//k))
+        a=PI2-atan_scaled(isqrt(n2*S2//k))
     if n<0:
         a=PI-a
-    return a,a-n*isqrt(k*S*S)//m
+    return a,a-n*root//m
 
 
 def evaluate(x,y,r,solid):
@@ -150,17 +157,20 @@ def derivative(x0,x1,y0,y1,r,solid):
     # Range for the partial in x, with the 2*pi multiplier included.
     if x0>=r or x1<=-r:
         return 0,0
-    x0=max(-r,x0)
-    x1=min(r,x1)
-    H0=r*r-max(x0*x0,x1*x1)
-    H1=r*r-(0 if x0<=0<=x1 else min(x0*x0,x1*x1))
+    if x0 < -r:x0=-r
+    if x1 > r:x1=r
+    left=x0*x0
+    right=x1*x1
+    if left>right:left,right=right,left
+    H0=r*r-right
+    H1=r*r-(0 if x0<=0<=x1 else left)
     lo=-x1-3*y1
     hi=-x0-3*y0
     a,b=parts(hi,8*(H0 if hi>=0 else H1))
     c,d=parts(lo,8*(H0 if lo<0 else H1))
     if solid:
-        return max(0,b-100)*3*H0//(2*C*C),(d+100)*3*H1//(2*C*C)+1
-    return (max(0,a-100)*C//r if H0 else 0),(c+100)*C//r+1
+        return ((b-100)*3*H0//(2*C*C) if b>100 else 0),(d+100)*3*H1//(2*C*C)+1
+    return ((a-100)*C//r if H0 and a>100 else 0),(c+100)*C//r+1
 
 
 W = 10**7
@@ -818,14 +828,16 @@ def divup(a,b):
     return -(-a//b)
 
 
-@lru_cache(maxsize=131072)
+@lru_cache(maxsize=98304)
 def radial(x,y,r,solid):
-    # One-sided normalized V_h upper or F_H lower, in units 1/W.
-    x,y=[divup(k*C,r) if solid else k*C//r for k in (x,y)]
-    require(min(x,y)<=0)
-    value=evaluate(min(x,y),max(x,y),C,solid)
+    # Sort before scaling, as both rounding maps are nondecreasing.
+    if x>y:
+        x,y=y,x
+    require(x<=0)
     if solid:
-        return divup((value+200)*W,2*(PI-1))
+        value=evaluate(-(-x*C//r),-(-y*C//r),C,True)
+        return -(-(value+200)*W//(2*(PI-1)))
+    value=evaluate(x*C//r,y*C//r,C,False)
     return (value-200)*W//(2*(PI+1))
 
 
@@ -861,9 +873,43 @@ def halve(lo,hi):
 
 
 def occupied(price,a,b,c):
-    return sum(k*surface(a,b,c,H) for H,k in price)
+    return weighted(tuple(price),a,b,c)
 
 
+@lru_cache(maxsize=32768)
+def weighted(price,a,b,c):
+    # Sort and form the common quantities once for all radii of this test.
+    # Same three-plane branches, rounding, and prices as surface.
+    x,y,z=sorted((-a,b,c))
+    t=x+y+z
+    dist=3*(x*x+y*y+z*z+t*t)
+    value=0
+    for H,k in price:
+        if x<=-H:
+            continue
+        if z>=H:
+            v=two_planes(x,y,H)
+        elif dist<=4*H*H:
+            v=(two_planes(x,y,H)+two_planes(x,z,H)+two_planes(y,z,H))//2-W//4-divup(W*t,6*H)
+        elif z+t<=0:
+            continue
+        elif y+t<=0:
+            v=two_planes(x,y,H)
+        else:
+            v=two_planes(x,y,H)+two_planes(x,z,H)-divup(W*(H+x),2*H)
+            if x+t>0:
+                v+=two_planes(-y,-z,H)
+        value+=k*v
+    return value
+
+
+def two_planes(u,v,H):
+    if u>0 and v>0:
+        return radial(-u,-v,H,False)+W*(u+v)//(2*H)
+    return radial(u,v,H,False)
+
+
+@lru_cache(maxsize=32768)
 def volume_cost(a,e,f,h):
     if a>=h:
         return 0
