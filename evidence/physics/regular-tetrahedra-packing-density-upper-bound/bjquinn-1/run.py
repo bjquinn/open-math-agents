@@ -1442,7 +1442,7 @@ def expanded_edges(H,mt,credit,weight,price):
     stack=[([-C,-C,-C],[0,C,H])]
     count=0
     paid=0
-    require(H==170*C//100 and credit==153 and mt==11666*C//10000)
+    require(H==164*C//100 and credit==160 and mt==11666*C//10000)
     while stack:
         lo,hi=stack.pop()
         x,y,z=lo
@@ -1469,10 +1469,10 @@ def expanded_edges(H,mt,credit,weight,price):
                 b=isqrt(C*C-r0)+1 if r0<C*C else 0
                 slack=(occupied(price,-x0,y0,z0)-3030*volume_cost(-x1,y1,z1,80*C//100)
                        -divup(1911*W*b,C))
-                if 20*C*slack>=63*W*w and 2000*C*surface(-x,y,z,H)>=120*W*w:
+                if 100*credit*C*slack>=357*W*(credit*w-2000*C*surface(-x,y,z,H)//W):
                     paid+=1
                     continue
-        require(count<=300000)
+        require(count<=500000)
         stack.extend(halve(lo,hi))
     print("Enlarged ball checks and slack payments",count,paid,flush=True)
 
@@ -2604,7 +2604,7 @@ def reserved_gain(price,more,price2,rho,L,K,eps,t,scale):
     require(Q('.001')>=max(Q('1.001'),Q('1.0008'))-1)
     require(20*Q('.05')==1 and Q('1.001')*20>1)
     require(1/Q('1.0008')>Q('.95') and 20/(20*Q('1.001')+1)>Q('.95'))
-    require(41*50000<2059425<2065500<42*50000 and 54*50000<4050000)
+    require(41*50000<2055780<2065500<42*50000 and 54*50000<4050000)
     require(3*Q('2.6')*Q('.054')<Q('.816'))
     inset=Q('.075')
     height=Q('.00000164')
@@ -2843,7 +2843,11 @@ def paired_edge_boxes(price,amax,boost,ep):
             return min(w,8*k)
         ww=span(ba)
         if not ww: continue
-        w=min(8*b*10000-520*C,span(b)*10000+boost*ww)
+        # The total short measure determines a minimum displacement.
+        # First test the permissible lengths without the displacement.
+        raw=span(b)*10000
+        w=raw+boost*ww
+        w=min(w,8*b*10000-520*C)
         count+=1
         w2=0
         a1=g*Z*Z-(h-g)*r2
@@ -2866,6 +2870,20 @@ def paired_edge_boxes(price,amax,boost,ep):
         req=3030*V+divup(1911*W*w,8*C*10000)+divup(W*w2,2*cap)
         if z*z+r2<=(143*C//100)**2:req+=50*W
         if occupied(price,-x,y,q)>=req:continue
+        if z>210*C//100:
+            # No short contribution from the band. A short main point
+            # failed a vertex test since the trim is constant.
+            A=1174**2-870**2-359**2
+            B=359*815*amax
+            disc=B**2+A*(815**2*amax**2-870**2*r2)
+            high=0
+            for j in range(8):
+                xx=j*ww//64
+                f=divup(B+1+isqrt(max(0,disc-A*870**2*xx*xx)),A)
+                hh=1+isqrt(max(amax*amax,f*f)-r2)
+                high=max(high,min(4*(b+hh)*10000,raw)+boost*divup((j+1)*ww,8))
+                if high>=w:break
+            if high<w and occupied(price,-x,y,q)>=req-divup(1911*W*w,8*C*10000)+divup(1911*W*high,8*C*10000):continue
         if max(X-x,Y-y,Z-z)<3 or count>1250000:
             raise ArithmeticError((x,y,z,X,Y,Z,count))
         stack.extend(halve([x,y,z],[X,Y,Z]))
@@ -2917,7 +2935,7 @@ def band_test(price,ep,amax,rows):
         added=min(Z+ba,end)-max(z-ba,122*C//100)
         if added<=0: continue
         left=122*C//100
-        w=span(b)*10000+90*span(1+isqrt((51*C//100)**2-r2))
+        w=span(b)*10000+143*span(1+isqrt((51*C//100)**2-r2))
         for stop,boost in rows:
             right=stop*C//100
             w+=4*boost*max(0,min(Z+ba,right)-max(z-ba,left))
@@ -3005,7 +3023,7 @@ def gap_test(price,ep,rows):
                 if lo<right and hi>left:
                     extra+=rate*(min(hi,right)-max(lo,left))
         if not extra:continue
-        w=span(b)*10000+90*span(1+isqrt((51*C//100)**2-r2))+4*extra
+        w=span(b)*10000+143*span(1+isqrt((51*C//100)**2-r2))+4*extra
         count+=1
         w2=0
         a1=g*Z*Z-(h-g)*r2
@@ -3036,10 +3054,10 @@ def gap_test(price,ep,rows):
 
 def opposed_chords(price,scale,t,rmax,rho,eps,L,lam2,penalty,cost,A0,A1,last,den,trim,a,b):
     # Nominal weights for the first family. Keep the old second family.
-    lo=Q('.5085')
+    lo=Q('.5076')
     hi=Q('.51')
     alpha=hi**3/lo**3
-    require(1<alpha< Q('1.009'))
+    require(1<alpha< Q('1.0143'))
     require(last==4050000 and den==50000000 and Q(last,den)==rmax)
     k1,k2=int(lo*last),int(hi*last)
     require(lo*last==k1 and hi*last==k2)
@@ -3047,12 +3065,12 @@ def opposed_chords(price,scale,t,rmax,rho,eps,L,lam2,penalty,cost,A0,A1,last,den
     # A short measurement implies a missing part of the full chord.
     q=t*scale
     D=Q(359,1174)
-    f=Q('.975')
+    f=Q('.970')
     require(q==Q(435,587) and rho==q*rmax and f**2>2*hi**2)
     require(q*q+(D+(1-D)*hi/f)**2<1)
-    require(1-f-2*hi*Q('.009')>Q('.013'))
+    require(1-f-2*hi*Q('.0143')>Q('.013'))
     require(1-hi**2>Q('.86')**2 and Q('1.59')+hi<=Q('2.1'))
-    require(Q('.86')>Q('.013')+Q('1.009')*Q('.37')/4)
+    require(Q('.86')>Q('.013')+Q('1.0143')*Q('.37')/4)
     # Endpoint and sphere restrictions in the short chord test.
     require(Q('.578')**2>Q(1,3))
     require((Q('.866')-q/2)*Q('1.22')>hi)
@@ -3062,12 +3080,9 @@ def opposed_chords(price,scale,t,rmax,rho,eps,L,lam2,penalty,cost,A0,A1,last,den
     require(Q('.816')*Q('3.8')-Q('.578')*hi>Q('2.68'))
     require(Q('3.8')*rho<Q('.5') and Q('2.8')*q/2>1)
     require(hi< b/(2*rmax) and hi<Q('.821'))
-    # Upper rates on both vertex errors rounded up even at the plateau.
-    mult=1+(alpha-1)*lo
-    require(penalty*mult<L*Q('.005')/(1+lam2))
-    require(cost*mult<L*Q('.0105')/(1+lam2))
+    # The sharper vertex accounting in packing covers the new rates.
     # The 3D endpoint tests are local to the part where the weight changes.
-    paired_edge_boxes(price,51*C//100,90,[(254,137),(349,19),(1000,19)])
+    paired_edge_boxes(price,51*C//100,143,[(250,137),(349,19),(1000,19)])
     # The survival envelope drops at least 8*A1/den per level in this
     # initial range, by monotonicity of the trim and of the mixed price.
     require(0<A1<A0)
@@ -3333,8 +3348,8 @@ def packing():
     improved,t=local_shell(scale)
     eps=Q('.001559')
     ratio=improved/eps
-    kappa=Q('1.104')
-    lift=Q('1.131958')
+    kappa=Q('1.125')
+    lift=Q('1.132124')
     require(1<kappa<=ratio and 1<lift<=ratio)
     require((lift+kappa)**2<=4*ratio*kappa)
     require(Q('.816')**2<Q(2,3))
@@ -3370,7 +3385,7 @@ def packing():
     affected_edges(price2,h2,mt2,pay2,credit2,extra)
     ends(price2,h2,pay2,credit2,extra,122*C//100,210,159)
     # Test III for the convolution error. More than one edge can contribute.
-    expanded_edges(170*C//100,11666*C//10000,153,55,price2)
+    expanded_edges(164*C//100,11666*C//10000,160,55,price2)
     H,h,mt=Q(H,C),Q(h,C),Q(mt,C)
     lam,g=Q(pay,10000),Q(credit,10000)
     mt2,T,G=Q(mt2,C),Q(price2[-1][0],C),Q(credit2,10000)
@@ -3392,7 +3407,7 @@ def packing():
         require(2*(u+1)*s<Q(".816") and Q(".816")*m-1>D/3)
     require(0<h<H and 3*H*rmax<Q(".816") and H>3*h/2)
     outer=(1+h2)*rho
-    require(3*T*rho<Q('.816') and 3*Q('1.70')*outer<Q('.816'))
+    require(3*T*rho<Q('.816') and 3*Q('1.64')*outer<Q('.816'))
     require(a>=Q('.67')*outer)
     require(trim>=Q('1.1666')*outer and outer>Rmax)
     require(D+1<mt and (H+D)*rmax<Q(".816"))
@@ -3459,16 +3474,16 @@ def packing():
     total+=rebate
     # Use the stronger bounds only above the last failed-face level.
     # The higher rates on the two volume terms already apply throughout.
-    k0,k1,k2=1900000,2059425,2065500
+    k0,k1,k2=1900000,2055780,2065500
     require(k0==Q('.038')*den and u<k0<k1<k2<j<v<last)
-    require(Q(k1,last)==Q('.5085') and Q(k2,last)==Q('.51'))
+    require(Q(k1,last)==Q('.5076') and Q(k2,last)==Q('.51'))
     rate0=A0*Q(8,10008)
     rate1=A1*Q(10,10010)
     middle=(rate0+3*rate1)/4
     saving=8*(scale/den)**3/den*(
         middle*(Q(k2,k1)**3*(moment(k1)-moment(k0))+moment(j)-moment(k2))+
         rate1*(moment(v)-moment(j))+rate0*(moment(last)-moment(v)))
-    require(saving>Q(614220,10**12))
+    require(saving>Q(613900,10**12))
     print("Vertex price saving in trillionths",int(saving*10**12))
     total+=saving
     # Count the bodies that satisfy the second alternative, as an integer.
@@ -3519,11 +3534,11 @@ def packing():
     a_out,b_out,c_in=D+h,D+Q('.25'),D-Q('.25')
     require(h==Q('.75') and 0<c_in<b_out<a_out)
     require(b_out*rmax==Q('.75')*rho and a_out*rmax<Q('1.44')*rho)
-    require(k0==1900000 and k2==2065500 and k1==2059425)
-    require(Q(k2,k1)**3<Q('1.009') and Q('1.009')*increase<Q('1.062'))
+    require(k0==1900000 and k2==2065500 and k1==2055780)
+    require(Q(k2,k1)**3<Q('1.0143') and Q('1.0143')*increase<Q('1.068'))
     require(high==21600 and inner==1650 and mix<=increase)
-    bands=[(0,Q(k0,last),Q('1.009')*high,Q('1.009')*inner),
-           (Q(k0,last),Q(v,last),Q('1.062')*high,Q('1.062')*inner),
+    bands=[(0,Q(k0,last),Q('1.0143')*high,Q('1.0143')*inner),
+           (Q(k0,last),Q(v,last),Q('1.068')*high,Q('1.068')*inner),
            (Q(v,last),Q(1),pay3,small3)]
     common=eps*6*rmax*(scale/h)**3/10000
     def cap_sum(x,close):
@@ -3605,12 +3620,17 @@ def packing():
     require(cost<allowed)
     print("Extra cost and allowance, outward millionths",
           int(cost*10**6)+1,int(allowed*10**6))
-    require(outer==Q("1.8")*rho and Q("1.7")*outer>T*rho)
+    require(outer==Q("1.8")*rho and Q("1.64")*outer>T*rho)
     require(Q(".8")*outer>max(d,dsmall,rho) and G==Q(".1911") and lam2==Q(".303"))
     cost_per_half=lam2*eps/(t*h2)**3*2*outer
     require(cost_per_half*(1+lam2)<Q(".00063")*L)
-    error=cost_per_half/Q(".153")
-    require(error/L<Q(".00315"))
+    require(kappa*cost_per_half*(1+lam2)<Q(".000714")*L)
+    # At most three edges at one vertex. If the distance to that
+    # vertex exceeds sqrt(3), one line is at least sqrt(3)/2 away.
+    require(Q("1.733")**2>3 and Q(5,2)*kappa<3)
+    require(3*(Q("1.733")+1-Q("1.1666")+Q(".055")*(Q("1.1666")-Q(".67")))<5)
+    error=kappa*cost_per_half/Q(".160")
+    require(error/L<Q(".00339"))
     print("Convolution error over L, upper millionths",int(error/L*10**6)+1)
     require(Q("1.414214")**2>2)
     # A second, smaller family of measuring balls on all six edges.
@@ -3628,11 +3648,11 @@ def packing():
     require(Q('.816')*Q('3.8')-Q('.25')>T and T==Q('2.68'))
     require(k*Q('2.8')>1 and Q('3.55')*k2>Q('.25'))
     require((D+h)*r2<Q('.45')*rho and (1-k)*Q('1.22')>Q('.45'))
-    require(cut*r2<Q('2.54')*rho and Q('4.8')*rho<Q(1,2))
+    require(cut*r2<Q('2.01')*rho and Q('4.8')*rho<Q(1,2))
     corner_layer(price2)
     second_layer(price2)
     rate=Q(137,10000)
-    base=(6*19+12*rho*(Q('2.54')*118))/10000
+    base=(6*19+12*rho*(Q('2.01')*11+Q('2.50')*107))/10000
     slope=rate*(12*cut+8*A1)/den
     require(base>slope*n2)
     S2=(scale/den)**3*primitive(base,slope,n2)
@@ -3654,7 +3674,7 @@ def packing():
     rates=[v-1100 for v in [4771,4583,4389,4189,3982,3770,3550,3363]]
     rows=[(124+2*i,v) for i,v in enumerate(rates)]
     J0=1620000
-    require(J0*5==2*last and J0<=1627359 and J0<2059425)
+    require(J0*5==2*last and J0<=1627359 and J0<2055780)
     require(Q('2.25')*J0/den<=a and Q('.4')*rho<t*scale*rmax)
     require(Q('.4')<Q('1.22')*Q(435,1174))
     require(Q('1.38')+Q('.4')==Q('1.78'))
@@ -3663,15 +3683,15 @@ def packing():
     require((Q('.866')-Q(435,1174))*Q('1.22')>Q('.4'))
     require(Q('.816')*Q('.76')>Q('.578')*Q('.4'))
     require(Q('1.78')*rho<Q('.5') and Q('.91')**2<1-Q('.4')**2)
-    require(Q('1.009')*(1+Q('.37')/4)+Q('.48')*Q('.16')<2*Q('.91'))
+    require(Q('1.0143')*(1+Q('.37')/4)+Q('.48')*Q('.16')<2*Q('.91'))
     require(Q(138,100)*Q(435,1174)>Q('.51'))
     require(len(rows)==8 and rows[-1][0]==138)
     for endpt,amt in rows:
         require(0<amt<=4800 and Q(amt,10000)+Q(1,4)<=1)
         cap=Q(endpt,100)*Q(435,1174)
-        mx=min((Q(5100,5085)*cap)**3,max(Q('.51'),cap)**3)
+        mx=min((Q(5100,5076)*cap)**3,max(Q('.51'),cap)**3)
         require(mx/4+Q(amt,10000)*Q('.4')**3<Q('.055'))
-    band_test(price2,[(254,137),(349,19),(1000,19)],40*C//100,rows)
+    band_test(price2,[(250,137),(349,19),(1000,19)],40*C//100,rows)
     innerBand=12*Q('.02')*rho*Q(sum(rates),10000)*(scale*J0/den)**3
     require(innerBand>Q(381000,10**12))
     print("Extra band gain, lower trillionths",int(10**12*innerBand))
@@ -3693,7 +3713,7 @@ def packing():
         (208,210,26,670), (208,210,28,1550),
     ]
     require(len(gaps)==38 and last%100==0 and last*28//100==1134000)
-    require(1134000<1627359 and 1134000<2059425)
+    require(1134000<1627359 and 1134000<2055780)
     require(Q('2.25')*1134000/den<Q('1.86')*rho)
     require(Q('.28')<Q('1.86')*Q(435,1174))
     require(Q('1.78')>Q('1.44') and Q('2.38')*rho<Q('.5'))
@@ -3708,9 +3728,9 @@ def packing():
     require(Q('.28')**3<Q('.055'))
     require(sum((right-left)*k for left,right,r,k in gaps)<100000)
     require(Q('.96')**2==1-Q('.28')**2)
-    require(Q('1.009')*(Q('.96')+Q('.28')+Q('.37')/4)+Q('.1')
+    require(Q('1.0143')*(Q('.96')+Q('.28')+Q('.37')/4)+Q('.1')
             <2*Q('.96')-Q('.013'))
-    gap_test(price2,[(254,137),(349,19),(1000,19)],gaps)
+    gap_test(price2,[(201,137),(250,126),(349,19),(1000,19)],gaps)
     gapUnits=sum((right-left)*k*r**3 for left,right,r,k in gaps)
     require(gapUnits==545439200)
     gapGain=12*rho*(scale*rmax)**3*Q(gapUnits,10**12)
@@ -3720,14 +3740,11 @@ def packing():
     require(faces==Q(8152000,10**12))
     print("Lifted survival sum before faces, lower trillionths",int(lift*total*10**12))
     total=lift*total+faces
-    excess=(kappa-1)*cost_per_half/Q('.120')
-    require(0<excess<Q('.000418')*L)
-    print("Additional integrated charge per L, upper billionths",int(excess*10**9/L)+1)
-    beta=total*(4*P/3)*eps*12/(Q("1.414214")*(L+error+excess))
+    beta=total*(4*P/3)*eps*12/(Q("1.414214")*(L+error))
     print("Packing deficit in units of 1e-12, rounded down:",
           int(10**12*beta/(1+beta)))
     print("Reciprocal deficit, upper thousandths",int(1000*(1+beta)/beta)+1)
-    ceiling=Q(14674,14675)
+    ceiling=Q(14669,14670)
     require(1/(1+beta)<=ceiling)
     print(json.dumps({"interval":["4000/4671",str(ceiling)]}))
 

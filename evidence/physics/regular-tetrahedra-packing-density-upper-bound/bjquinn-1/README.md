@@ -3,12 +3,14 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{14674}{14675}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{14669}{14670}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/14675$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/14670$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Section 5.34 raises the proposed minimum empty fraction from $1/14782$ to $1/14675$ for unrestricted rotations and translations. The proof separates two ranges of the third edge distance. It also uses the fact that an area and a volume measured at one position must come from that same position. Earlier numerical tables describe intermediate results.
+**Update.** Section 5.35 increases the proposed minimum empty fraction from $1/14675$ to $1/14670$ for arbitrary rotations and translations. It uses the position of a short measurement on an edge and combines two estimates for the cost of overlapping measurements. Earlier numerical tables are intermediate results.
+
+**Previous update.** Section 5.34 raises the proposed minimum empty fraction from $1/14782$ to $1/14675$ for unrestricted rotations and translations. The proof separates two ranges of the third edge distance. It also uses the fact that an area and a volume measured at one position must come from that same position. Earlier numerical tables describe intermediate results.
 
 **Previous update.** Section 5.33 increases the proposed minimum empty fraction from $1/14899$ to $1/14782$ with all orientations and translations allowed. It uses the curvature of the measuring sphere to reduce an overlap allowance and gives the final rank tests, four-neighbor comparisons and density estimate. Earlier numerical tables describe intermediate results.
 
@@ -3462,6 +3464,117 @@ $$
  \phi_T\le\frac{14674}{14675}
 $$
 for arbitrary rotations and translations.
+
+### 5.35. Opposite points and a combined sphere estimate
+
+Keep the entire edge measurement of Section 5.34, including $\varepsilon_+=.001765$. Two changes improve the passage to arbitrary packings. First, a small measuring radius excludes some simultaneous contributions from opposite sides of an edge chord. We use the distance from the edge line and the extent of the set of small radii in this exclusion. Second, we pay for the integral involving $U C$ with the sphere fraction and the unused part of test II together.
+
+#### Revised weights
+
+In Section 5.13 use
+$$
+ a=.51,\quad a_0=.5076,\quad f=.970,\quad
+ k_1=2055780,\quad k_2=2065500,\quad
+ \mu=(a/a_0)^3<1.0143.
+$$
+Keep the same piecewise definition of $T_j$. In particular the plateau lies strictly between levels $41(50000)$ and $42(50000)$, in the interval already omitted in the face sums, and $k_0=1900000<k_1$. All later uses of these symbols in the first family take the new values. No changes are made to the trims, the end band weight $.21$, or the extra copies in Sections 5.17 and 5.18.
+
+For the second family of Section 5.9, let $s$ be distance along the edge to the nearer endpoint in units of $\rho$. Use $\xi(s)=.0137$ through $2.01$, $.0126$ from there through $2.50$ and $.0019$ afterwards. Since the trim $2.25r_j$ in this family is less than $2.01\rho$ at its last level, the pre-deletion weight is now
+$$
+ [6(19)+12\rho(11\cdot 2.01+107\cdot 2.50)]/10000
+   -12(2.25)r_j(.0137).
+$$
+Use this in the sum of Section 5.9. The maximum rate stays the same. **second_layer** may keep its old upper weights since they dominate all three new rates. **paired_edge_boxes** and **band_test** use the upper rate $.0137$ through $2.50$ and $.0019$ thereafter. **gap_test** uses all three rates. A redundant cut at $3.49$ between equal rates is harmless.
+
+#### Accounting for the extent of the short contributions
+
+Fix the void point as in Section 5.13, measure in units of $\rho$ along the contributing edge and write $d$ for the perpendicular distance to its line, $b=\sqrt{1-d^2}$. Use $t_0$ for a signed coordinate from the foot, to avoid confusion with the incident margins. Only the first family of Section 5.13 is counted here, before the separate copies in the end and gap tests. When a short contribution occurs, the two estimates of (21) now read
+$$
+ 2b-.013,\qquad w+.0143w_a.
+$$
+Indeed $q=435/587$, $D=359/1174$ satisfy
+$$
+ q^2+(D+(1-D)a/f)^2<1,\quad f^2>2a^2,\quad
+ 1-f-2a(.0143)>.013.
+$$
+Use these exact inequalities in the squared-distance proof, in place of the intermediate bound $.670$. For the band-only alternative, $.86>.013+1.0143(.37)/4$ suffices as before.
+
+Here is a third estimate for **paired_edge_boxes**. It is used only when the axial projection from the nearer physical endpoint is strictly above $2.10$. A short ball centered in the end band could reach at most $1.59+.51=2.10$ from an endpoint. Thus all short contributions come from main centers. By the trim condition, each such $t_0$ failed the shifted vertex test at $k_2$. Let $m$ be the length of the set of contributing short centers, so $0<m\le w_a$. Null sets can be discarded. The supremum of $|t_0|$ on this set is at least $m/2$, since otherwise an interval shorter than $m$ contains it.
+
+For a parameter $u>a$ compare the positions $\pm p$, $p=\sqrt{u^2-d^2}$. Since $d^2+t_0^2\le a^2$, $|t_0|<p$. Use the vertex witnessing the failure at $t_0$ and shift it to parameter $u$. As in Section 5.13, in units of $r_*$ its distance to the center at $t_0$ is at most $Du+(1-D)a$. If both positions contributed, both would be at distance at least $u$ from this shifted vertex. Taking the mean of the squared distances with weights $(p+t_0)/(2p),(p-t_0)/(2p)$ gives
+$$
+ u^2\le (Du+(1-D)a)^2+q^2(u^2-d^2-t_0^2).
+$$
+This uses only the common vertex for this one short center. Other short centers may fail because of different vertices.
+
+Let $\delta\le d^2$ be a nonnegative lower bound and $0\le x\le m/2$. Take a sequence of short centers approaching the supremum of the absolute coordinate. The inequality, if both positions contribute, implies
+$$
+ A u^2-2Bu-815^2 a^2+870^2(\delta+x^2)\le0,
+ \quad A=1174^2-359^2-870^2>0,\quad B=359\cdot815a.
+$$
+It suffices to use the following upper cutoff and half width,
+$$
+ F=\max\!\left(a,\frac{B+\sqrt{\max(0,B^2+A(815^2a^2-870^2(\delta+x^2)))}}{A}\right),
+ \qquad h=\sqrt{F^2-\delta}.
+$$
+For every positive coordinate greater than $h$ in the chord at most one of the two positions contributes. Consequently the ordinary contributing length is at most $b+h$, including the case $h\ge b$. The weighted length is at most
+$$
+ \min(w,b+h)+.0143m .
+$$
+Here $w$ bounds the ordinary contribution including the fractional end band. Its weight is at most one. This argument does not require the contributing set to be an interval.
+
+Use $M$ equal to the computed upper bound for $w_a$. In range $jM/8\le m\le(j+1)M/8$, $0\le j<8$, take $x=jM/16$ rounded down and use the upper endpoint for the last term. The program stores $4CM$ in **ww**, so the coordinate lower bound in units of $1/C$ is the integer part of $j$ times **ww** divided by 64. It takes $\delta$ from the distance lower bound **r2**, rounds each square root up, takes the maximum over the eight ranges and uses the better of this result and the earlier bounds. The loop can stop if a partial maximum has already lost the improvement. The unchanged two-plane and end-plane estimates apply on the same domain. The resulting comparison covers 499,610 rectangles.
+
+The separate checks in Sections 5.17 and 5.18 use the $.0143$ allowance on the entire short span and do not use the new cutoff. They cover 121,915 and 337,103 rectangles respectively. The full-chord and enlarged-ball bounds are rechecked with $1.0143$ in place of $1.009$ and $5100/5076$ in place of $5100/5085$ in the band estimate. The bounds $1$ for the main interval and $.055$ for the band in Section 5.8 are unchanged.
+
+#### Changes to the level sums
+
+Use the new $k_1,\mu$ in every sum in Sections 5.13–5.16. In particular, the vertex price saving is at least $613960$ trillionths and the integer-count saving at least $139073$ trillionths. The short-radius gain is at least $246113$ trillionths, plus $21/25$ of a band gain of at least $14007$ trillionths. The second-family gain is at least $1531797$ trillionths.
+
+As in Section 5.34, use the piecewise vertex test of Section 5.26 for the final charges. In its first two rows replace the factors $1.009,1.062$ by $1.0143,1.068$ since $1.0143(1.052)<1.068$. The plateau can still be charged as a full interval for this upper bound. The older provisional test of multiplying both uniform vertex costs by $1+(\mu-1)a_0$ in Section 5.13 is superseded by this piecewise estimate. The actual bounds, including the multiplier below, are given at the end of this section.
+
+#### A single estimate for the integrated charge
+
+Use the units $r'=1.80\rho$ of Section 5.7. Change its sphere radius from $1.70$ to $H=1.64$. The necessary inequalities $3Hr'<.816$ and $Hr'>2.68\rho$ still hold. Use the same chord calculation as Section 5.7, including both trims. Write $S_i$ for the area fraction on the new sphere, $w'_i$ for the weighted length, and $D_i$ for the unused part of test II after all the payments above. The new comparison is
+$$
+ \frac{w'_i}{2}\le\frac{S_i}{.160}+\frac{D_i}{.000714}.
+$$
+Use $D_i\ge0$ whenever the first term suffices. Otherwise apply the very same restrictions as in Section 5.7 on using the remainder. The third margin is at least $.80$ in enlarged units and the squared distance to the remaining line is at least $.25^2$ in units of $\rho$. Hence all vertices are at least $1.44\rho$ away and the second family contributes zero length. Only one line can contribute to test II. Even including the extra copies, the first-family length on it is bounded by the full chord, as checked above. Thus **slack** uses a lower bound for $D_i$ in units of $1/(10000W)$. Clipping the third margin at $H$ is safe for both area and volume on the smaller test since $Hr'>2.68\rho$.
+
+Explicitly let $v$ be the lower bound for $WS_i$, $n$ the upper bound for $Cw'_i$, and $e$ the lower bound for $10000W D_i$. When $2000Cv<160Wn$, the comparison suffices if
+$$
+ 100(160)Ce\ \ge\ 357W(160n-\lfloor2000Cv/W\rfloor).
+$$
+Dropping the floor on the right only weakens this sufficient condition. Dividing through gives the displayed comparison. The verification uses 189,912 rectangles, including 40,957 accepted using the second term.
+
+Use the $K,L,\lambda_2$ of Section 5.8 and the multiplier convention of Section 5.28. Set
+$$
+ \kappa=1.125,\quad g_+=1.132124,\quad
+ \gamma=.001765/.001559,\quad E_*=\kappa K/.160.
+$$
+The checks give $1<g_+\le\gamma$, $(g_++\kappa)^2\le4\kappa\gamma$ and $(1+\lambda_2)\kappa K/L<.000714$. Consequently the new retained remainder for a body is
+$$
+ Z_i^*=\frac{D_i}{1+\lambda_2}+\frac{E_*}{L}S_i-\frac{\kappa K}{L}\frac{w'_i}{2}\ge0 .
+$$
+After summing, $\sum_i S_i\le1$. This accounts for the entire factor $\kappa$ in the integral of Section 5.28. Use $E_*$ in place of $E+E'$ and $Z_i^*$ in place of $Z_i$ everywhere in the final integration.
+
+To preserve the face payments we show $w'_i/2\le5/2$. The largest face threshold exceeds $H$, so no edge on that face meets the unit ball. All possible edges emanate from the vertex opposite it. If that vertex is at distance at most $\sqrt3$, the upper bound for each of the three weighted lengths is at most
+$$
+ 1.733+1-1.1666+.055(1.1666-.67).
+$$
+Indeed the axial projection is at most $\sqrt3<1.733$ and the half chord is at most one. The sum of the three upper bounds is less than five.
+
+Otherwise, for any two edge directions from the vertex let $p,q$ be their scalar products with the unit direction from the vertex to the center of the ball. The squared norm of the orthogonal projection onto their span is $(4/3)(p^2-pq+q^2)$ by the dot product $1/2$. Thus $p^2+q^2\le 2(p^2-pq+q^2)\le3/2$. One squared projection is at most $3/4$, so that line is at distance greater than $\sqrt3/2$ and has chord length at most one. The other two lengths are bounded by two each. This proves the required bound for the weighted length in either case.
+
+It follows that $\kappa w'_i/2\le (5/2)\kappa<3$. Every face payment previously using the lower bound $D_i/(1+\lambda_2)-3K/L$ still holds with $Z_i^*$, since the sphere term is nonnegative. In particular $3K/L<.00145$ remains sufficient. The disjointness arguments and the use of the deletion savings are unchanged. No previous integrated charge is added separately.
+
+#### Final estimate
+
+The updated lifted first-family vertex costs in billionths are at most $8265361,6903378,1635541$, against allowances of at least $9160404,7472961,2410632$. The second-family check uses $1.132124(403962)<482126$. The lifted sum before faces is at least $767368900$ trillionths and the face payment remains $8152000$ trillionths. The denominator uses $L+E_*$, with $E_*/L<.003389$. The resulting reciprocal deficit is less than $14669.320$. Applying the finite-family and limiting argument of Section 5.8 gives
+$$
+ \phi_T\le\frac{14669}{14670}
+$$
+with unrestricted rotations and translations.
 
 ## 6. Reproduction and rounding
 
