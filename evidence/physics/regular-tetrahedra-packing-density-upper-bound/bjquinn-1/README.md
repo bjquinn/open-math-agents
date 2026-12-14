@@ -3,12 +3,14 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{13997}{13998}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{13824}{13825}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/13998$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/13825$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Section 5.44 raises the proposed minimum empty fraction from $1/14123$ to $1/13998$ for arbitrary rotations and translations. The key estimate bounds the volume a late neighbor can occupy in an inner ball by the area it occupies on a larger sphere. Earlier sections retain their intermediate bounds.
+**Update.** Section 5.45 raises the proposed minimum empty fraction from $1/13998$ to $1/13825$ for arbitrary rotations and translations. Neighbors near the center already occupy part of the outer sphere, which leaves less area available to later arrivals. A shared allowance near each vertex carries the improvement to the global bound. Earlier sections retain their intermediate estimates.
+
+**Previous update.** Section 5.44 raises the proposed minimum empty fraction from $1/14123$ to $1/13998$ for arbitrary rotations and translations. The key estimate bounds the volume a late neighbor can occupy in an inner ball by the area it occupies on a larger sphere. Earlier sections retain their intermediate bounds.
 
 **Previous update.** Section 5.43 raises the proposed minimum empty fraction from $1/14213$ to $1/14123$ for arbitrary rotations and translations. It uses the fact that each neighbor has a fixed orientation as we vary the radius of a sphere through four distances. Earlier sections retain their intermediate bounds.
 
@@ -4383,9 +4385,83 @@ $$
 $$
 for arbitrary rotations and translations.
 
+### 5.45. Reserving area for early neighbors
+
+Set $\varepsilon_+=.001876$ in (3), with the same $k=1.174$, $d=.359$, $t=.870$ and vertex conditions as in Section 5.44. In the radius $.870$ ball this gives a void fraction of at least $.001876/.870^3>.002848886$. Here the new observation is that early arrivals already use some of the outer sphere that pays for the late arrivals. We also share a vertex allowance between the two families of measurements.
+
+#### The rank comparison
+
+Use the simultaneous induction of Sections 4.2 and 5.44, with the four rank thresholds
+$
+ v_1=.127,\qquad v_2=.1672,\qquad v_3=.2486,\qquad v_4=.432.
+$
+Apply the rank tests in this order within a pass. Work with the owner and its neighbors as in Section 5.44, either in the unit comparison or after the one possible change of a piece in Section 4.3. In that subball only the first three ranks are used. Its radius exceeds $.35$, so the balls in these first three tests fit. As before, the side comparisons use the original packing.
+
+Put $H=.55$. An unchanged surviving neighbor entering by $v_1$ has fraction at least $A_1=.129$ of the sphere of radius $H$. For $v_2$ we can take $A_2=.108$. To check these bounds, normalize $H$ to one. The corresponding upper limits on entry distance are $.231$ and $.304$, rounded outward. Use **region** on the entire distance interval from zero to the stated limit, with the line restriction disabled. We test
+$
+ V_{.001}-F_1\le -A_j .
+$
+The tiny inner volume is nonnegative, so the test implies the required lower area. As in Section 5.44, an ordinary cap may have its redundant threshold at one. Unchanged neighbors are measured in the configuration before the local replacement. Both the cutoff and entry condition are determined inside the subball even if the outer sphere is larger. A separate monotonicity check using the same point evaluator and an unsorted square took 95 and 59 boxes.
+
+Suppose the rank $i$ threshold fails, with $i=2$ or $3$. Exactly $i-1$ neighbors enter strictly before $v_i$, because all preceding thresholds hold. Put $B=0$ for $i=2$ and $B=A_2$ for $i=3$ in this paragraph only. Take
+$
+ (v_i/H,r/H,p)=(.304,.342,.0021500),\quad (.452,.475,.0013650)
+$
+respectively. Check (S) for the unchanged neighbors with entries between $v_i$ and $r$ as in Section 5.44. The respective volume radii in the original units are $.1881$ and $.26125$. These are smaller than any subball in Section 4.3. The two possible costs, in units of the unit ball, give the upper bound
+$
+ M_i=\max\left\{
+   H^3 p(1-\alpha-A_1-B)+\frac{(r-v_i)^2(2r+v_i)}4,\quad
+   H^3 p(1-\alpha-B)
+ \right\}.
+$
+
+* If every early neighbor is unchanged, the original disjoint patches of the early neighbors take at least $A_1+B$, in addition to the owner's $\alpha$. Sum (S) over the remaining unchanged late neighbors. Pay the cap cost separately for at most one late change.
+* If an early neighbor changed, every late neighbor is unchanged. At most the larger early credit can be lost, so at least $B$ remains reserved. There is no late cap cost in this case.
+
+Only surviving original patches enter the disjointness argument at $H$. Swallowed pieces can be ignored and no assumption is made on a changed cap at $H$. The owner and the early pieces alone leave at least $\delta_i r^3$ empty. Restoring the late pieces leaves at least $\delta_i r^3-M_i$. Returning to the original central configuration preserves the lower bound since the local replacement could only increase coverage.
+
+At ranks one and four use $\delta_i v_i^3$ in the center with $r=v_i$. Use the same list of successive target values in **plus_sides** through $.001852$, then append $.001876$. All central inequalities are checked with this same new set of parameters at every pass. The first pass uses no side credit. Each subsequent pass uses only the preceding value at both sides, with radius $(.815-r)/1.685$. The final four lower bounds exceed $.001899036929$, $.001913132639$, $.001900579952$ and $.001897793893$ respectively.
+
+#### Cap and outer comparisons
+
+In the 40 nominal rows of Section 5.44 use steps $165,245$ through the row ending at 245, and $125,165,245$ thereafter. The smallest unit $.001016$ times those three steps gives $.127,.16764,.24892$, covering the first three thresholds. The last rows start at or beyond $.24892$, so the cap cannot preempt the third slot there. The final cuts satisfy the updated coverage requirement with 245. The array **tests** includes the refitted prices and cuts, using Section 5.33 for spill. The 131 comparisons use 364,967 rectangles.
+
+For Section 4.5 take the first three entry bounds $.091,.138,.220$, using steps $.101,.151,.230$ in (B). The resulting lower estimates exceed $.001939455218,.001921930812,.001902807031$ respectively. For the fourth use $s=.338$, $q=.351$ and $e=q-s=.013$. As in Section 5.44, $D=.023$, $2q=.702$, $0<e<2q/3$ and $D((4q/3)^3-2q^3)>e^3/2$. The two-ball estimate $2Dq^3-3qe^2/2+e^3/2$ exceeds $.001901323346$, also when a fifth ordinary entry is at or beyond $.702$.
+
+For Section 4.6 the open ball up to the smaller of the fifth entry distance and either volume radius contains the owner and at most four other pieces. Those four are ordinary wedges in the unit comparison. Tips cannot enter below $.815$ and the larger volume radius is $.785$. Thus $\delta_5=.002600$ applies throughout both core credits. Remove the extra credit formerly added for a distant fifth entry. With unchanged weights use these ranges and upper bounds in units of $10^{-7}$.
+
+| Fifth entry | Upper limits on the first four | Five slot bounds |
+|---|---|---|
+| Below $.702$ | $.127,.168,.249,.432$ | $-104590,-104590,-103140,-98700,-41470$ |
+| At least $.702$ | $.127,.168,.249,.338$ | $-104590,-104590,-103140,-100990,-39850$ |
+
+Keep the three-plane corrections of Section 4.6. Every extra ordinary neighbor is tested in the interval containing its own entry distance. Even adding back the whole core credit, less than 8655 units, leaves each fifth bound negative. Only the actual fifth piece is credited. The two outer estimates exceed $.001902162416$ and $.001969162416$.
+
+#### Four neighbors
+
+Retain the two orders and the tip, line and angular estimates of Section 5.44. Start with the intervals $[0,338],[0,220],[0,138]$ for the fourth, third and second entries in thousandths. The first entry is bounded by 91. Indices 4 and 5 of the tree split the third and second line distances as before. The verifier visits both children at every split and checks all slot domains. For example, in the box with fourth entry in $[279,290]$, third in $[121,135]$, second in $[34,68]$, third line in $[190,540]$, second line in $[0,540]$ and second slot first in entry order, split the second entry at 42. Below 42 cut the second line at 170, and above 42 cut the third line at 211. Both sides include their common boundary.
+
+The 337 leaves give 1,348 slot calls, 1,095 distinct. Of the leaves, 306 use (Q4), with 491 records. We allow wider bounds on individual slots where the combined estimate has enough slack. The verifier checks every weighted sum and leaf inequality again. The comparison uses 953,127 rectangles counting repetitions. A replay using different split points used 942,891 rectangles. The minimum leaf estimate exceeds $.001876061098$. This completes the local comparison.
+
+#### Sharing the vertex allowance
+
+We use the notation of Sections 5.26, 5.28 and 5.34. Let $i_2$ be the indicator for a vertex counted by the second family and $i_c$ the indicator for an active close vertex of the first family, including the very close range. Then $i_2\le i_c$. Indeed the second family uses the same shifted vertex and the same two measuring balls at each of the first $n/4$ levels. The smaller ball lies inside the larger one, so either contribution makes this vertex active for the first family. Moreover
+$
+ |y-v|/r_*\le (D+.75)/4<D+.25.
+$
+A body cannot have two active vertices since $2(D+.75)r_*<1$.
+
+Transfer $\eta=.00001$ of the close allowance to the second family. In the ranges through $.162$, through $D+.25$ and beyond, the revised first allowances are $.01899,.01549,.005$. The second allowance becomes $.00101$. Their total at any point changes by $\eta(i_2-i_c)\le0$, so all original joint inequalities still suffice. No new length estimate or remainder is used.
+
+Keep $\kappa=1.125$ and use $\gamma=.001876/.001559$, $g_+=1.202017$. We have $1<g_+<\gamma$ and $(g_++\kappa)^2\le4\kappa\gamma$. In billionths the first charges are at most $8775633,7329567,1736514$, against at least $9155582,7468139,2410632$. The second satisfies $1.202017(403962)<1.01(482126)$. These conservative numbers also follow by scaling the outward roundings in Section 5.44. Thus the payments are covered after the change. The integrated error is unchanged, and the face contribution remains 8,152,000 trillionths. With the new multiplier the reciprocal deficit is less than $13824.859$. Section 5.8 gives
+$
+ \phi_T\le\frac{13824}{13825}
+$
+for arbitrary rotations and translations.
+
 ## 6. Reproduction and rounding
 
-**Replay of the subdivision.** For the final version of Section 5.44, the two parts of **read_splits** contain 850,573 and 796,132 entries. The arrays **FOUR** and **LATE** are JSON data compressed with bzip2 and encoded in base85. The decoder converts arrays to tuples. All the tests on their contents remain in the verifier.
+**Replay of the subdivision.** For Section 5.45, the two parts of **read_splits** contain 850,573 and 767,990 entries. The arrays **FOUR**, **LATE** and **tests** are JSON data compressed with bzip2 and encoded in base85. The decoder converts arrays to tuples. All the tests on their contents remain in the verifier.
 
 A separate stream of 2,174,516 bits stored as bytes in **read_bisections** schedules subdivisions in **affected_edges**, **paired_edge_boxes**, **band_test** and **gap_test**, in execution order. A one requests immediate bisection. Both closed children go back on the stack. A zero requires the ordinary local proof to succeed. There are 1,094,969 requested bisections. The geometric exclusions, midpoint rules, tests and integer rounding are unchanged. In **affected_edges** the lower rounding of $q$ can only be applied when $q<H$, and it preserves that inequality. Hence the subdivision choice is the same before and after rounding. Stream exhaustion before the end, unused data at the end or a failed leaf test prevent acceptance.
 
