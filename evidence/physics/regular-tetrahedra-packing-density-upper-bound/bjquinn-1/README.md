@@ -3,12 +3,14 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{14923}{14924}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{14898}{14899}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/14924$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/14899$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** The proposal increases the minimum empty fraction from $1/14932$ to $1/14924$ under arbitrary rotations and translations. Section 5.31 changes the seven weights that limit how often the same empty space can be counted. It gives the final parameters and the recomputed face estimates. Numerical evaluations involving the old test II in Sections 5.1–5.30 describe the previous stages. Use Section 5.31 for the current calculation. The geometry and its connection to the arithmetic still require independent review.
+**Update.** Section 5.32 increases the proposed minimum empty fraction from $1/14924$ to $1/14899$ for arbitrary rotations and translations. Four pieces in one of the difficult local configurations would require more than a full circle. Eliminating that configuration strengthens both the four- and five-piece estimates. The final parameters, new subdivision rules and changes to earlier calculations are in Section 5.32. Earlier numerical results are retained to explain the intermediate bounds.
+
+**Previous update.** The proposal increases the minimum empty fraction from $1/14932$ to $1/14924$ under arbitrary rotations and translations. Section 5.31 changes the seven weights that limit how often the same empty space can be counted. It gives the final parameters and the recomputed face estimates. Numerical evaluations involving the old test II in Sections 5.1–5.30 describe the previous stages. Use Section 5.31 for the current calculation. The geometry and its connection to the arithmetic still require independent review.
 
 **Earlier update.** The proposed minimum empty fraction increases from $1/15214$ to $1/14988$ for arbitrary orientations. See Section 5.29 for all new parameters and their effect on earlier estimates. The proof keeps more of each edge by bounding pairs of short chords together, tests nearby faces at five widths and adjusts the charges for overlapping measurements. The geometric argument and its connection to the arithmetic still need independent review.
 
@@ -3114,6 +3116,127 @@ For a comparison with the former calculation, put $c=1910/1911$. Then $L$ and $J
 $$
  \phi_T\le\frac{14923}{14924}.
 $$
+
+### 5.32. A transverse circle and stronger local volume bounds
+
+This section gives the final calculation for the upper endpoint. Use $\delta_4=.023$, $\delta_5=.0026$, and $\varepsilon_+=.001738$. The previous numerical tables for these three constants describe earlier stages. Below I specify the replacement tests for Sections 3 and 4. Section 5.31 still specifies test II. The changes later in Section 5 are confined to the multiplier on the edge terms, the checks involving it and the resulting density. As throughout, the local results are lower bounds on void.
+
+The key extra condition is a simultaneous test on three neighbors of a centered edge. Each neighbor individually could occupy its desired amount of space. On one transverse circle they can require more than a full turn between them and the owner.
+
+#### The obstruction
+
+A wedge $K$ with edge through the origin has opening $\theta=\arccos(1/3)$ and unit axis $k$. On a circle centered on and perpendicular to the axis it takes up angle $\theta$. The other pieces are two broad neighbors $A,C$ and a narrow wedge $B$. The letters describe their local shapes. Every pair of interiors is disjoint. Work in a ball about zero of radius at least $.81$. The measurements below can also be scaled together by any positive number, including the required ball radius.
+
+Write the inequalities for a neighbor as $n_1\cdot X\le-a,\ n_2\cdot X\le b$, with unit outward normals, $n_1\cdot n_2=-1/3$, $b\ge-a$ and $a\ge0$. A cap uses only the first plane. Let $s$ be the distance to the piece and $D$ the distance to the line of intersection of its planes, infinite for a cap. For a wedge $D^2=a^2+(3b-a)^2/8$. The foot on the first face is feasible if $b\ge a/3$, in which case $s=a$. Otherwise $s=D$.
+
+**Claim.** These three rows cannot hold together in the presence of $K$.
+
+| Neighbor | Nearness | Further restrictions |
+|---|---:|---|
+| $A$ | $s_A\le .010$ | $D_A\ge .52$ |
+| $B$ | $s_B\le .080$ | $D_B\le .100$ and $b_B\ge .010$ |
+| $C$ | $s_C\le .420$ | $D_C\ge .81$ |
+
+For example the line distances $.54,.083,.834$ with entry distances $0,.071,.412$ on the positive branches satisfy the table. The proof allows the three lines to point in different directions.
+
+#### Two broad faces
+
+Put $R=.52$. Both $A$ and $C$ have $s=a$. If they are wedges then $b=a/3+\sqrt{8(D^2-a^2)/9}$. Thus $b_A>.42$ and $b_C>R$. Write the first plane conditions for $A,C$ as $e\cdot X\ge a_A$ and $f\cdot X\ge a_C$ with unit inward normals $e,f$.
+
+Inside the open radius-$R$ ball, $A$ may be enlarged to its whole first cap. Indeed the plane disk belongs to $A$ by $D_A\ge R$ and the positive branch. Each other piece has interior points at distances less than $b_A$ and $R$, so they start outside that cap and cannot cross the plane disk without overlapping $A$. This argument uses the original convex pieces. The second plane of $C$ is inactive here. In the larger open ball of radius $.81$, the first plane disk of $C$ likewise belongs to $C$. The owner is outside the entire first cap there by the same argument, using its interior points arbitrarily near zero.
+
+The two signs of the owner axis now give
+$$ |e\cdot k|\le .01/R,\qquad |f\cdot k|\le .42/.81 . $$
+Use closure for boundary points. The horizontal unit projection $e'$ of $e$ satisfies $|e-e'|<.02$, and the unnormalized projection has length above $.999$. There is a unit polar direction of $K$ within chord distance $.02$ of $e$. Indeed the projection of $e$ onto the full closed cone $K$ has length at most $.01/R$ by the outside-cap condition. Its orthogonal residual lies in the polar cone and has length at least $\sqrt{1-(.01/R)^2}>.9998$. Normalizing that residual gives the claimed chord bound.
+
+#### How far can the third edge tilt?
+
+Separate the interior of $B$ inside the open radius-$R$ ball from the entire open cone $K$. They are disjoint. Homogeneity gives a horizontal unit polar vector $v$ with $v\cdot X\ge0$ throughout this portion of $B$. It also satisfies $e\cdot X\le a_A$ there. Write $\beta=v\cdot e'$. Polar directions form an arc of length $\pi-\theta$, so $v\cdot e\ge-1/3-.02$ and $\beta>-.36$.
+
+For the opposite inequality, $B$ contains a ball of radius $.153$ inside the radius-$R$ ball. Move from the closest point $P$ of its edge line along its inward perpendicular bisector by $\sqrt3(.153)$. The center $Y$ so obtained satisfies $|Y|\le .10+\sqrt3(.153)<.367$. The ball fits because $\sin(\theta/2)=1/\sqrt3$. The two separating inequalities on this ball imply
+$$(v-e)\cdot Y\ge 2(.153)-.01=.296.$$
+Consequently $\beta\le1-(.296/.367)^2/2+.02<.70$.
+
+Let $g$ be the unit direction of the line of $B$, $d=|P|$ and $L=\sqrt{R^2-d^2}>.50999$. Both $P\pm Lg$ satisfy the two separating inequalities by closure. Adding the resulting estimates gives
+$$ L(|v\cdot g|+|e\cdot g|)\le a_A+(v-e)\cdot P\le .01+d|v-e|. $$
+Writing $T$ for the length of the horizontal projection of $g$, the two-dimensional Gram formula implies
+$$ T\sqrt{1-\beta^2}\le |v\cdot g|+|e'\cdot g|. $$
+Indeed in coordinates $v=(1,0)$ and $e'=(\beta,\sigma)$, the squared left side is the sum of the squared scalar products minus twice their product times $\beta$. Use $|e-e'|<.02$ and $|v-e'|=\sqrt{2-2\beta}$. For $p=d/L$ this yields
+$$ T\le p\sqrt{2/(1+\beta)}+\frac{.01/L+(1+p).02}{\sqrt{1-\beta^2}}<.41 . $$
+The first square root is below $1.77$ and the denominator in the second term is above $.714$. In particular, every unit normal perpendicular to $g$ has axial component of magnitude below $.41$ and horizontal projection length above $.91$.
+
+#### Four angular intervals on one circle
+
+Choose the sign of $k$ so $f\cdot k\ge0$. Take the circle on the sphere of radius $R$ in the plane $k\cdot X=z=.1144$. Its radius is $\rho=\sqrt{R^2-z^2}>.507$. Below, all angles are in radians. We only count arcs whose interior points satisfy the relevant inequalities strictly. Overlap of two such arcs would give overlap just inside the sphere as well.
+
+* $K$ uses $\theta>1.23$.
+* $A$ uses at least $3.09$, since its horizontal threshold on the unit circle is at most $(.01+z(.01/R))/(.999\rho)<\cos(3.09/2)$.
+* For $C$ put $t=f\cdot k$. Its threshold is at most $(.42-zt)/(\rho\sqrt{1-t^2})$. The derivative has the sign of $.42t-z$, so the maximum is at zero or $.42/.81$. Both endpoints are below $\cos(1.17/2)$. Hence $C$ uses at least $1.17$.
+* Let the horizontal projections of the outward normals of $B$ have lengths $x,y$ and make angle $\omega$. Their sum has norm at least $.91\sqrt{4/3}$ because the original sum is perpendicular to $g$ and has length $\sqrt{4/3}$. Thus
+$$ \tfrac43(.91)^2\le (x-y)^2+2xy(1+\cos\omega)\le .09^2+2(1+\cos\omega). $$
+This gives $\pi-\omega>1.10$.
+
+For the last piece each plane permits at least a semicircle shortened at each end by $\arcsin(t_i)$, where
+$$ t_1=\frac{(a_B+z\, n_1\cdot k)_+}{\rho x},\qquad
+t_2=\frac{(-b_B+z\, n_2\cdot k)_+}{\rho y}. $$
+If at most one numerator is positive, their sum is at most $.08+.41z$. If both are positive their sum is at most $.08-.01+1.155(.41)z$, using the axial bound on $n_1+n_2$ of norm $\sqrt{4/3}<1.155$. This too is below $.08+.41z$. Therefore $t_1+t_2<\sin(.28)$ and convexity of arcsine on $[0,1]$ with value zero at zero gives $\arcsin t_1+\arcsin t_2<.28$. The arcs centered on the two projected inward normals overlap in an arc of length at least $1.10-.28$. Indeed, if neither of the shortened arcs contains the other, the sum of their half widths minus $\omega$ suffices. If one contains the other, the shorter has length at least $\pi-2(.28)$.
+
+The four angular lengths total at least $1.23+3.09+1.17+1.10-.28=6.31>44/7>2\pi$. This contradiction proves the claim. The rational checker uses alternating series through the negative tenth-degree term for cosine and the negative cubic term for sine.
+
+#### How the circle enters the four-piece test
+
+In Sections 3.1–3.3 for four pieces the new rank bounds are $.306,.423,.427$. Use the previous one- and two-piece lower bounds in the first two rank tests. For the third, if the last neighbor arrives at or beyond $.427$, delete it temporarily. In each interior ball centered on the owner's axis the remaining pieces are caps, wedges or absent. There are at most three, including the owner as a centered wedge. Apply (A4) of Section 4.5 with $H=1,\ m=2,\ t_0=.5,\ D=.10817$. This use of (A4) needs only the three-piece result, so there is no circularity. It gives
+$$ U(1)\ge 2(.10817)(.5)^3-\tfrac34(.073)^2=.02304575>.023. $$
+
+Use the same subdivision and comparison as in Sections 3.3–3.5 with the new table **FOUR**. A leaf tagged **circle** contains four comparisons in place of one. Use zero-based indices as in the program. The owner is separate. Neighbors $A,B,C$ have entry indices $0,1,2$ respectively. Here $j=2$, $k=1$, so $C$ has the most distant line and $B$ has the nearer line of the first two. There are no cap slots since the upper line bound is strictly below the unit radius. With the integer endpoints of Section 3.3 let
+$$ m=\max(950,\lceil1000v/420\rceil,\lceil1000w/80\rceil),\qquad \lambda=m/1000 . $$
+The tests check that the radius $.81\lambda$ fits, $D_C\ge g/1000\ge .81\lambda$, $s_C\le v/1000\le .42\lambda$, and $s_B\le w/1000\le .08\lambda$. By the circle exclusion at scale $\lambda$, at least one of the following weakened closed restrictions holds. The entries are in thousandths.
+$$
+1000s_A\ge\lfloor m/100\rfloor,\quad
+1000D_A\le\lceil520m/1000\rceil,\quad
+1000b_B\le11,\quad
+1000D_B\ge\lfloor m/10\rfloor .
+$$
+For the third use $.01\lambda\le.011$. The verifier checks a separate set of weights on each of these four regions. In **joint_region** only the named slot is restricted and every other slot keeps its original domain. All 83 such leaves are checked. The 539 terminal regions, counting each set of four as one, give a minimum of at least $.023000298$ with the original subdivision and rounding rules. The rank and deletion comparisons also exceed $.023$.
+
+#### Five pieces
+
+Use the rank bounds $.100,.153,.244,.436$ in this order. For rank $j$ use (B) of Section 4.5 with $n=5$ and $H=1$. Its proof uses only the first four constants and $d_5=0$. At rank four we may also use (A4) with two balls of nominal radius $.5$ and $D=.023$. The four resulting lower bounds when an arrival is missing, rounded down to billionths, are
+$$2662701,\quad2602355,\quad2614952,\quad2678000.$$
+Each exceeds $2600000$. All of these rank tests are before any cap replacement.
+
+Use $h=.54$ in Section 3.2 in place of $.585$. If any distant wedge or cap requires that reduction then all pieces enter the radius-$.54$ ball by the preceding paragraph. A deletion would already give $.023(.54)^3>.0026$ in original units. Otherwise the entry bounds remain true after resorting. The four tests **CAPS** use radii relative to this smaller ball and multiply the resulting lower bound by $(.54)^3$. In the other case all four neighbors are ordinary wedges with line distances at most $.54$. Use **FIVE** in the full ball with initial intervals $[0,436],[0,244],[0,540]$ in thousandths for the last entry, the third entry and the larger of the first two line distances. In addition to the pair correction in Section 3.3 use the listed nonnegative combinations of (L) in Section 4.5 on the first two arrivals ordered by line distance. This use of (L) requires just the two wedges and the owner. The last field of a terminal node gives the reference radii and coefficients, scaled as in Section 4.5.
+
+For each volume atom of radius $l$, in either comparison, take the last-slot lower distance $z$ in test units. The void credit is the maximum with zero of
+$$
+ m(.023)t_0^3-\tfrac34 mt_0(t_0-z)_+^2,\qquad
+ t_0=\lfloor C\min(l/m,1.042z)\rfloor/C,\qquad m=1,2,3,4 ,
+$$
+where $C=10^8$ is the arithmetic scale. For a positive $t_0$ use (A4) inside radius $mt_0$ after deleting the last neighbor. In every subball the pieces left are caps, wedges or absent and the owner is centered, so the improved four-piece result applies. Reinstating the deleted piece costs at most the displayed cap allowance since its distance is at least $z$. This explains the new rate argument in **bonus_value** and the use of the credit on the last slot alone. The 16 comparisons including the cap cases give at least $.002600405$.
+
+#### From the two local constants to the measuring ball
+
+In Section 4 take $e=.001738$ at the final pass. Retain $t=.870$, $k=1.174$ and $d=.359$. Where **plus_sides** is used, take the passes $.001590,.001710,.001735,.001738$ in that order. For the last pass the two side balls use $.001735$ at their own scales. The program checks the inequalities for every pass. All implications that do not use the side balls are checked directly at the last threshold.
+
+Use the same rank radii in Section 4.2 and $\delta_4=.023$. In Section 4.3 the scale in the table is $1.016$ through the row ending at 75, and $1.007$ thereafter. The intervals overlap at the change. For the enlarged rows the ratio used to bound the other entries relative to the subball still uses the smaller factor $1.007$. In the affine estimate $B_0$ there replace $.943$ by $.9428091$, whose square exceeds $8/9$. This tightening allows the larger test radii. The verifier checks each convex exclusion at the new endpoints and each exterior sphere radius against $.55$. The output for each cap row is the central estimate alone. Use **plus_sides** before comparing with $e$. For example, the central estimate for the row ending at 25 is at least $.001679984$ and the side balls increase it beyond $.00173844$.
+
+For Section 4.5 keep the entry bounds $.088,.136,.215,.331$ and apply the new four-piece constant in (A4) and (B). In particular the bound at the fourth threshold with $H=.702$ exceeds $.0017786$. The remaining inequalities use the same 57 **LATE** leaves as before. We can improve all their volume credits without changing the multipliers. Let $M$ be the actual void out to one of the volume radii $l\le .815$ in original unit-ball normalization. Let $V$ be the old credit used on the last slot, computed with $D_0=.0226$. Write $D=.023$. The old estimate was the maximum with zero of quantities $D_0 mt_0^3-P$ for nonnegative cap losses $P$. Each of the same choices now gives
+$$ M\ge Dmt_0^3-P\ge (D/D_0)(D_0mt_0^3-P). $$
+Hence $V\le(D_0/D)M$, including when $V=0$. Let $z_0$ be the lower bound on the fourth entry over the whole leaf. Applying (A4) with $t_0=\min(l/m,z_0)$ and $H=mt_0$ gives an independent bound $M\ge Dmt_0^3$ with zero cap loss. For $z_0=0$ use nonnegativity. Together these give
+$$ M-V\ge (D-D_0)\max_{1\le m\le8}m\min(l/m,z_0)^3.$$
+This uses just one copy of $M$. The code checks the old last-slot inequality and adds the right side multiplied by the atom weight. The minimum on the 57 leaves is at least $.001739517$.
+
+In Section 4.6 keep the entry bounds and comparison weights of the preceding calculation. In particular use $.331$ as the fourth upper bound in the later case. The arithmetic still uses $.002370$ as the smaller five-piece constant for the last-slot comparison. For $s_5\ge.702$ we can add
+$$ (.0026-.00237)\sum_j q_j\min(l_j,.702)^3 $$
+to the resulting bound because the ball preceding the fifth arrival up to each of these radii has at most five pieces, all caps or wedges, including the centered owner. The tip bound excludes tips from these smaller balls. Only one fifth-slot credit is used. The earlier case needs no change. The minimum over the two cases is at least $.001795805$. The comparisons for unselected pieces retain nonpositive upper bounds even with the larger allowance added back. This proves (3) with $\varepsilon_+=.001738$.
+
+#### Applying the increased multiplier
+
+Keep $\varepsilon=.001559$ in the normalization of the edge and face terms. In Section 5.28 use
+$$ \gamma=.001738/.001559,\qquad \kappa=1.104,\qquad g_+=1.114790. $$
+The verifier checks $1<g_+\le\gamma$ and $(g_++\kappa)^2\le4\gamma\kappa$. The first-family vertex costs are at most $8111212,7405162,1607849$ in billionths, respectively. The allowances from Section 5.31 are at least $9160404,7472961,2410632$ in the same units. For the second family $1.114790(403962)<482126$ suffices. The additional integrated cost still uses $\kappa=1.104$.
+
+The lifted survival amount before face terms is at least $755579515$ in trillionths. The face term is $8152000$ in these units. Using the same denominator as in Section 5.31 gives a reciprocal deficit below $14898.405$, hence at least $1/14899$ empty in the large-volume limit. The boundary passage is unchanged. This applies to arbitrary rotations and translations throughout.
 
 ## 6. Reproduction and rounding
 
