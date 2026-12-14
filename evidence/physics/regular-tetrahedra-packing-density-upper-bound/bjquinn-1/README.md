@@ -3,12 +3,14 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{14483}{14484}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{14428}{14429}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/14484$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/14429$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Section 5.38 raises the proposed minimum empty fraction from $1/14508$ to $1/14484$ for arbitrary rotations and translations. It accounts for both faces of a neighboring wedge in two adjacent balls. Earlier sections retain the intermediate bounds.
+**Update.** Section 5.39 raises the proposed minimum empty fraction from $1/14484$ to $1/14429$ for arbitrary rotations and translations. It measures the distribution of directions on three spheres about the same edge point. Earlier sections retain their intermediate bounds.
+
+**Previous update.** Section 5.38 raises the proposed minimum empty fraction from $1/14508$ to $1/14484$ for arbitrary rotations and translations. It accounts for both faces of a neighboring wedge in two adjacent balls. Earlier sections retain the intermediate bounds.
 
 **Previous update.** Section 5.37 raises the proposed minimum empty fraction from $1/14596$ to $1/14508$ for all rotations and translations. It tracks the same three neighbors inside a smaller concentric ball. Earlier tables record intermediate bounds.
 
@@ -3844,6 +3846,100 @@ $$
 Then $1<g_+<\gamma$ and $(g_++\kappa)^2\le4\kappa\gamma$. The lifted vertex charges are at most $8372383,6992765,1656719$ in billionths against respective lower allowances $9160404,7472961,2410632$. Also $1.146783(403962)<482126$. With unchanged face payments and integrated error, the lifted sum before faces exceeds $777304971$ trillionths and faces contribute $8152000$ trillionths. The reciprocal deficit is less than $14483.765$. Thus Section 5.8 gives
 $$
  \phi_T\le\frac{14483}{14484}
+$$
+for arbitrary rotations and translations.
+
+### 5.39. Balancing directions on three spheres
+
+Set $\varepsilon_+=.001795$ in (3). Keep $k=1.174$, $d=.359$, $t=.870$ and the vertex conditions of Section 5.38. As before $\varepsilon_+$ is measured in units of the **unit** ball volume. Dividing by $.870^3$ gives a void fraction greater than $.00272587$ in the smaller ball.
+
+#### Entry and cap bounds
+
+In Section 4.2 keep the induction of Section 5.38 through $.00178799$. Use $.001794$, then $.0017949$ and finally $.001795$. The central estimates, tip inequalities and outer comparison keep their earlier proofs. For the ordered caps keep the 109 rows and their old domains. We tighten 19 of the upper bound lists. The code checks every row, including the cost of the exterior spheres. The smallest extended cap result exceeds $.001795030$. The thin cap estimate for the third rank exceeds $.001796237$, and the outer test exceeds $.001795805$.
+
+In Section 4.5 use the four strict entry limits $.089,.137,.217,.332$. For ranks $j=1,2,3$ use Section 5.38's variant of (B) for all three ranks. With $n=5$, $p=5-j$ and $H=.815$, retain $s,r,L$ from (B). Take the respective side radii $w=.098,.150,.227$ and put $h=\lfloor L/w\rfloor$, $b=L-hw$. In each case $0\le b\le s\le w$. Delete on each side the late neighbors assigned to it by the supporting normals as in Section 5.38. Count the two sides as in (B) with $h w^3+b^3$ in place of $h s^3+b^3$. Each of the $p$ deleted neighbors can cost at most $h(w-s)^2(2w+s)/4$ upon restoration. It is charged on only one side, and the remainder ball there has radius at most $s$. This gives lower bounds exceeding $.001820913,.001880916,.001828427$. Keep (A4) as in Section 5.37 for the fourth rank and the case of an additional ordinary arrival at or beyond $.702$, giving more than $.001799136$.
+
+#### A constraint on the four neighbors
+
+Apply this only to Section 4.5. On each sphere of radius $0<r\le.815$ the only pieces with positive area are among the centered owner and four ordinary neighbors. Any tangency can be discarded. Boundaries have zero spherical area. On the unit sphere of directions let $E_i(r)$ represent neighbor $i$, and use surface measure $d\Omega$. Put
+$$
+ F_i(r)=\frac{1}{4\pi}\int_{E_i(r)} 1\,d\Omega,\qquad
+ M_i(r)=\frac{1}{4\pi}\int_{E_i(r)} u\,d\Omega .
+$$
+The missing directions have fraction $f(r)=1-\alpha-\sum_i F_i(r)$ and moment $M_*(r)$ of norm at most $f(r)$. The owner has constant moment $M_0$. The integral on the whole sphere vanishes, so $M_0+\sum_i M_i(r)+M_*(r)=0$.
+
+Choose radii $a<b<c$ in this range and weights $d_a=m$, $d_b=-8$, $d_c=8-m$ with $0<m<8$. Write $Z_i=\sum_{r=a,b,c}d_r M_i(r)$. The constant owner cancels since the coefficients sum to zero. For any distinguished index $j$ the triangle inequality gives
+$$
+ \|Z_j\|-\sum_{i\ne j}\|Z_i\|
+ \ \le\ \left\|\sum_i Z_i\right\|
+ \ \le\ \sum_{r=a,b,c}|d_r| f(r).
+$$
+Equivalently,
+$$
+ \sum_i\left(\sum_{r=a,b,c}|d_r|F_i(r)+\sigma_i\|Z_i\|\right)
+ \le 16(1-\alpha),\qquad
+ \sigma_j=1,\quad \sigma_{i\ne j}=-1 . \tag{M3}
+$$
+This holds without fixing the orientations of different neighbors relative to one another. The three measurements of the same neighbor use a **single** pair of face normals.
+
+At a leaf, a record $(a,b,c,m,j,p)$ of **dirs** uses radii in ten-thousandths and zero-based slot indices. Multiply (M3) by $p/W$. The absolute sphere prices $|d_r|p$ are already included in the atom list. The code checks their *combined* cost at every radius used in the records. All remaining prices can therefore be used as before. Since $\sum_r |d_r|=16$, the only change to (5) is to subtract $\sigma_i (p/W)\|Z_i\|$ from the quantity being bounded above for slot $i$, for each record. The charge at radius one controlling the tips remains available in full. All volume and line terms retain their previous meaning.
+
+#### Computing the vector for one wedge
+
+Write the two outward unit normals as $n_1,n_2$, with $n_1\cdot n_2=-1/3$. Here $x,y,r$ denote grid lengths, so the inequalities on directions are $u\cdot n_1\le x/r$ and $u\cdot n_2\le y/r$. Write
+$$
+ H=r^2-x^2,\qquad K_2=r^2-y^2,\qquad
+ D=\tfrac18\sqrt{\max(0,8H-(x+3y)^2)} .
+$$
+The radicand is symmetric in $x,y$. For $|x|,|y|<r$ let $A$ be the arccosine of $-(x+3y)/\sqrt{8H}$ after clipping to $[-1,1]$ and $B$ the analogous quantity with the thresholds swapped. The following $A,B$ are arc angles, unrelated to the program's two bounds for $\alpha$. With $M$ the moment of this wedge,
+$$
+ -2\pi M=L n_1+P n_2,\quad
+ L=\frac{HA+(x+3y)D}{2r^2},\qquad
+ P=\frac{K_2 B+(y+3x)D}{2r^2}. \tag{V}
+$$
+
+In fact the surface Laplacian of the position vector on the unit sphere is $-2u$ componentwise. Integration of this identity gives $-2\pi M=\tfrac14\int_{\partial E}\nu\,ds$ for the outward unit conormal $\nu$ in the tangent plane. Put $e=(3n_2+n_1)/\sqrt8$ and complete $n_1,e$ to an orthonormal basis by $f$. The first boundary arc is
+$$
+ u=(x/r)n_1+(\sqrt H/r)(-e\cos\theta+f\sin\theta),
+ \quad -A\le\theta\le A,\qquad
+ \nu\,ds=(n_1-(x/r)u)\,d\theta.
+$$
+Integrating gives $[HA n_1+xD(n_1+3n_2)]/(2r^2)$ after the factor $1/4$, using $\sqrt H\sin A/\sqrt8=D$. Add the swapped expression to obtain (V). This includes full and empty arcs and extends to tangencies by continuity. For a single effective cut $|x|<r\le y$, take $L=H\pi/(2r^2)$ and $P=0$, and exchange these roles for the other cut. An empty or full sphere has zero moment.
+
+For the derivative with respect to $x/C$, moving the cut sweeps a strip with area element $d\theta\,dx/r$. Thus the partial of $-2\pi M$ is $-C/(2r)$ times the integral of $u$ over the angular interval of the first arc, with measure $d\theta$. This yields
+$$
+ \frac{\partial(L,P)}{\partial(x/C)}
+   =\frac{C}{r^2}(-xA+D,3D).
+$$
+For a redundant second constraint take $A=\pi,D=0$, and for a completely excluded strip take $A=D=0$. Outside the moving cut's range $[-r,r]$ the partial is zero. Swap indices and components for the other derivative. These almost-everywhere formulas suffice on each coordinate segment. Changing a single threshold by $\eta$ changes the moment by at most $|\eta|/(2r)$ in norm, by comparison with the full strip. In particular the components are absolutely continuous even at transitions.
+
+#### Enclosure on a rectangle
+
+All vector components in the following check are coefficients on $n_1,n_2$ in (V), scaled by $S=10^{12}$. By Section 3.5 the angle error is at most 100 units. Its coefficient is at most $1/2$. Flooring $8SD$ has error below one, multiplied by a coefficient at most $1/4$ in absolute value, and final division adds less than one. Hence **firstmoment** has error below 100 in each component including the single-cut cases. For the signed combination use 1,600.
+
+In **momentgrad**, **late_deriv** gives bounds on $SCA/r$ with the appropriate zero extension. Clip the first interval to $[-r,r]$. Bound $8r^2-8x^2-(x+3y)^2$ by separate minima and maxima of the two squares, take positive parts and enclose the square root by its floor and floor plus one. With directed division these give bounds on $SCD/r^2$. If a cut crosses either endpoint, the lower bound on $D$ is zero there and the angular derivative interval includes zero. Multiply the angular bounds by the interval for $-x/r$ and add the bounds for the radical. The second component needs just three times the radical bounds. For a record, combine the three pairs of intervals with their signed coefficients, reversing the endpoints whenever the coefficient is negative.
+
+One must combine the scalar and vector estimates before maximizing. Fix an actual point of the threshold rectangle. Integrate along a horizontal and then a vertical segment from the grid midpoint to this point. For each scalar or vector component there exist slopes in the stated intervals, namely the segment averages, giving its value as an affine function of the two displacements evaluated at this point. Include the true midpoint errors in the constant terms. Retain the volume allowances and the chosen bounds for the line terms on the entire rectangle, as before. For these fixed affine functions each positive norm term is convex. For each negative norm use the negative projection on the direction of its computed midpoint vector, or zero for a zero midpoint vector. This upper bound is affine. Consequently the sum is bounded above by the largest of its four corner values. It suffices to bound each such corner over the allowed slopes and errors. This argument does not require a single affine function to agree with the true moment at every point.
+
+For integers $u,v$ put $Q_2(u,v)=3u^2-2uv+3v^2$. The squared norm is $Q_2/3$. At each corner **momentcorners** encloses both coefficients by directed integer divisions. For a positive norm use the largest $Q_2$ at the four corners of this coefficient rectangle, divide by three and take the integer square root plus one. For the negative term with nonzero midpoint $(l,h)$ the projection of $(u,v)$ is
+$$
+ \frac{(3l-h)u+(3h-l)v}{\sqrt{3Q_2(l,h)}} .
+$$
+Minimize the numerator by endpoints. Use the denominator floor for a negative numerator and the floor plus one otherwise, then floor the quotient before negating. The program rounds each weighted correction up and adds the corresponding scalar slope bounds at that same spatial corner. This proves the required upper estimate for every threshold pair. In particular the rule applies at a degenerate interval by setting its displacement to zero.
+
+#### Checks and global estimate
+
+The **LATE** tree uses the partition rules of Sections 5.37 and 5.38, with the same initial ranges. The five entries at a final leaf are atoms, line prices, slot bounds, a reserved $-1$ and the list of three-sphere tests. The conditional $\mathord{.268}$ tables of the last two revisions are unnecessary here. Apply the untagged Section 5.38 volume rule throughout. Of 342 leaves, 149 use no new test and the rest use one to four each. All slot arguments are included in cache keys, with the slot index immaterial if there are neither line nor moment terms and the third entry threshold immaterial outside slot four. The 1,368 calls give 1,089 distinct tests. Counting repetitions, 1,372,669 rectangles pass through the bound or split step. Every leaf gives a result greater than $.001795007$. This completes the local proof.
+
+The subdivision instructions of Section 5.38 now have 850,573 entries for the early tests and 1,083,425 for the late tests. Both streams must be exhausted. A requested split always retains both children subject to the ordinary domain exclusions. The data are bzip2 compressed and base85 encoded. One can ignore the data by assigning **None** to **cue** in **joint_region** and omitting the two checks of stream exhaustion. An additional local replay with different split positions used 1,330,233 rectangles in the late tests, with the same minimum leaf bound.
+
+In Section 5.35 use
+$$
+ \kappa=1.125,\qquad \gamma=.001795/.001559,\qquad g_+=1.151226 .
+$$
+Then $1<g_+<\gamma$ and $(g_++\kappa)^2\le4\kappa\gamma$. The lifted vertex charges are at most $8404821,7019857,1663138$ in billionths against allowances $9160404,7472961,2410632$, respectively. Also $1.151226(403962)<482126$. The lifted sum before faces exceeds $780316497$ trillionths and the face term is $8152000$ trillionths. The same integrated error gives a reciprocal deficit below $14428.448$. Thus Section 5.8 yields
+$$
+ \phi_T\le\frac{14428}{14429}
 $$
 for arbitrary rotations and translations.
 
