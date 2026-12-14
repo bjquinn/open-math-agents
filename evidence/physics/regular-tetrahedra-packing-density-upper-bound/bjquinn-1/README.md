@@ -4461,7 +4461,9 @@ for arbitrary rotations and translations.
 
 ## 6. Reproduction and rounding
 
-**Replay of the subdivision.** For Section 5.45, the two parts of **read_splits** contain 850,573 and 767,990 entries. The arrays **FOUR**, **LATE** and **tests** are JSON data compressed with bzip2 and encoded in base85. The decoder converts arrays to tuples. All the tests on their contents remain in the verifier.
+**Replay of the subdivision.** For Section 5.45, the two parts of **read_splits** contain 850,573 and 767,990 entries. For the calls to **region** after **late_test**, **CAP_STEPS** contains 381,706 entries. There are 234,747 immediate bisections. The verifier still runs the geometric exclusions first, inserts both closed children at each split and checks every remaining terminal inequality. The verifier rejects missing or unused instructions. The integer arctangent calculation uses the quotient and remainder of the same division. In **tensor_deriv**, for $i\le j$ the larger squared endpoint is $i^2$ if $-i\ge j$ and $j^2$ otherwise. The smaller squared distance to zero is $i^2$ if $i>0$, $j^2$ if $j<0$ and zero otherwise. The same comparisons apply to the ordered interval $[p,q]$.
+
+The arrays **FOUR**, **LATE** and **tests** are JSON data compressed with bzip2 and encoded in base85. The decoder converts arrays to tuples. All the tests on their contents remain in the verifier.
 
 A separate stream of 2,174,516 bits stored as bytes in **read_bisections** schedules subdivisions in **affected_edges**, **paired_edge_boxes**, **band_test** and **gap_test**, in execution order. A one requests immediate bisection. Both closed children go back on the stack. A zero requires the ordinary local proof to succeed. There are 1,094,969 requested bisections. The geometric exclusions, midpoint rules, tests and integer rounding are unchanged. In **affected_edges** the lower rounding of $q$ can only be applied when $q<H$, and it preserves that inequality. Hence the subdivision choice is the same before and after rounding. Stream exhaustion before the end, unused data at the end or a failed leaf test prevent acceptance.
 
