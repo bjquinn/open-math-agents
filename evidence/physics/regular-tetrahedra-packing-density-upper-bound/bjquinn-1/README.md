@@ -3,12 +3,14 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{15213}{15214}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{14987}{14988}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/15214$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/14988$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** The proposed minimum empty fraction increases from $1/15415$ to $1/15214$ for arbitrary orientations. Section 3.3 raises the bound for four pieces to $.0224$. Section 4 uses a third pass on smaller balls along an edge. Section 4.4 measures directions in a tip in four bands. Section 5.28 uses a uniform surface bound to increase the multiplier in the overlap calculation. The geometry needs independent review.
+**Update.** The proposed minimum empty fraction increases from $1/15214$ to $1/14988$ for arbitrary orientations. See Section 5.29 for all new parameters and their effect on earlier estimates. The proof keeps more of each edge by bounding pairs of short chords together, tests nearby faces at five widths and adjusts the charges for overlapping measurements. The geometric argument and its connection to the arithmetic still need independent review.
+
+**Earlier update.** The proposed minimum empty fraction increases from $1/15415$ to $1/15214$ for arbitrary orientations. Section 3.3 raises the bound for four pieces to $.0224$. Section 4 uses a third pass on smaller balls along an edge. Section 4.4 measures directions in a tip in four bands. Section 5.28 uses a uniform surface bound to increase the multiplier in the overlap calculation. The geometry needs independent review.
 
 **Earlier update.** The proposed minimum empty fraction rises from $1/15676$ to $1/15415$ for arbitrary orientations. Section 3.3 uses two edge-line distances and a cap volume estimate to raise the four-piece bound to $0.022$. Sections 4.2 to 4.6 apply the stronger estimate and new tables to the edge neighborhood. Section 5.28 separates two classes of directions in a vertex cone to control the overlap. Independent review of the geometric reduction is still needed.
 
@@ -2727,6 +2729,161 @@ $$
  N P (g_+ S+S_F) \le (L+E+E')|\Omega| .
 $$
 The finite-family argument and limit of Section 5.8 give $\phi_T\le15213/15214$. The minimum empty fraction increases by about 1.32% over $1/15415$ after rounding.
+
+### 5.29. Longer edges and five tests for a face
+
+The endpoint here supersedes the one in Section 5.28. All motions are still independent. A measuring ball near the end of an edge can see parts of two edges of a neighboring piece. Bounding their lengths together permits a smaller trim. We also use five criteria for recognizing an unusually wide nearby face. They limit how much edge length can be lost at a single vertex. Each criterion has its own allowance.
+
+The constants below and the witness tables in **run.py** replace the corresponding earlier entries. Earlier numerical endpoints describe successive estimates and are not added to one another. In particular the verifier only needs the last witness for each replaced table.
+
+#### Local comparisons used here
+
+* Use $.0226$ for the four-piece bound in Sections 3.3 and 4. The proof with the centered wedge and at most three neighbors uses 388 leaves, of which 147 involve directions, and 512,606 rectangles. The lower bound before rounding is at least $.022600470$. Keep the separate $.0206$ input in the five-piece subcalculation unchanged.
+* In Section 4 keep three passes on the edge and use the revised 55 cap intervals in **run.py**. The early neighbor limits are $.088,.136,.215,.331$. When the fifth arrival is at least $.702$, the fourth rank can be restricted to $.331$ because
+$$
+  2(.0226)(.351)^3-\tfrac32(.351)(.351-.331)^2=.0017440085052>.001735.
+$$
+  With $.331$ in place of $.333$ the outer test gives at least $.001735262$. In Section 4.5 use $90400$ in place of $89600$ in the insertion credit. All 57 early-neighbor leaves pass, with 378,113 rectangles and a floor of $.001735236$. The tip allowance stays $.00525$. The resulting uniform edge-ball estimate is $.001735$.
+* Apply Section 5.28 with $\gamma=1735/1559$, $g_+=1.112875$, $\kappa=1.104$ in the multiplier argument. Then $(g_++\kappa)^2\le 4\gamma\kappa$. The additional integrated cost is below $.000418L$. The two ray classes are unchanged. Below we use subscripts to distinguish ratios for chord lengths from this multiplier.
+
+#### The new trim
+
+Write $d=50{,}000{,}000$, $r=j/d$, $n=4{,}050{,}000$, $\rho=(435/587)n/d$, $m_*=2.10\rho$. Use the main trim
+$$
+ m(r)=
+ \begin{cases}
+ \max(m_*,2r),&0<r\le .063,\\
+ \max(m_*,1.90r),&.063<r\le .081 .
+ \end{cases}
+$$
+Keep the original end band with its original $2r$ trim and reduce its weight to $.21$. Since $m_*>.126$, the main trim is nondecreasing at the switch. The opposite planes at a selected edge center clear the outer measuring radius since $1.9\sqrt{2/3}>\sigma$. A shifted vertex cannot delete an edge of its own piece since $1.9>1+D$. Each vertex loss can be bounded above using the shorter trim $Mr$ with $M=1.90$.
+
+For test I use units of $r$ about a shifted vertex $p$. This center lies inside its owner with a ball of radius $d_0=359/3522$. A different body has at most **two** trimmed edges entering the unit exclusion ball before the vertex deletions. Opposite edges have physical separation $1/\sqrt2>2r$. On incident edges with distances $s,t\ge M$ from their common vertex, squared separation is
+$$
+ s^2-st+t^2=((s+t)/2)^2+3((s-t)/2)^2\ge M^2.
+$$
+For three points in the ball, the sum of the three squared separations is at most 9. Indeed it is three times the sum of squared norms about the center minus the squared norm of the vector sum. Here $3M^2>9$.
+
+In the two-edge case use coordinates in the common face with the vertex at zero and the first axis along the angle bisector. The two edge vectors have coordinates $(\sqrt3/2,\pm1/2)$. The two other face margins meeting at this vertex are each at least $M\sqrt{2/3}-1>.551$, by using the point on the other edge. They are also at most 1, by using the point on the edge in that plane. The face opposite the vertex is out of range. Indeed each of the two edge coordinates is at most $4-M=2.10$ by the separation formula. Thus $p$ is within $3.10r$ of the vertex and $(3.10+2.40)r<\sqrt{2/3}$. Only the common face can exclude $p$. Its signed margin is $-a$, with $a\ge d_0$ since the normal foot satisfies the other three constraints (the adjacent margins exceed $a/3$ as $a\le1$).
+
+Write $u$ for the first coordinate of the projection of $p$. Take the outermost points of the two trimmed chords, with axial coordinates $s,t$, and set $g=(s+t)/2$. Denote the sum of their two chord lengths by $w$. The midpoint identity and the separation formula give
+$$
+ w/2\le g-M,\qquad 4(\sqrt3\,g/2-u)^2+g^2+4a^2\le4.
+$$
+The term in $u$ is important for the interval calculation. In particular the total length in the two-edge case is at most
+$$
+ 2(2\sqrt{1-d_0^2}-1.90)<.179166.
+$$
+The bound is sharp for the auxiliary trim $M$. Place the other tetrahedron on the exterior side of an owner face, in the opposite halfspace, so the two face planes agree. In the other triangular plane set $u=\sqrt3\,g/2$, transverse coordinate zero, $g=2\sqrt{1-d_0^2}$ and $a=d_0$. This can be achieved by sliding the triangle while the owner remains fixed. The squared distance to a point of axial coordinate $s$ is $a^2+u^2-\sqrt3\,us+s^2$. Subtracting 1 gives $(s-g)(s-g/2)$. Thus each surviving chord runs from $M$ to $g$, and the far-end trims are irrelevant. This also works for the actual trim at $r=.081$. The example concerns two tetrahedra and says nothing about the frequency of the event.
+
+#### Five separate allowances
+
+Keep the two volume fractions $V,V_s$ of Section 5.26. At each of the last 900,000 levels use the following nonnegative combination $F$ of sphere fractions. An entry $(j,k)$ denotes radius $j/100$ and coefficient $\lceil100170k/100000\rceil/10000$.
+
+~~~text
+(13,696) (48,4324) (55,174) (81,1066) (95,3157) (118,2282)
+(132,1249) (146,4479) (162,2726) (177,6044) (191,6167)
+(201,6833) (212,147) (222,24998) (232,14035) (240,1)
+~~~
+
+For each row of the following table let $I$ indicate the condition that one margin is $-a$ with $0\le a\le A$ and **all three** other margins are at least $B$. Put $H_b=\sum q I$ for that body.
+
+| $A$ | $B$ | $q$ | $u$ | $v$ |
+|---:|---:|---:|---:|---:|
+| .110 | .215 | .0060 | .6231 | .7821 |
+| .115 | .235 | .0106 | .6514 | .7587 |
+| .120 | .262 | .0055 | .6797 | .7334 |
+| .125 | .295 | .0070 | .7081 | .7061 |
+| .130 | .337 | .0063 | .7364 | .6765 |
+
+Apply Section 5.1 to each row separately. The sphere has radius $r_0=\sqrt3\,d_0<B$. With $\alpha=\arccos(1/\sqrt3)$ and $\beta=\arccos(A/r_0)$, **broad_checks** verifies $\cos\beta<u$, $u^2+v^2<1$ and
+$$
+ \cos(2\alpha-\beta)=(2\sqrt2\sin\beta-\cos\beta)/3
+ >(2(1.414)v-u)/3>A/B.
+$$
+Thus $2\alpha-\beta<\arccos(A/B)$, so two qualifying directions would give overlapping open caps on the sphere of radius $B$. For each row at most one body can qualify. Even if the same body qualifies several times we have $\sum_{\rm bodies}H_b\le .0354$. This also permits carrying forward any individual body's verified remainder when paying for a failed face.
+
+For $w$ the total ordinary length for this body after the auxiliary trim $1.90$, verify
+$$
+ F+H_b\ge w/2+2.6671 V+.181 V_s.
+$$
+Use **other_bodies** for zero length. For one contributing edge use **affected_edges** with $M=1.90$ in the lower bound on $Z$. In this case the end margins are at least $.816M-1>.337$, and as before one exceeds $2.4$. Thus the two incident margins decide the entire broad-face test whenever a discount is used. The distance-to-wedge check in Section 5.3 is still valid since the end margins exceed $d_0$. Test II has a different trim.
+
+For two edges let the other two margins above be $b,c$. The sum of the inward normals to the two sides in the face plane is the unit bisector. Consequently $b+c=2a/3+\sqrt{8/9}\,u$. In **multi**, use the lower endpoint of $a$ and upper endpoints of $b,c$ with $.94280904<\sqrt{8/9}$ to bound $u$ above by $U$. The numerator is positive. For the grid value $g_0$ in the bisection the necessary inequality for $g\ge g_0$ is
+$$
+ 4\max(0,.86602540g_0-U)^2+g_0^2+4a_{\rm lo}^2\le4.
+$$
+Round the product with $.86602540$ down. Start with the upper bound $2\sqrt{1-a_{\rm lo}^2}$ rounded up and lower endpoint $M$. Skip the box if the necessary inequality fails at $M$. Otherwise every rejected midpoint is a valid upper bound, and keeping the upper endpoint after 18 steps suffices. The remaining box comparisons use precisely the monotonicity, rounding and broad-face tests of Sections 5.2–5.4. The solver checks 1,850 boxes for pairs. These are exhaustive interval tests.
+
+Here both adjacent margins exceed $.337$. In every case a discount is used only when verified for the entire box. In the program the argument **broad=-1** selects all five tests. The owner calculation of Section 5.5 with these same sphere weights gives a cost $A_4<4.889880$, replacing $4.839426<A_3<4.839427$ on the changed levels. The coefficients of the two volume costs have only decreased or stayed equal, so the bounds of Sections 5.26 and 5.28 still cover them.
+
+#### Charging the measurements at a void point
+
+For a point on an edge at physical distance $s$ from either end, a first-family measurement has radius at most $\rho$. On the original end band it is also at most $\kappa_b s$ for $\kappa_b=435/1174$, since that band vanishes before the change. On the main interval it is at most $\kappa_m s$, with $\kappa_m=43500/(587\cdot190)<.391$. Both are less than $1/2$. In particular the uniqueness argument of Section 5.3 at a void point still works, even though two edges can now contribute at a shifted vertex. For the former the eligible radii are restricted by distance along the edges. The vertex exclusion tests instead use balls of radius $r$.
+
+* In test II use $870/2230\ge\kappa_m$ in the axial inequalities of **affected_edges**. Keep the original offset of $2.10\rho$ along the edge and all sphere and volume coefficients. In **ends** keep the original interval for the band and take the upper endpoint for $\kappa_m$ in computing the main length above $2.10\rho$. The lower endpoint can only reduce this length. The band weight is $.21$.
+* In **second_layer**, **paired_edge_boxes**, **band_test** and **gap_test** first compute the completed-square interval with $\kappa_m$ and count the part beyond $2.10\rho$. Intersect the interval with the old restriction for the original band. Count that band at $.21$ with upward rounding in **paired_edge_boxes** and **band_test**. Use $.25$ there as an upper bound in the other two checks. The exclusions for another incident edge still hold since $(.866-.391)1.22>.51$, where $.51\rho$ bounds the short radius. For $z\ge3.8$ in Section 5.9 the distance restrictions remain redundant. The missing-length argument of Section 5.13 uses nesting and the original trims at the short scale, both unchanged.
+* In Section 5.9 change $\xi$ to $.0137$ up to $2.54\rho$ from the nearer endpoint and $.0019$ beyond. The pre-deletion weight is now $[6(19)+12\rho(118)(2.54)]/10000-12c r_j\xi_{\max}$. The deletion and cost estimates using $\xi_{\max}$ remain applicable. On the eight bands of Section 5.17 decrease each supplementary weight by $.11$, as well as reducing the ordinary weight. Keep the gap weights of Section 5.18 unchanged. The test III comparison uses the same upper bounds of one for main weight and $.055$ for the normalized combination on the band. The old bound on the integrated charge still applies.
+* The earlier mixtures for deletions still dominate the reduced ordinary band weight. Count $21/25$ of the original pre-deletion band term and $21/25$ of its slope term in Section 5.14. All other earlier savings from the deletion inequalities keep their original mixture coefficients.
+
+#### Applying the clear-ball comparisons
+
+The earlier estimates in Sections 5.10–5.22 still have their historical checks at $435/1174$. Their old face totals are **not used for the new density**. We retain the restrictions on face geometry, the failed-face count, the flat credit bounds and the shifted-vertex comparisons through $.063$. Here are the actual uses of the clear-ball comparisons for the new face payment.
+
+1. For the first point in Section 5.27, rerun **central_boxes** at $43500/(587\cdot190)$ for every applicable row of **integrated_gain**, also used on the deeper triangle. Lower the last four nonincreasing rates from $77,75,74,70$ to $75,68,62,56$ in thousandths, across $j=34,35,36,37$. Use the original height bound $.000012$ in calculating the boxes. The tests with side distance at least one do not need an edge term. The second and third measurements near an end stay out of range here. The mean-height case uses only the flat credit.
+2. For the second point keep the original obstruction payments. If clear at the selected scale $b$, then it is also clear at every smaller scale by nesting. Write $R=.694b$. For each of the three rows, apply the clear-ball estimate of Section 5.27 at scale $\min(R,R_i)/.694$, so that the measured radius is $\min(R,R_i)$. This scale is at least $.014$ and at most $.022$. The physical center has projected depth at least $.066$ above the face and height at most $.0000105$. These bounds meet the same clearance and relative height conditions as before. No extra ball touches a ball charged to the first point.
+
+| $R_i$ | Minimum side distance | Maximum height | Minimum sum of two side distances | Gross rate |
+|---:|---:|---:|---:|---:|
+| .015268 | .845 | .255 | 1.944 | .0340 |
+| .014350 | .860 | .240 | 1.959 | .0415 |
+| .012000 | .899 | .201 | 1.999 | .0495 |
+
+The three middle columns use units of $\rho$. They follow from $.066-R_i$, $.0000105+R_i$ and $.132-R_i$, respectively. For the last comparison use the sum of the two inward side normals, of norm one. For nearest-side distance below one, **second_clear** uses the larger ratio in all three tests. Otherwise the flat bound of at least $.0495$ applies. At these depths an edge outside the face is excluded by its normal depth on the trimmed part as before. A side inside the face can reach only via the main interval, since the old short bands cannot reach these depths.
+
+Write the pointwise credit as the outer rate plus the positive rate differences on the smaller balls. Integrate each term against the corresponding lower bound for the void volume of its whole ball. After subtracting the common debit and dividing the gross rates by the common factor as in Section 5.27, it suffices to bound the gross average. Its minimum in this calculation occurs at the largest allowed $R$ because each ratio $\min(1,R_i/R)$ decreases with $R$. At that endpoint the resulting estimate is
+$$
+ .034 + .0075(14350/15268)^3 + .008(12000/15268)^3 > .044110 .
+$$
+We keep only $.0425$ in **second_point**.
+
+#### Later payments above a failed face
+
+In the table of Section 5.27 keep the original comparison through $.063$. For each entry on $(.063,.066]$, $(.066,.069]$ or $(.069,.072]$ use
+$$
+ F+H_b-2.6671V-.181V_s-w/2
+$$
+with the new coefficients and with both edges included when present. In **more_faces** the only reduced entries are as follows, in thousandths, all with $u=79$.
+
+| Row index $k$ | Interval in thousandths | Old | New |
+|---:|---:|---:|---:|
+| 17 | (66,69] | 40 | 36 |
+| 18 | (66,69] | 33 | 29 |
+| 19 | (66,69] | 30 | 26 |
+| 20 | (66,69] | 28 | 18 |
+| 21 | (63,66] | 45 | 41 |
+| 22 | (63,66] | 38 | 34 |
+
+The displacement and side-distance inequalities in Section 5.27 remain valid. The foot lies strictly in the face since $m\ge .079/.072-.611>0$. Thus $a\ge d_0$ by the owner's inscribed ball. The distance bound on the third side and the opposite plane are unchanged. An edge leaving this face cannot contribute since $1.9\sqrt{2/3}>1$. For the other two edges write $B=\sqrt{\max(0,1-a^2-m^2)}$. Each length is at most $2B$. If both lengths are positive, their sum is below $.18$ by the two-edge bound above. Consequently **late_two** may use
+$$
+ w\le\max(2B,\min(.18,4B)).
+$$
+For a lower endpoint $w_0>0$, some eligible edge has length at least $w_*=w_0/2$, and if $w_0>.18$ one has length at least $w_*=w_0$. Its axial projection is bounded above by $(m+2m_2)/\sqrt3$ for either choice of edge. Replace (32) by
+$$
+ m_2\ge (\sqrt3(1.90-B+w_*)-m)/2 .
+$$
+Use each broad allowance only when the upper height and both lower side margins pass that row. All bounds on the resulting remainder follow as in Section 5.27. The per-body remainder includes the appropriate share of the five allowances already budgeted at the vertex. The amount used at a vertex is the sum of the individual remainders, with the total allowance bounded once as above.
+
+#### Final count
+
+The paired rows give at least $10198873/10^{12}$, with minimum at $j=16$. The deeper and mean alternatives still give at least $10368556/10^{12}$ and $15874027/10^{12}$. Keep $10190000/10^{12}$ per failed face. Hence $S_F=8152000/10^{12}$ with at least $4N/5$ failures.
+
+For the main trim put $u=3150000$, $f=\lfloor dm_*/2\rfloor=3151341$, $b=\lfloor 10dm_*/19\rfloor=3317201$. At $u<j\le n$ the gross extra length per body is $12\max(0,\min(2j-dm_*,j/10))/d$. Subtract $8(j/d)(A_4-A_3)$ at **every** such level, including those through $f$. Multiply each difference by $(\sigma/d)^3(j^3-(j-1)^3)$. The program uses polynomial sums split at $f,b$ with first moment $i^4-[i(i-1)/2]^2$ through level $i$. The extra increments in Section 5.13 end before $u$. Include the changes to band weights and the second family described above. This defines the new $S$ before the multiplier.
+
+As in Section 5.28 use $NP(g_+S+S_F)\le(L+E+E')|\Omega|$ and take the limit of Section 5.8. The verifier rounds outward and gives
+$$
+ \phi_T\le\frac{14987}{14988}.
+$$
 
 ## 6. Reproduction and rounding
 
