@@ -3,12 +3,14 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{14669}{14670}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{14595}{14596}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/14670$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/14596$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Section 5.35 increases the proposed minimum empty fraction from $1/14675$ to $1/14670$ for arbitrary rotations and translations. It uses the position of a short measurement on an edge and combines two estimates for the cost of overlapping measurements. Earlier numerical tables are intermediate results.
+**Update.** Section 5.36 raises the proposed minimum empty fraction from $1/14670$ to $1/14596$ with all orientations allowed. It separates ranges for two neighboring edge lines and uses a thin spherical cap to bound the volume a newly arriving particle can fill. Earlier tables record intermediate bounds.
+
+**Previous update.** Section 5.35 increases the proposed minimum empty fraction from $1/14675$ to $1/14670$ for arbitrary rotations and translations. It uses the position of a short measurement on an edge and combines two estimates for the cost of overlapping measurements. Earlier numerical tables are intermediate results.
 
 **Previous update.** Section 5.34 raises the proposed minimum empty fraction from $1/14782$ to $1/14675$ for unrestricted rotations and translations. The proof separates two ranges of the third edge distance. It also uses the fact that an area and a volume measured at one position must come from that same position. Earlier numerical tables describe intermediate results.
 
@@ -3575,6 +3577,58 @@ $$
  \phi_T\le\frac{14669}{14670}
 $$
 with unrestricted rotations and translations.
+
+### 5.36. Growing the third test ball and comparing two more line distances
+
+This replaces the numerical edge estimate of Section 5.34. The new right side of (3) is $\varepsilon_+=.001774$ in units of the **unit** ball volume. In the ball of radius $.870$ itself this guarantees a fraction $\varepsilon_+/.870^3>.002693$. Use the same $k=1.174$, $d=.359$, $t=.870$ and the same hypotheses on vertices. All rotations and translations are allowed.
+
+#### The third arrival
+
+Keep the four rank radii from Section 5.34, including $v=.244(1.0125)=.24705$ for the third. Use Section 4.2 with the seven successive targets
+$$
+ .001590,\ .001710,\ .001735,\ .001738,\ .001752,\ .001765,\ .001774.
+$$
+Use only the central estimate in pass one. Every later pass uses only its predecessor for the two shifted balls. The first, second and fourth rank arguments use the old central estimates. For rank three the following argument works both in the original packing and after the cap replacement of Section 4.3.
+
+Suppose fewer than three neighbors enter the open ball of radius $v$. Grow the ball to $r=.249$. We first count how many original neighbors can enter this larger ball. Put $H=.55$. By Section 4.1 each such neighbor in the open ball of radius $H$ has at most two effective face conditions. Choose an interior point of it of norm below $r$. Starting there, all displacements pointing into the two defining halfspaces, of length less than $H-r$, stay in the neighbor and the ball of radius $H$. These displacements fill fraction $\alpha$ of a ball of radius $H-r$ in the two-plane case and at least that much for one plane. Here $\alpha=\arccos(1/3)/(2\pi)>.195$ is also the fraction occupied by the centered wedge. The interiors are disjoint, and
+$$
+ 26\alpha(H-r)^3>(1-\alpha)H^3 .
+$$
+Thus at most 25 original neighbors can enter. A replacement in Section 4.3 deletes pieces and changes at most one surviving body. In that case allow one more neighbor, a total of 26, without extending the artificial cap to $H$. Each subball where the replacement is made has radius above $.35$, so it contains the ball of radius $r$. The count at $H$ used only the original packing.
+
+Retain the centered wedge and the at most two neighbors entering before $v$. Their uncovered volume to $r$ is at least $.10817r^3$ by Section 3. Each other neighbor lies beyond some supporting plane at distance at least $v$, by separation from the open ball. Its volume to $r$ is at most $(r-v)^2(2r+v)/4$. It suffices to use
+$$
+ B=.10817r^3-26(r-v)^2(2r+v)/4>.00165154 .
+$$
+This estimate holds for the original void even when proved after cap replacement, because that change can only increase coverage to $r$. The two side balls are taken in the original packing as in Section 4.2. In the last pass the resulting lower bound is
+$$
+ B+2(.001765)((.815-r)/1.685)^3>.001785330 .
+$$
+The routine **plus_sides** checks all the preceding passes as well. In the cap table of Section 5.34 split every row through 25 into unit intervals in the nominal cap coordinate. For each interval use the original nominal radius and scale. Recompute the restrictions and upper bounds using the smaller cap interval. The remaining rows use the same radii and scales as before. The new **tests** table gives 109 comparisons over 163,414 rectangles. The outer test of Section 4.6 is unchanged and gives at least $.001795805$.
+
+#### Separating near and far positions of neighboring edges
+
+Section 4.5 still uses the four strict entry bounds $.089,.137,.216,.331$ from Section 5.34. The lower bounds when any one fails exceed $.001786376,.001793684,.001776075,.001778603$, respectively, so they suffice here. Put the first two arrivals in slots one and two by increasing line distance, writing $d_1\le d_2$. Write $d_3$ for the third arrival's line distance. No ordering of $d_3$ with respect to $d_1,d_2$ is assumed.
+
+In addition to the entry coordinates, carry two closed intervals $[g_2,h_2]$ and $[g_3,h_3]$ for $d_2,d_3$ in thousandths of the unit radius. Both start as $[0,540]$. At a split of type 4 cut the third interval at its specified interior point. At type 5 cut the second one. The two children include the cut in either case. A split of type 3 assigns the earlier of the first two arrivals to each possible slot in turn. All splits preserve the intervals of the other coordinates. At a leaf, use the following line distance intervals in **joint_region** in slot order:
+$$
+ [0,h_2],\qquad [g_2,h_2],\qquad [g_3,h_3],\qquad [0,540].
+$$
+The first follows from the ordering. Intersect the entry range with the interval from zero to the upper line bound in each slot. This is valid because the line lies in both closed defining halfspaces and the nearest point on it is strictly inside the unit ball. Reject a rectangle by line distance only when the bounds on $8x^2+(x+3y)^2$ place the entire rectangle outside the prescribed range. The line comparisons (L) themselves are unchanged. A single set of weights can no longer use the near position of an edge in one part of the estimate and its far position in another when those positions are in different children.
+
+The 177 leaves of **LATE** give 995,294 rectangles and a minimum lower bound of at least $.001774148$. These comparisons and the other tests above prove the new local estimate.
+
+#### Applying the improved estimate
+
+Use Section 5.35 with the same $\kappa=1.125$ and $E_*=\kappa K/.160$. Change only
+$$
+ \gamma=.001774/.001559,\qquad g_+=1.137872.
+$$
+Then $1<g_+<\gamma$ and $(g_++\kappa)^2\le4\kappa\gamma$. The lifted vertex costs in billionths are at most $8307326,6938428,1643845$ against respective lower allowances $9160404,7472961,2410632$. For the second family $1.137872(403962)<482126$. The face payments use the same remainder and the integrated error is unchanged. The lifted sum before faces is at least $771264975$ trillionths and the face contribution is $8152000$ trillionths. The final reciprocal deficit is below $14595.997$. The limiting argument of Section 5.8 now gives
+$$
+ \phi_T \le \frac{14595}{14596}
+$$
+for arbitrary orientations and translations.
 
 ## 6. Reproduction and rounding
 
