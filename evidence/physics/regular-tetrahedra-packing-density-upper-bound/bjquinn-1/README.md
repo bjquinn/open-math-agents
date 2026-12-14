@@ -3,14 +3,14 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{12792}{12793}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{12743}{12744}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/12793$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/12744$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Section 5.50 raises the proposed minimum empty fraction from $1/12807$ to $1/12793$ by sharing deletion costs across two sizes of measuring ball. The geometry still needs independent review.
+**Update.** Section 5.51 raises the proposed minimum empty fraction from $1/12793$ to $1/12744$. It bounds the sideways displacement separately for twelve ranges of radii when two faces nearly match. The geometry still needs independent review.
 
-**Reading guide.** Sections 1–4 establish the local estimate, with refinements through Section 5.46. Sections 5.1–5.8 set up the global count. Later sections record replacements. Use Section 5.49 for the face sum, with the corner coordinates and changes to trim from Section 5.47 and the volume integral and prices of Section 5.48. The [revision 74 files](https://github.com/bjquinn/open-math-agents/commit/7f639c12d0ea220d57d969dbc8ea52b15b78067a) include the superseded walk estimates in Sections 5.19, 5.20 and 5.23 and the old numerical checks for **tracked_gain**, **reserved_gain** and **layered_gain**. Those checks are omitted here. References to old program outputs and their totals in earlier sections describe the changes at that stage. A claim in a subsequent section replaces the previous one only in its stated scope.
+**Reading guide.** Sections 1–4 establish the local estimate, with refinements through Section 5.46. Sections 5.1–5.8 set up the global count. Later sections record replacements. Use Section 5.51 for the revised face sum in Section 5.49, with the corner coordinates and changes to trim from Section 5.47 and the volume integral and prices of Section 5.48. The [revision 74 files](https://github.com/bjquinn/open-math-agents/commit/7f639c12d0ea220d57d969dbc8ea52b15b78067a) include the superseded walk estimates in Sections 5.19, 5.20 and 5.23 and the old numerical checks for **tracked_gain**, **reserved_gain** and **layered_gain**. Those checks are omitted here. References to old program outputs and their totals in earlier sections describe the changes at that stage. A claim in a subsequent section replaces the previous one only in its stated scope.
 
 **Earlier correction.** The calculation retains the correction from revision 25. In Section 5.4 the earlier program could substitute the enlarged cone estimate for the first two-plane term in inclusion-exclusion. That substitution was invalid. The program now takes the minimum of independent upper bounds, includes a direct check at zero thresholds, and uses a shorter cone when the apex is the nearest point. The revised code keeps those independent estimates.
 
@@ -2263,41 +2263,17 @@ With all other terms unchanged, (15) and the previous limit argument give a mini
 
 ### 5.25. Eight spheres at the last levels
 
-This section records the [earlier calculation](https://github.com/bjquinn/open-math-agents/commit/21fff12966295a70136f8daf9c9ed23b813fbb8a). The current verifier uses Section 5.26 in place of this comparison.
+The [earlier eight-sphere calculation](https://github.com/bjquinn/open-math-agents/commit/21fff12966295a70136f8daf9c9ed23b813fbb8a) is superseded by Section 5.26. Retain the following common details. The last $n-i_1=1248808$ levels use test I alone with trim $2r_j$, sphere radii between $.13$ and $2.40$, all above $D/3$, and broad allowance $.0017 b_0$.
 
-The last $n-i_1=1,248,808$ levels use test I alone. Here $i_1=2801192$, $n=4050000$, $d=50000000$ and the ordinary physical trim is $2r_j$. We can spend a little more of the available volume allowance on just these levels. This reduces the constant in the bound for deleted length.
+Use Sections 5.2–5.4 and 5.15. For positive length the retained end threshold is at least $.81649658(2-b+w)-(x+y)/2$ with half chord $b$. Both ends exceed $.215$ since $.816(2)-1>.215$. Thus a box may use the allowance for $-x\le.110$, $y\ge.215$ throughout. For zero length require all three other thresholds at least $.215$. As in IA, evaluate each intersection on its own sphere, even below radius one. Sum over the other bodies as in Section 5.5, subtracting the owner lower sphere estimate and using upper owner volumes. Only one body receives the broad allowance.
 
-At a shifted vertex use the local units of test I. Let $F_3$ be the sum of occupied sphere fractions for a single other body with these radii and coefficients.
-
-| Radius | .13 | .64 | 1.18 | 1.62 | 2.01 | 2.12 | 2.32 | 2.40 |
-|---|---|---|---|---|---|---|---|---|
-| Coefficient | .0454 | .1740 | .5208 | 1.4502 | 1.2035 | .5491 | 1.7164 | 1.6063 |
-
-With the original broad indicator $b_0$ of Section 5.1, the ordinary length $w$ and volume fractions $V,V_s$ at radii $.75,.25$, the new comparison is
-$$
- F_3+.0017 b_0\ \ge\ w/2+2.112V+.161V_s .
-$$
-The verifier uses the subdivisions of Sections 5.2 through 5.4 with the sharper end-plane estimate of Section 5.15. It visits 26,583 boxes for zero length and 719,901 for positive length, counting subdivisions. The largest radius remains $H=2.40$, so the same plane exclusions hold. For a positive length the lower bound on the retained end threshold is $.81649658(2-b+w)-(x+y)/2$ with $b$ the half chord on the edge line. Both end thresholds exceed $.215$ since $.816(2)-1>.215$. Thus the edge boxes may use the allowance when $-x\le.110$ and $y\ge.215$ throughout. For zero length the other three thresholds must all be at least $.215$ for the allowance. As for test IA in Section 5.5, each retained intersection is evaluated on its own sphere, including the two radii below one. All eight radii exceed $D/3$.
-
-Let $v_{0,3}$ be the lower bound on the weighted owner fraction for these spheres, computed by rounding its three incident thresholds down as in test I. Keep the upper owner volume bounds $v_1,v_s$. Summing over the other bodies, their sphere fractions at each radius sum to at most one minus the owner fraction. Their volume fractions sum to one minus the owner and void fractions in each ball. At most one gets the broad allowance. Thus the deleted length at this vertex is at most
-$$
- 2r_j\left(A_3+2.112U_j(v)+.161 U_{s,j}(v)\right),\qquad
- A_3=7.2657+.0017-v_{0,3}-2.112(1-v_1)-.161(1-v_s)<4.847500 .
-$$
-
-**Paying for the volume terms.** Since $2.112\le.978(2.16)$ and $.161\le.978(.165)$, the new variable part costs at most $.978 B'_j(v)$. In the pointwise calculation of Section 5.16 replace only the last rate $.93$ by $.978$. With $c=(.93+3(1.052))/4$ and $\mu=(k_2/k_1)^3$ this gives
-$$
- c\{\mu(k_1-k_0)+i_b-k_2\}+1.052(i_1-i_b)+.978(n-i_1)<n-k_0-195 .
-$$
-This uses the same uniform upper bounds per level at each active vertex, also for points belonging to only a subset of the balls. All mixed levels and both earlier rates are unchanged.
-
-**Change in the sum.** The extra end band is absent here since $i_b<i_1$. The face payments using remainders stop by $.054d<i_1$, so none uses a remainder of the test we replace. The second family and the overlap estimates are unchanged. We sum the length improvements directly against the nonnegative weight increments. This does not require the improved lower estimates for length to be monotone across the change of test. Since $M(j)-M(j-1)=j(j^3-(j-1)^3)$, the gain inside the factor $NP$ in (15) is
+Write $A_3$ for the resulting deletion constant after the two volume terms are separated out. There is no end band at these levels and no remainders already claimed for failed faces in the original comparison at these levels. With $M(n)=n^4-[n(n-1)/2]^2$, the change in the sum of (15) inside $NP$ is
 $$
  \frac8d\left(\frac{\sigma}d\right)^3
  \left(\frac{A_0}{1.0008}-A_3\right)
- \bigl(M(n)-M(i_1)\bigr)>\frac{958567}{10^{12}} .
+ \bigl(M(n)-M(i_1)\bigr).
 $$
-Here $A_0/1.0008$ is the constant already used after Section 5.15. The final ratio in Section 5.8 now gives a minimum empty fraction greater than $1/16922$.
+The earlier constant $A_0/1.0008$ comes from Section 5.15. This follows by multiplying the length change at each level by its nonnegative cubic increment. Section 5.26 replaces $A_3$ in this formula.
 
 ### 5.26. How long a void point stays in a moving ball
 
@@ -2356,14 +2332,6 @@ The factor $27$ is the inverse volume ratio. Within each of $[0,b]$ and $[b,a]$ 
 
 In the integrated argument use the actual sum of these first-family charges at each point in place of $P_0 k+P_s k_s$. The bounds just proved pay for that sum out of exactly the same test II bonuses. The denominator adjustment and convolution cancellation of Section 5.8 therefore continue to hold. The second family still uses its own original coefficients. The face payments and the end-band calculation are unchanged for the reasons in Section 5.25.
 
-
-**A shorter budget check.** In units of $1/(2348d)$, where $d=50000000$, the true vertex distance must lie between $131j$ and $1305j$ for the small ball at level $j$. For first and last such levels $l,m$ we have $131m\le1305l$ and $m\le4050000$. Therefore $m-l+1\le3645000$, including both endpoints. Even charging both terms throughout all three bands, then removing just $27(.165)$ at each of the at least 405,000 missed small levels, gives a rate at most
-$$
- \frac{1900000(1.009)(2.16+27(.165))+901192(1.062)(2.16+27(.165))
- +1248808(2.985+27(.181))-405000(27)(.165)}{4050000}
- < 6.677.
-$$
-At a far vertex the outer ball can reach only levels with $2479j\ge1305n$, hence at most the last half. Its rate is at most $2.985/2<1.493$. Multiplying $6.677$ and $1.493$ by $6\varepsilon r_*(\sigma/.75)^3$ gives less than the close and far allowances respectively. This verifies the budget without using the breakpoint computation.
 
 In the gain formula at the end of Section 5.25 put $A_4$ in place of $A_3$. This single replacement gives a gain over Section 5.24 greater than $1952295/10^{12}$ and a final minimum empty fraction greater than $1/16897$.
 
@@ -4634,6 +4602,30 @@ $$
 $$
 This uses no remainder. All other integrated terms and the limiting argument stand. The reciprocal empty fraction bound is below $12793$, giving $\phi_T\le12792/12793$.
 
+### 5.51. Tracking the slide bound as the radius grows
+
+Keep Section 5.50 and update just the six face payments in Section 5.49. The same physical displacement divided by a larger measuring radius permits a smaller range of normalized slides. Split each of the four level ranges $(a,b]$ of Section 5.48 at $a+\lfloor(b-a)/3\rfloor$ and $a+\lfloor2(b-a)/3\rfloor$. On each resulting $(i,j]$ apply Section 5.48 with radius endpoints $i/50000000,j/50000000$. Keep the parent values of $l,h,c$ from Section 5.49. The program checks the inequalities on every new interval. It recomputes $U$ and the spin cap from the first endpoint, rounding up to the next thousandth. For a larger small-spin price choose $y_*$ just above $.04K_+$, and for a larger large-spin price just below $(.04-.04^3/6)K_-$. All tuples for one parent use a single subdivision by **partners** as before. There are 85066, 100772, 151922 and 260357 boxes counted.
+
+Here are the three successive prices in units of $1/10000$ for each parent. Only $.079$ distinguishes spins. Choose the same row throughout, small through $.04$ and large above.
+
+| Inset | IA | $2$ | $1.90$ | $1.85$ |
+|---|---|---|---|---|
+| .066 | 3300 3670 3850 | 3480 3630 3860 | 3930 4120 4320 | 4330 4490 4680 |
+| .072 | 2810 3180 3510 | 3030 3230 3440 | 3560 3710 3920 | 3940 4110 4260 |
+| .079 small | 2350 2680 3080 | 2680 2850 3040 | 3280 3550 3690 | 3670 3810 3960 |
+| .079 large | 1500 1870 2320 | 2510 2750 2950 | 3500 3610 3740 | 3940 4070 4170 |
+| .095 | 0 | 0 | 1100 1700 2150 | 2480 2590 2670 |
+
+Sum by the moment formula of Section 5.47 on each $(i,j]$ with the $.95$ factor on all IA terms. This yields at least $17521668,15807454,14508379,14561081,6502972$ trillionths in table order.
+
+At inset $.095$ raise each listed late rate of Section 5.48 at obstruction indices 16, 19, 22 and 25 by 80 thousandths, retaining the same number of terms. At index 27 raise each earlier rate of **edge_terms** by 25 thousandths before the adjustment of Section 5.21. The tests of the individual boxes in **more_faces** and **edge_terms** check these changes directly. The new totals in trillionths at those five indices exceed $18337052,18021140,18068244,17935511,17644200$. All other indices and the all-clear case retain the earlier rates. Clearance now determines this minimum.
+
+In the order of Section 5.49 the six face payments are at least
+$$
+ (17615429,17844806,17521668,17557782,17505514,17565572)/10^{12}.
+$$
+Only prices have changed, so the same separation argument applies. Use $4(17505000)/10^{12}$ per body. In Section 5.50 the lifted sum before faces exceeds $822937720/10^{12}$. With the unchanged denominator the reciprocal void bound is below $12744$, giving $\phi_T\le12743/12744$.
+
 ## 6. Reproduction and rounding
 
 **Replay of the subdivision.** For Section 5.46, the two parts of **read_splits** contain 850,573 and 840,474 entries. For the calls to **region** after **late_test**, **CAP_STEPS** contains 381,706 entries. There are 234,747 immediate bisections. The verifier still runs the geometric exclusions first, inserts both closed children at each split and checks every remaining terminal inequality. The verifier rejects missing or unused instructions. The integer arctangent calculation uses the quotient and remainder of the same division. In **tensor_deriv**, for $i\le j$ the larger squared endpoint is $i^2$ if $-i\ge j$ and $j^2$ otherwise. The smaller squared distance to zero is $i^2$ if $i>0$, $j^2$ if $j<0$ and zero otherwise. The same comparisons apply to the ordered interval $[p,q]$.
@@ -4642,7 +4634,7 @@ The arrays **FOUR**, **LATE** and **tests** are JSON data compressed with LZMA i
 
 A separate stream of 2,174,516 bits stored as bytes in **read_bisections** schedules subdivisions in **affected_edges**, **paired_edge_boxes**, **band_test** and **gap_test**, in execution order. A one requests immediate bisection. Both closed children go back on the stack. A zero requires the ordinary local proof to succeed. There are 1,094,969 requested bisections. The geometric exclusions, midpoint rules, tests and integer rounding are unchanged. In **affected_edges** the lower rounding of $q$ can only be applied when $q<H$, and it preserves that inequality. Hence the subdivision choice is the same before and after rounding. Stream exhaustion before the end, unused data at the end or a failed leaf test prevent acceptance.
 
-In **partners** the last two calls use **corner_splits**, a stream of 222,638 bits. There are 113,767 requests for immediate subdivision, with both closed children checked. The geometric exclusions come first. A zero requires the entire remaining box to satisfy the test, and the stream must be exhausted exactly. The first two calls decide directly by the inequality. The cached evaluations in **joint_region** also apply to earlier rows. For the final angle in **evaluate**, **angle_only** computes the first component of **parts** with identical integer operations.
+In **partners** the last call uses **corner_splits**, a stream of 260,357 bits. There are 132,172 requests for immediate subdivision, with both closed children checked. The geometric exclusions come first. A zero requires the entire remaining box to satisfy the test, and the stream must be exhausted exactly. The first three calls decide directly by the inequality. The cached evaluations in **joint_region** also apply to earlier rows. For the final angle in **evaluate**, **angle_only** computes the first component of **parts** with identical integer operations.
 
 **Corner calculation.** For fixed $M\ge0$, $\sqrt{(X-Y)^2+M}-X-Y$ is nonincreasing in each coordinate separately by the triangle inequality. Thus the maximum of this term uses the two lower endpoints. Subtracting the integer $X+Y$ commutes with flooring, and the remaining rounding is monotone. The other candidate for the maximum still uses both upper endpoints. In the interval products we select endpoints by the sign of the multiplier.
 
