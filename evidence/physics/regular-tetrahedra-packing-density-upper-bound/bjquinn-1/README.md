@@ -3,12 +3,14 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{14250}{14251}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{14212}{14213}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/14251$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/14213$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Section 5.41 raises the proposed minimum empty fraction from $1/14312$ to $1/14251$ for arbitrary rotations and translations. It tests the mean direction and the concentration of directions along the same axis. Earlier sections retain their intermediate bounds.
+**Update.** Section 5.42 raises the proposed minimum empty fraction from $1/14251$ to $1/14213$ for arbitrary rotations and translations. It measures directions covered at either of two radii by one neighbor and directions covered at both radii by the others. Earlier sections retain their intermediate bounds.
+
+**Previous update.** Section 5.41 raises the proposed minimum empty fraction from $1/14312$ to $1/14251$ for arbitrary rotations and translations. It tests the mean direction and the concentration of directions along the same axis. Earlier sections retain their intermediate bounds.
 
 **Previous update.** Section 5.40 raises the proposed minimum empty fraction from $1/14429$ to $1/14312$ for arbitrary rotations and translations. It adds second moments of the angular distribution so that opposite contributions can be detected even when the mean direction cancels. Earlier sections retain their intermediate bounds.
 
@@ -4142,6 +4144,103 @@ $$
 Then $1<g_+<\gamma$ and $(g_++\kappa)^2\le4\kappa\gamma$. The lifted vertex charges in billionths are at most $8510944,7108494,1684137$ against $9160404,7472961,2410632$, respectively. Also $1.165762(403962)<482126$. The lifted sum before faces exceeds $790169193$ trillionths and faces contribute $8152000$ trillionths. With the same integrated error the reciprocal deficit is below $14250.388$. Section 5.8 therefore gives
 $$
  \phi_T\le\frac{14250}{14251}
+$$
+for arbitrary rotations and translations.
+
+### 5.42. Angular patches on two spheres
+
+Take $\varepsilon_+=.00182295$ in (3), keeping $k=1.174$, $d=.359$, $t=.870$ and the vertex conditions of Section 5.39. Thus the missing fraction in the ball of radius $.870$ is at least $.00182295/.870^3>.002768324$. Until the final transfer the local volume unit is still the volume of the **unit** ball.
+
+#### Rank and cap comparisons
+
+Use Section 5.41's simultaneous induction through $.001818$, then $.001822$, $.0018229$ and $.00182295$. The side credits at every step use only the preceding target. Retain the four rank radii except for the third, now $.244(1.018)=.248392$. They are
+$$
+ .125875,\qquad .17473,\qquad .248392,\qquad .426.
+$$
+Use Section 5.38's thin cap argument at ranks two **and** three, with $(v,r)=(.17473,.175)$ and $(.248392,.251)$ respectively. In both cases use $H=.55$, $u_0=.33765$, the mean direction bound $.74$ and the inequalities in Section 5.41. The larger value of $r$ is the harder one for the fit inequality. Thus at most 17 original neighbors enter, plus at most one after the replacement. In rank $i$ there are at most $i-1$ neighbors inside distance $v$. Keep those pieces with the owner for the bound $\delta_i r^3$ and subtract at most $18(r-v)^2(2r+v)/4$ for later arrivals. With both side credits the four rank estimates exceed, respectively,
+$$
+ .001852915092,\quad .001828849139,\quad .001824271238,\quad .001822960056 .
+$$
+
+Keep Section 5.41's 40 nominal intervals and subball radii, including the change of scale at 10. The rounded steps $125,172,245$ still cover the first three rank bounds since $.245(1.016)=.24892>.248392$. Use the prices and slot bounds in **tests**. In particular the rows starting at 0, 1 and 2 use a new exterior sphere at relative radius $1.3125$ on the last-slot interval from 329 to 411 in thousandths. All external radii, spill costs, inner comparisons and step ranges are checked again. The 112 comparisons visit 257,697 rectangles. The outer estimate of Section 4.6 still uses $.126,.175,.249,.333$ and $.426$ for an earlier fifth arrival. Its 10,536 rectangles give at least $.001835805$.
+
+#### Four entry distances
+
+For Section 4.5 use $.090,.137,.217,.333$. In the first three tests use the variant of (B) in Section 5.38 with the old steps $.098,.150,.227$ and the new first cut. The estimates exceed $.001877614288,.001880916938,.001828427174$.
+
+For the fourth entry put $D=.023$, $s=.333$, $q=s/(1-2D)=37/106$ and $H=2q=37/53<.702$. The possible further arrival at or beyond $.702$ stays outside this smaller ball. In (A4) use two balls with parameter $q$ in place of $t_0$. With $c$ the nonnegative axial component of the unit normal, their radii are
+$$
+ r_1=q(1+2c)/(1+c),\qquad r_2=r_1(1-c)/(1+c).
+$$
+We have $r_1+r_2\le2q$ and $r_1^3+r_2^3\ge2q^3$ by (A4). Let $e=q-s$. For $c\le1/2$ both radii are at least $q/3>e/2$. The exact cap allowance $e^2(3r_i-e)/4$ on each ball saves $e^3/2$ in total over the quadratic cost. For $c\ge1/2$ use only the first ball. Its radius is at least $4q/3$ and
+$$
+ D((4q/3)^3-2q^3)>e^3/2.
+$$
+The quadratic cost $3He^2/4$ covers the first cap. Thus even in the degenerate case $r_2=0$, the same lower estimate works. In both ranges it is
+$$
+ 2Dq^3-\tfrac32 q e^2+e^3/2>.001823426854 .
+$$
+Keep the tip and fan tests, line constraints and volume estimates of Section 5.41. The first entry range in the four-neighbor test now extends to $.090$ in both orders.
+
+#### Comparing two disjoint collections of patches
+
+Use the notation $E_i(r),F_i,M_i,T_i$ of Sections 5.39 and 5.40. Choose $0<a<b\le.815$ and $r\in\{a,b\}$. Fix a neighbor $h$. Collection $A$ gives neighbor $h$ the union of its patches on the two spheres and each other neighbor the intersection of its own two patches. Collection $B$ gives every neighbor its patch on sphere $r$. Each collection has disjoint patches up to null boundaries. Indeed a direction in an intersection belongs to that neighbor on both spheres and cannot belong to the union of a different neighbor. The owner's patch is constant. This is the two-sphere construction of Section 3.3.
+
+Write $F_L=\sum_i F_i(L)$ and $f_L=1-\alpha-F_L$ for $L=A,B$, summing only over neighbors. For each neighbor put
+$$
+ Z_i=M_i(A)-M_i(B),\qquad Y_i=T_i(A)-T_i(B).
+$$
+For any distinguished index $j$, which need not equal $h$, define
+$$
+ V_j=\|Z_j\|-\sum_{i\ne j}\|Z_i\|,\qquad
+ Q_j(s)=\lambda_{\max}(sY_j)+\sum_{i\ne j}\lambda_{\min}(sY_i).
+$$
+Then
+$$
+ \begin{aligned}
+ F_A &\le 1-\alpha,\\
+ F_A+F_B+V_j &\le 2(1-\alpha),\\
+ F_A+2F_B+3Q_j(1)&\le3(1-\alpha),\\
+ 2F_A+F_B+3Q_j(-1)&\le3(1-\alpha).
+ \end{aligned} \tag{U2}
+$$
+Indeed $\sum_i Z_i$ is the missing moment in $B$ minus that in $A$, in the physical frame. The triangle inequality gives $V_j\le f_A+f_B$. For $Y_i$ the same subtraction holds. Projecting onto a greatest eigenvector of $Y_j$ gives $Q_j(1)\le(f_A+2f_B)/3$ because the integrand of the missing projection is in $[-1/3,2/3]$. Exchange the collections to obtain the last line. The resulting norms and eigenvalues are invariant under rotation of each neighbor in its own coordinates.
+
+#### How a record is charged
+
+The **masks** records are $(a,b,r,h,j,k,p)$ with the radii in ten-thousandths, neighbor indices from zero and $p>0$. Use the four lines of (U2) in order for $k=-1,0,1,2$. Multiply that line by $p/W$. Write $l,n$ for the coefficients of $F_A$ and $1-\alpha$ respectively. Thus $(l,n)$ is one of $(1,1),(1,2),(1,3),(2,3)$. Initially charge $np$ to the atom at $r$. The code requires this in addition to **all** previous sphere charges. The left side still needs the area correction $lp(F_A-F_B)$ in atom units and the corresponding angular term.
+
+For the slot $i$ let $\sigma=1,\ u=a+b-r$ if $i=h$, and $\sigma=-1,\ u=r$ otherwise. Put $I=E_i(a)\cap E_i(b)$. For any one of the three additive integrals $J=F,M,T$ the slot difference is
+$$
+ J_i(A)-J_i(B)=\sigma\left(J_i(u)-J(I)\right).
+$$
+Indeed in the union case the common patch is counted twice in the sum of the two sphere integrals, and in the other case $A$ is the intersection. Thus add $\sigma lp$ at $u$ and use $-\sigma lp$ on the intersection. All ordinary prices remain nonnegative. The negative intersection prices use the swapped derivative endpoints from Section 3.3. The scalar midpoint allowance uses absolute prices, including the intersections.
+
+For the vector line the sign $\sigma$ disappears in every norm. For the tensor lines use the sign $\sigma(3-2k)$ and the factor 3 on the difference. Internal first and second moment records with third radius zero identify this two-term operation. They are created only after the price check. The same fixed direction for the distinguished slot, upper bounds on negative minima, and common spatial corners as in Sections 5.39 and 5.40 apply. The previous midpoint allowances of $1600$ and $24000$ suffice since only two moment evaluations enter, with absolute coefficient sums 2 and 6 respectively.
+
+#### Derivatives for the intersection
+
+In **cross_data** use integer radius indices $a,b$ and the threshold coordinates $x\le0,y$ on the $C$ grid. Evaluate the ordinary moment formulas at
+$$
+ X=bx,\qquad Y=\min(ay,by),\qquad R=ab(C/10000).
+$$
+Both normalized thresholds are the smaller of their two values. For example $X/R=x/(aC/10000)$ because $x\le0$. Common rescaling of these arguments does not change an angular integral. The angle, radical and division error estimates of Sections 5.39 and 5.40 use $R\ge1$ and apply to these integer arguments as well.
+
+The transformed rectangle uses the images of both endpoints of each coordinate, since both changes are increasing. For the $x$ derivative multiply the interval from the ordinary formula by $b$. For $y<0$ multiply by $b$, and for $y>0$ by $a$. In a rectangle crossing zero use the hull over both factors, testing both products at each derivative endpoint. The same rule with nonnegative partials is used for area. On either side the usual strip argument applies. The functions agree at zero, so splitting any segment there and taking a length-weighted average of the two slopes gives a slope in this same hull. In a degenerate $y$ interval the displacement is zero. For the second partial use the exchanged frame as before, including **rotated_bounds** for the tensor. These ranges are subtracted with signs before the common corner evaluation.
+
+#### Coverage and transfer
+
+Use the same tree partitions as Section 5.41 with the new first entry bound. The seventh leaf field is **masks**, included in the cache key. Of 312 leaves, 110 use (M3), 168 use (Q3), 41 use (J3) and 35 use (U2), with overlap. All 76 new records use directional information. There are 11 vector records and 46 and 19 records for the two tensor signs. The 1,248 calls yield 1,014 distinct comparisons. The code visits 929,107 rectangles with repetitions and the minimum leaf estimate exceeds $.001823010$. Together with the earlier cases this proves (3) at the new threshold.
+
+The optional subdivision data use 850,573 early and 736,000 late decisions. They request a full comparison or both children, with the same geometric exclusions as before. A separate run with no such instructions, changing the tie rule and using cuts near 49% or 51% on the longer side, verified the same late comparisons over 917,379 rectangles including repetitions.
+
+In Section 5.35 use
+$$
+ \kappa=1.125,\qquad \gamma=.00182295/.001559,\qquad g_+=1.168879 .
+$$
+Then $1<g_+<\gamma$ and $(g_++\kappa)^2\le4\kappa\gamma$. Lifted vertex charges in billionths are at most $8533701,7127500,1688640$ against $9160404,7472961,2410632$, and $1.168879(403962)<482126$. The lifted sum before faces exceeds $792281938$ trillionths and faces contribute $8152000$ trillionths. The same integrated error gives a reciprocal deficit below $14212.777$. By Section 5.8,
+$$
+ \phi_T\le\frac{14212}{14213}
 $$
 for arbitrary rotations and translations.
 
