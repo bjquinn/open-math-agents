@@ -3,16 +3,16 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{12806}{12807}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{12792}{12793}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/12807$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/12793$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Section 5.49 raises the proposed minimum empty fraction from $1/12978$ to $1/12807$. Four coverage tests separate well-aligned faces from pairs that also expose a low edge. The full geometric reduction still needs independent review.
+**Update.** Section 5.50 raises the proposed minimum empty fraction from $1/12807$ to $1/12793$ by sharing deletion costs across two sizes of measuring ball. The geometry still needs independent review.
 
 **Reading guide.** Sections 1–4 establish the local estimate, with refinements through Section 5.46. Sections 5.1–5.8 set up the global count. Later sections record replacements. Use Section 5.49 for the face sum, with the corner coordinates and changes to trim from Section 5.47 and the volume integral and prices of Section 5.48. The [revision 74 files](https://github.com/bjquinn/open-math-agents/commit/7f639c12d0ea220d57d969dbc8ea52b15b78067a) include the superseded walk estimates in Sections 5.19, 5.20 and 5.23 and the old numerical checks for **tracked_gain**, **reserved_gain** and **layered_gain**. Those checks are omitted here. References to old program outputs and their totals in earlier sections describe the changes at that stage. A claim in a subsequent section replaces the previous one only in its stated scope.
 
-**Previous changes.** Section 3 measures how the occupied directions change across several concentric spheres. Section 4 uses these stronger local bounds and a tangent estimate to enlarge the balls used to test a nearby face. Section 5 retains an extra band near each end of an edge with weight one quarter. The smaller measuring balls in the band permit two separate overlap bounds, one for the local charge and another for the integrated error. Section 5.1 bounds how many broad faces from other tetrahedra can approach a shifted vertex. This allows different weights in the first sphere test. The calculation retains the correction from revision 25. In Section 5.4 the earlier program could substitute the enlarged cone estimate for the first two-plane term in inclusion-exclusion. That substitution was invalid. The program now takes the minimum of independent upper bounds, includes a direct check at zero thresholds, and uses a shorter cone when the apex is the nearest point. The revised code keeps those independent estimates.
+**Earlier correction.** The calculation retains the correction from revision 25. In Section 5.4 the earlier program could substitute the enlarged cone estimate for the first two-plane term in inclusion-exclusion. That substitution was invalid. The program now takes the minimum of independent upper bounds, includes a direct check at zero thresholds, and uses a shorter cone when the apex is the nearest point. The revised code keeps those independent estimates.
 
 ## Method and sources
 
@@ -4607,6 +4607,32 @@ $$
  \phi_T\le\frac{12806}{12807}
 $$
 for arbitrary rotations and translations.
+
+### 5.50. Sharing a deletion across two measurements
+
+Keep Section 5.49, including the face sum. Modify the second family of Section 5.9. In order of increasing distance from the nearer end in units of $\rho$, use rates $\xi$ equal to $.0137,.0126,.0113,.0019$, with breaks at $2.01,2.02,2.10$. These decrease or preserve the rates of Section 5.35. Retain all old upper estimates in test II, including its remainders.
+
+Put $H=L/(2p)=4/.1911$, $p=\rho/4$. Replace $J$ by $H$ in the final transfer of Section 5.28. Apply the same quadratic inequality to **both** $C$ and $HC_2$ after dividing by $1+\lambda_2U$. Thus the right side now has $\kappa\lambda_2 U(C+HC_2)$ in addition to $L$. Treat vertex costs separately as before.
+
+At every $j\le n/4$, test IA charges the ordinary deletion after trim $2.25r_j<1.22\rho$. This trim includes every eligible first-family point and coincides with the second trim. The shifted balls are identical. In units of $\Delta_j$ the combined loss at a deleted point is at most
+$$
+ \mu+H(.0019),\qquad\mu=(5100/5076)^3.
+$$
+Indeed on the main interval this is the rate. On the band use $\mu/4+.368+H(.0137)$ including the extra copies. In the gap add **all** applicable rates of Section 5.18 to $H\xi$, checked on each hundredth. Elsewhere only $H\xi$ occurs. Endpoints have measure zero. Thus retain the first-family deletion bound, including all reserved remainders, and add just $H(.0019)$ times the ordinary IA estimate. This comparison of lost increments uses the nesting within each copy. It requires no agreement of the final surviving radii.
+
+In (10) the pre-deletion length is now
+$$
+ [6(19)+12\rho(11(2.01)+13(2.02)+94(2.10))]/10000-12(2.25)r_j(.0137).
+$$
+Subtract $8(.0019)A_1 r_j$. The added vertex cost times $g_+$ is covered by the same second-family allowance, using $H(.0019)$ in place of $J(.0137)$. This gives $HS_2>2402588/10^{12}$ before the lift.
+
+For the extra integral in Section 5.8 a short center lies within $1.05\rho$ of $z$. At most 34 bodies supply such centers. Indeed from any such center on an edge use the cone of the nearer endpoint translated to that center. Its three directions toward the other vertices keep the three incident constraints. The remaining face has clearance at least half the altitude, exceeding $(5.7+1.05)\rho$. On the sphere of radius $5.7\rho$ about $z$, Section 5.5 therefore gives fraction at least $\omega(1-1.05/5.7)^2>1/35$ per body. At most three edges per body meet the smaller ball since one face margin exceeds $1.05\rho$ by the sum of the margins. Each chord has length at most $2(1.05)\rho$.
+
+Each short center costs at most $.0137/64$ in units of the full-radius mass. Thus add to the denominator
+$$
+ \kappa K H\frac{.0137}{64}\frac{34(3)(1.05)\rho}{1.80\rho}<.000155L.
+$$
+This uses no remainder. All other integrated terms and the limiting argument stand. The reciprocal empty fraction bound is below $12793$, giving $\phi_T\le12792/12793$.
 
 ## 6. Reproduction and rounding
 

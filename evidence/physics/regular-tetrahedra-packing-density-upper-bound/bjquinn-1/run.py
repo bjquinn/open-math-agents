@@ -4105,21 +4105,6 @@ def packing():
   require(cut*r2<Q('2.01')*rho and Q('4.8')*rho<Q(1,2))
   corner_layer(price2)
   second_layer(price2)
-  rate=Q(137,10000)
-  base=(6*19+12*rho*(Q('2.01')*11+Q('2.50')*107))/10000
-  slope=rate*(12*cut+8*A1)/den
-  require(base>slope*n2)
-  S2=(scale/den)**3*primitive(base,slope,n2)
-  require(S2>0)
-  factor=L/(2*p2*(1+lam2))
-  charge=factor*rate*(penalty+cost)/4
-  require(r2==rmax/4 and Q('.001')+shift==Q('.00102'))
-  budget=L*(Q('.001')+shift)/(1+lam2)
-  require(lift*charge<budget)
-  print("Second layer cost and allowance, outward billionths",
-      int(charge*10**9)+1,int(budget*10**9))
-  print("Second layer gain, lower trillionths",int(factor*S2*10**12))
-  total+=factor*S2
   fan_check()
   asymmetric_fan()
   projected_fan()
@@ -4192,6 +4177,38 @@ def packing():
   require(gapGain>Q(129037,10**12))
   print("Gap gain, lower trillionths",int(10**12*gapGain))
   total+=gapGain
+  # Share the ordinary IA length among all copies through n/4.
+  # The short family is now inside the convolution, at full weight.
+  factor=L/(2*p2)
+  rate,tail=Q('.0137'),Q('.0019')
+  mu=Q(5100,5076)**3
+  require(n2<1627359 and n2<2055780 and cut*r2<Q('1.22')*rho)
+  require(max(k for _,k in rows)<=3680)
+  require(factor==4/G and factor*rate+mu/4+Q('.368')<mu)
+  require(Q('.0019')<Q('.0113')<Q('.0126')<rate)
+  for i in range(186,210):
+    bill=sum(k for left,right,r,k in gaps if left<=i<right)
+    small=137 if i<201 else 126 if i<202 else 113
+    require(Q(bill,10000)+factor*Q(small,10000)<=mu+factor*tail)
+  require(cut*r2<Q('2.01')*rho<Q('2.10')*rho<Q('.5'))
+  base=(6*19+12*rho*(Q('2.01')*11+Q('2.02')*13+Q('2.10')*94))/10000
+  slope=(12*cut*rate+8*A1*tail)/den
+  require(base>slope*n2)
+  S2=(scale/den)**3*primitive(base,slope,n2)
+  budget=L*(Q('.001')+shift)/(1+lam2)
+  require(lift*factor*tail*(penalty+cost)/4<budget)
+  require(factor*S2>Q(2402500,10**12))
+  print("Joint short family, lower trillionths",int(factor*S2*10**12))
+  total+=factor*S2
+  # At most 34 bodies can supply short centers within 1.05 rho.
+  reach=h2+p2/rho
+  H=Q('5.7')
+  require(reach==Q('1.05') and (reach+H)*rho<Q('.408'))
+  require(35*omega*(1-reach/H)**2>1 and 4*reach*rho<Q('.816'))
+  bill=kappa*cost_per_half*factor*rate*34*3*reach*rho/(64*outer)
+  require(bill/L<Q('.000155'))
+  print("Additional error over L, upper billionths",1+int(bill/L*10**9))
+  error+=bill
   motion=price_motion(more,after,scale,lift,den,last,moment)
   alts=[edges[95],mean]
   for e,bonus in [(66,0),(72,edges[66]),(79,edges[72]),(95,oldface)]:
@@ -4208,7 +4225,7 @@ def packing():
       int(10**12*beta/(1+beta)))
   print("Reciprocal deficit, upper thousandths",int(1000*(1+beta)/beta)+1)
   require(next(BISECT,None) is None and next(CORNER_SPLITS,None) is None)
-  ceiling=Q(12806,12807)
+  ceiling=Q(12792,12793)
   require(1/(1+beta)<=ceiling)
   print(json.dumps({"interval":["4000/4671",str(ceiling)]}))
 
