@@ -3,12 +3,14 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{14507}{14508}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{14483}{14484}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/14508$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/14484$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Section 5.37 raises the proposed minimum empty fraction from $1/14596$ to $1/14508$ for all rotations and translations. It tracks the same three neighbors inside a smaller concentric ball. Earlier tables record intermediate bounds.
+**Update.** Section 5.38 raises the proposed minimum empty fraction from $1/14508$ to $1/14484$ for arbitrary rotations and translations. It accounts for both faces of a neighboring wedge in two adjacent balls. Earlier sections retain the intermediate bounds.
+
+**Previous update.** Section 5.37 raises the proposed minimum empty fraction from $1/14596$ to $1/14508$ for all rotations and translations. It tracks the same three neighbors inside a smaller concentric ball. Earlier tables record intermediate bounds.
 
 **Previous update.** Section 5.36 raises the proposed minimum empty fraction from $1/14670$ to $1/14596$ with all orientations allowed. It separates ranges for two neighboring edge lines and uses a thin spherical cap to bound the volume a newly arriving particle can fill. Earlier tables record intermediate bounds.
 
@@ -3701,6 +3703,147 @@ $$
 Then $1<g_+<\gamma$ and $(g_++\kappa)^2\le4\kappa\gamma$. The lifted vertex costs are at most $8358461,6981137,1653964$ in billionths, against respective lower allowances $9160404,7472961,2410632$. Also $1.144876(403962)<482126$. With the same face payments and integrated error, the lifted sum before faces is at least $776012381$ trillionths, and faces contribute $8152000$ trillionths. The final reciprocal deficit is less than $14507.637$. Applying Section 5.8 gives
 $$
  \phi_T\le\frac{14507}{14508}
+$$
+for arbitrary rotations and translations.
+
+### 5.38. Two adjacent balls and the second face of a wedge
+
+We improve the right hand side of (3) to $\varepsilon_+=.001788$ in units of the **unit** ball volume. Use $k=1.174$, $d=.359$, $t=.870$ and the same vertex conditions as in Section 5.37. The fraction guaranteed empty in the ball of radius $.870$ is therefore at least $.001788/.870^3>.002715$. The changes below are to the edge estimate. All orientations are allowed.
+
+#### How many neighbors enter the third test ball?
+
+For Section 4.2 use the six targets of Section 5.36 through $.001765$, then $.001785$, $.0017878$, $.00178799$ and finally $.001788$. In the first pass use the central estimate only. Each later pass uses only the preceding target on both sides. Keep the first, second and fourth central estimates. The other comparisons for this induction are checked at the final target.
+
+For rank three in Section 5.36 put $H=.55$, $r=.250$, $v=.24705$. For each original neighbor entering the open ball of radius $r$ take an interior point $x$ with $|x|<r$. By Section 4.1 there are at most two relevant halfspaces in the $H$ ball. Starting at $x$, directions inward for both faces stay in the neighbor until reaching the sphere of radius $H$. They form a spherical sector of angle $\theta=\arccos(1/3)$, of area $4\pi\alpha$ where $\alpha=\theta/(2\pi)$. With fewer faces use a sector of this angle in the allowed directions.
+
+Average over this sector. In coordinates with the sector symmetric about longitude zero write
+$$
+ u=(\sqrt{1-z^2}\cos\phi,\sqrt{1-z^2}\sin\phi,z),
+ \quad -1\le z\le1,\quad |\phi|\le\theta/2 .
+$$
+The area element is $dz\,d\phi$. The mean direction has magnitude
+$$
+ \frac{\pi}{4}\frac{2\sin(\theta/2)}{\theta}
+ =\frac{1}{4\sqrt3\,\alpha}<.74,
+$$
+using $\int_{-1}^1\sqrt{1-z^2}\,dz=\pi/2$, $\sin(\theta/2)=1/\sqrt3$ and $\alpha>.1959$. Thus $q=x\cdot u$ averages at most $q_0=.74r$. The distance along this ray to the sphere is
+$$
+ \ell=\sqrt{H^2-|x|^2+q^2}-q
+ \ge\sqrt{H^2-r^2+q^2}-q .
+$$
+The last function of $q$ is convex and decreasing. Its mean is at least its value at $q_0$, which exceeds $.3385$ since $.3385^2+2q_0(.3385)+r^2<H^2$. By convexity on nonnegative arguments the mean of $\ell^3$ exceeds $.3385^3$. Polar integration from $x$ gives volume at least $\alpha(.3385)^3$ in units of $4\pi/3$.
+
+These volumes have disjoint interiors, and the owner occupies $\alpha H^3$. Since $18\alpha(.3385)^3>(1-\alpha)H^3$, at most 17 original neighbors enter. Allow one more after the replacement in Section 4.3 as in Section 5.36. Only the count for the original packing used $H$. With at most two neighbors entering before $v$ the central estimate is therefore
+$$
+ .10817r^3-18(r-v)^2(2r+v)/4 .
+$$
+Including the two sides in the final pass gives more than $.001795716$. All 109 ordered cap comparisons pass using 163,414 rectangles. The smallest result including the sides exceeds $.00178800267$. The outer estimate of Section 5.37 still exceeds $.001795805$.
+
+#### Entry bounds in Section 4.5
+
+Keep the cuts $.089,.137,.217,.332$ and the setup of Section 5.37. For the first entry modify (B) at $j=1,n=5,s=.089,H=.815$. On each side take $h=\lfloor L/w\rfloor$ balls of radius $w=.094$ and one of radius $b=L-hw$ if positive. Here $0\le b\le s$. Assign each late neighbor to the side opposite the sign of its supporting normal's axial component, choosing one side for zero. In every ball on each side first remove the neighbors assigned to that side. The term with the minimum in (B) applies with $hw^3+b^3$ in place of $hs^3+b^3$. For a removed neighbor the signed distance to its supporting plane from any center on that side is at least $s$, with the center on the unoccupied side. Restoring all removed neighbors therefore costs in total at most
+$$
+ h(n-j)(w-s)^2(2w+s)/4 .
+$$
+The small end balls have no cost. Each neighbor is charged on one side only. The central term of (B) is unchanged.
+
+Use (B) unchanged for entries two and three, and Section 5.37 for the fourth. The four results exceed $.001813531,.001793684,.001799589,.001799136$, respectively. The argument for a fifth ordinary neighbor entering at distance at least $.702$ is unchanged.
+
+#### Two balls with exact cap heights
+
+In Section 4.5 only, consider a volume term of radius $l\le.815$. There are no tips within that radius. We give alternatives to **bonus_value** for a lower bound on $U(l)$, taking a maximum. Do not use the new alternatives on the $.268$ term in leaves using Section 5.37's special correction. That correction still replaces precisely the old $.023$ allowance there.
+
+First write $z$ for a lower bound on $s_4$ and $u$ for one on $s_3$. In **two_counts** take either $(a,D)=(z,.023)$ or $(a,D)=(u,.108170)$. In the first case the moving piece is neighbor four. In the second case remove neighbor four first and the moving piece is neighbor three. Without the moving piece, Section 3 gives empty fraction at least $D$ in each ball centered on the owner's edge inside the $l$ ball, counting the owner among the remaining pieces. Use $m=1,2$. In the rest of this local construction $t$ denotes the grid floor of $\min(l/m,a/(1-2D))$, and $e=(t-a)_+\le.217t$. The bound after restoring the moving piece, in the ball of radius $mt$, is
+$$
+ P=m\left(Dt^3-e^2(3t-e)/4\right).
+$$
+Zero radius gives zero. For $m=1$ this follows directly by the cap formula. For $m=2$ use the construction of (A4) with $H=2t$, $v$ a unit supporting normal pointing into the moving piece, $k$ the oriented unit axis, $c=v\cdot k\in[0,1]$. The centers $Z_i k$ and radii are
+$$
+ Z_1=-t/(1+c),\qquad Z_2=t(1+3c)/(1+c)^2,\qquad
+ r_1=t(1+2c)/(1+c),\qquad r_2=t(1+2c)(1-c)/(1+c)^2.
+$$
+The balls fit, $Z_2-Z_1=r_1+r_2\le2t$, and $cZ_i+r_i=t$. Thus each intersection with $v\cdot X\ge a$ has cap height at most $e$ or is a whole ball. The volume sum in units of $t^3$ is
+$$
+ J(c)=2(1+2c)^3(1+3c^2)/(1+c)^6,\qquad
+ J'(c)/J(c)=6c^2(3-c)/((1+3c^2)(1+c)(1+2c)).
+$$
+Thus $J$ increases from $J(0)=2$. For $c\le1/2$ the smaller radius is at least $4t/9$ since $r_2/t=1- (c+3c^2)/(1+c)^2$ decreases. Both cap formulas apply. Their sum is at most $2e^2(3t-e)/4$. For $c>1/2$ keep the exact formula on the larger ball and use $3r_2 e^2/4$ on the smaller, even if the cap fills that ball. This costs at most $e^3/4$ extra. The inequalities
+$$
+ .023(J(.10)-2)>.000210,\qquad
+ .023(J(.50)-2)>.000210+.217^3/4
+$$
+prove the bound and even give an extra $.000210t^3$ when $c\ge.10$.
+
+In the second case restore the fourth neighbor once, charging at most $(mt-z)_+^2(2mt+z)/4$ for the entire centered ball. Take the maximum over the alternatives and the previous allowance. The normal for each supporting plane is available from convexity as in (A4). The case of a zero lower bound on the moving piece uses $t=0$.
+
+#### Space excluded by the other face
+
+There is another alternative, **clipped_pair**, just for the fourth neighbor. In a rectangle with upper endpoints $x_1,y_1$ for its two thresholds, put $a=-x_1\ge0$, $b=y_1$. Use the two outward face normals $n_1,n_2$ of Section 1.2. The neighbor lies inside
+$$
+ v\cdot X\ge a,\qquad n_2\cdot X\le b,\qquad
+ v=-n_1,\qquad n_2\cdot v=1/3 .
+$$
+Use these relaxed planes only to bound the volume it can occupy. Use $D=.023$, $m=2$ and $t$ as above with this $a$ in place of $z$. If $e=0$, keep $P$. Otherwise $e\le.046t$. For $c\ge.10$ we have just shown that the bound can be increased by $.000210t^3$.
+
+Suppose $0\le c\le.10$. Then both radii are at least $r_0=.89t$. Measure depths $p\ge0$ into the first cap from the cutting plane. Write
+$$
+ X=Z_i k+(a-cZ_i+p)v+\xi,\qquad \xi\perp v .
+$$
+Let $s$ be the component of $\xi$ along the normalized projection of $n_2$ onto $v^\perp$. Since the projection has length $\sqrt8/3$, every point with
+$$
+ s>h_i=(3b-a-3Z_i(n_2\cdot k-c/3))/\sqrt8
+$$
+violates the second inequality, even at depth zero. The depth term can only increase $n_2\cdot X$.
+
+Set $R^2=e(2r_0-e)$. For $|\xi|\le R$ the first cap contains, starting at $p=0$, length at least
+$$
+ \sqrt{r_i^2-|\xi|^2}-r_i+e
+ \ \ge\ \sqrt{r_0^2-|\xi|^2}-r_0+e
+ \ \ge\ (R^2-|\xi|^2)/(2r_0).
+$$
+The middle expression increases weakly with the ball radius by rationalization. For the last inequality rationalize the difference from $r_0-e\ge0$, using $|\xi|^2\le R^2$ and denominator at most $2r_0$.
+
+Integrate this lower length over the disk on the forbidden side. For a nonnegative threshold $h_i$ the volume excluded from the first cap, in units of $4\pi/3$, is at least $F(h_i)$, where
+$$
+ F(h)=\frac{1}{2\pi r_0}\int_h^R (R^2-s^2)^{3/2}\,ds\quad(0\le h<R)
+$$
+and $F=0$ beyond. Indeed at fixed $s$ the integral of the quadratic lower length across the chord is $2(R^2-s^2)^{3/2}/(3r_0)$. If either threshold is negative, that ball alone saves at least $F(0)=3R^4/(32r_0)$.
+
+If both thresholds are nonnegative, use that $F$ is nonnegative, decreasing and convex on $[0,\infty)$, directly from its derivative. The weights
+$$
+ \lambda=\frac{Z_2}{Z_2-Z_1}=\frac{1+3c}{2+4c}\le13/24,\qquad
+ 1-\lambda\le1/2
+$$
+cancel the unknown axial term. Both are at most $4/7$. With $h=(3b-a)_+/\sqrt8$ the sum of the two excluded volumes is therefore at least
+$$
+ F(h_1)+F(h_2)\ge (7/4)[\lambda F(h_1)+(1-\lambda)F(h_2)]
+ \ge(7/4) F(h).
+$$
+For $h<R$, replace $R+s$ by $R+h$ in the factorization of $R^2-s^2$ under the integral. This gives $F(h)\ge(R-h)(R^2-h^2)^{3/2}/(5\pi r_0)$. Since $\pi<22/7$, the following single addition to $P$ works for **all** inclinations and threshold signs
+$$
+ \min\left\{.000210t^3,\quad
+ \frac{3R^4}{32r_0},\quad
+ \frac{49(R-h)_+(R^2-h^2)_+^{3/2}}{440r_0}\right\}.
+$$
+We can subtract these forbidden parts from the cap costs because in the small-inclination case the exact first caps were charged in deriving $P$. The two balls have disjoint interiors. Take the maximum of this result and **two_counts**. No additions are made across alternatives.
+
+#### Integer verification
+
+Use grid $1/C$, $C=10^8$. Both routines return lower bounds in units $1/(4\cdot10^6 C^3)$. The grid floors in choosing $t$ define the balls themselves. For **clipped_pair**, the squared disk radius is rounded down, $h$ up by taking the integer square root of the floored squared value and adding one. If this clears the disk radius, take zero extra. Otherwise all factors in the last expression are nonnegative. Round square roots in the numerator down, then divide rounding down and take the minimum, including the limit $840t^3$ in grid volume units. For **two_counts** the third entry lower endpoint comes from the current branch, the fourth from the rectangle and the branch as in Section 4.5. All new allowances are constants over their respective rectangles, so the old derivative bounds apply without change.
+
+Keep the eleven auxiliary tables of Section 5.37. The new **LATE** tree checks 325 leaves, with 1,300 calls of which 1,046 have distinct arguments. The final slot carries both the lower endpoint for neighbor three and the flag for the correction at $.268$. The line slot is immaterial when the line list is empty. Caching identifies only identical tests after this normalization. Counting repetitions, the tree checks 1,663,018 rectangles. The smallest resulting lower bound exceeds $.001788013$. This completes the local estimate.
+
+To save time **read_splits** decodes a base85 string with bzip2 compression. The first 850,573 bytes guide **local_bounds**, the remaining 1,391,095 guide the distinct late tests. Each byte requests a split or a test. After the ordinary geometric rejections, a 1 requires subdivision with the same midpoint and **both** children, and a 0 requires the full bound to pass. Without a byte the verifier evaluates the bound and subdivides on failure. The program checks consumption of both streams. To repeat without using the data, assign **None** to **cue** and omit the two end-of-stream checks. Recording 1 at subdivisions and 0 at successful comparisons in the corresponding traversals regenerates the instructions. No decisions are needed for the eleven auxiliary tables.
+
+#### Global estimate
+
+In Section 5.35 take $\kappa=1.125$, $E_*=\kappa K/.160$ as before and
+$$
+ \gamma=.001788/.001559,\qquad g_+=1.146783 .
+$$
+Then $1<g_+<\gamma$ and $(g_++\kappa)^2\le4\kappa\gamma$. The lifted vertex charges are at most $8372383,6992765,1656719$ in billionths against respective lower allowances $9160404,7472961,2410632$. Also $1.146783(403962)<482126$. With unchanged face payments and integrated error, the lifted sum before faces exceeds $777304971$ trillionths and faces contribute $8152000$ trillionths. The reciprocal deficit is less than $14483.765$. Thus Section 5.8 gives
+$$
+ \phi_T\le\frac{14483}{14484}
 $$
 for arbitrary rotations and translations.
 
