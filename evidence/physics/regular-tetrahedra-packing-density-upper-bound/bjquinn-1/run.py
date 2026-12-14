@@ -1180,7 +1180,7 @@ def affected_edges(price,h,mt,pay,credit,extra=0,small=0,broad=0,whole=False):
         v=radial(X,Y,h,True)
         need=pay*v+divup(credit*W*L,2*C)
         if broad==-1:
-            need-=wide_discount(-x,y)*W
+            need-=(wide_discount(-x,y)+(coverage(-x,y) if mt==185*C//100 else 0))*W
         elif broad and -x<=11*C//100 and y>=215*C//1000:
             need-=broad*W
         vs=radial(X,Y,C//4,True) if small and X>-C//4 else 0
@@ -2992,7 +2992,7 @@ def multi(price,pay,small,broad,mt):
             else:r=mid
         length=r-mt
         need=pay*volume_cost(a,e,f,h,True)+small*volume_cost(a,e,f,C//4,True)+divup(10000*W*length,C)
-        need-=wide_discount(d,b)*W
+        need-=(wide_discount(d,b)+(coverage(d,b) if mt==185*C//100 else 0))*W
         if occupied(price,d,b,c)>=need:continue
         require(count<60000)
         stack.extend(halve(lo,hi))
@@ -3023,20 +3023,61 @@ def joint_check():
     require(93*d*Q('.081')<Q('.816'))
     require(3*Q('.57735026')**2<1)
     require(Q('.816')*Q('1.85')-1>Q('.403'))
-    for x,y,k in ten():
+    for x,y,k in wide_rows():
         require(k>0 and y<=403)
         angle58(Q(x,1000),Q(y,1000))
-    print('Support tests for wide faces',len(ten()),flush=True)
+    print('Support tests for wide faces',len(wide_rows()),flush=True)
 
-def ten():
-    return [(106,191,46),(110,205,45),(115,221,66),(120,238,78),(125,255,50),
-            (130,271,83),(135,288,170),(140,304,84),(145,323,32),(150,343,13)]
+def wide_rows():
+    return [(106,191,63),(110,205,51),(115,221,64),(120,238,54),(125,255,106),(130,271,21),(135,288,44),(140,304,166)]
+
+def prices59():
+    return [(j*C//100,k) for j,k in [(48,5071),(55,1139),(64,1112),(81,1025),(95,3052),(118,1766),(132,1077),(146,3205),(162,6659),(177,4966),(191,8825),(201,4581),(222,38497),(240,1)]]
+
+def probe_root(x):
+    return Q(isqrt((x*10**18).__floor__()),10**9)
+def probe_check(t,alpha,beta,hi):
+    D=Q(359,3522)
+    a,b,t,h=[Q(j,1000) for j in (alpha,beta,t,hi)]
+    require(D<a<=Q('.15') and a/3<b)
+    require(11*t*t<3*h*h)
+    r=min(Q('.088'),Q('1.060')*(b-a/3))
+    require(8*r*r<9*(b-a/3)**2 and r>0)
+    # a point in the tangent disk cannot leave through another owner face
+    require((D/3+D-r)**2>Q(8,9)*(a*a-D*D) and r<D)
+    require(a+r<h)
+    # Unknown angle delta between the cap axis and an incident normal.
+    # a cos(delta)-r sin(delta)>=D implies sin(delta) is at most z.
+    z=(a*(probe_root(a*a+r*r-D*D)+Q(1,10**9))-D*r)/(a*a+r*r)
+    require(0<z<Q(1,2) and (D+r*z)**2>a*a*(1-z*z))
+    c=probe_root(1-z*z)
+    require(c*c<=1-z*z)
+    require(t*(c-Q('1.633')*z)>a and Q('1.633')**2>Q(8,3))
+    s=c+Q(1,10**9)
+    require(t*(s/3+Q('.943')*z)<b and Q('.943')**2>Q(8,9))
+    require(0<t<h<Q('.5') and c>Q('.5') and (c+Q(1,10**9))**2>1-z*z)
 
 
-def prices56(rate):
-    return [(j*C//100,divup(p*(100000+rate),100000)) for j,p in
-        [(13,639),(15,106),(48,4460),(55,403),(81,743),(95,3384),(118,1244),
-        (132,1103),(146,4316),(162,5709),(177,5792),(191,8410),(201,4400),(222,38366),(240,1)]]
+PROBE_ROWS=[
+    (130,[(102,46),(103,52),(104,55),(105,58),(106,66),(107,77),(108,89),(110,116)],250,4),
+    (150,[(102,52),(103,57),(104,61),(105,64),(106,67),(107,69),(108,71),(110,79),(112,95)],288,12),
+    (200,[(102,69),(103,73),(104,77),(105,80),(106,83),(107,85),(108,87),(110,92),(112,95),(115,100),(120,108)],384,21),
+]
+PROBES=[(k,[(x*C//1000,y*C//1000)for x,y in table],hi*C//1000)
+        for t,table,hi,k in PROBE_ROWS]
+
+def probe_setup():
+    require(C%1000==0 and Q('.816')*Q('1.85')-1>Q('.5'))
+    for t,table,hi,k in PROBE_ROWS:
+        require(k>0)
+        for x,y in table:
+            probe_check(t,x,y,hi)
+    print('Three-point tests',len(PROBES),sum(len(rows) for _,rows,_ in PROBES),flush=True)
+
+def coverage(a,b):
+    if a>12*C//100 or b<46*C//1000:return 0
+    return sum(k*(1+(b>=hi)) for k,table,hi in PROBES if any(a<=A and b>=B for A,B in table))
+
 def final_extension(A4,vsmall,den,last,rho,scale):
     global CHARGES
     require(MM==185 and Q(SS,C)==Q('2.28'))
@@ -3045,16 +3086,17 @@ def final_extension(A4,vsmall,den,last,rho,scale):
     require((Q('.866')-Q('.401'))*Q('1.22')>Q('.51'))
     joint_check()
     previous=CHARGES
-    CHARGES=[(x*C//1000,y*C//1000,k) for x,y,k in ten()]
-    pay,sm=27370,1810
-    p=prices56(165)
+    CHARGES=[(x*C//1000,y*C//1000,k) for x,y,k in wide_rows()]
+    probe_setup()
+    pay,sm=29716,1810
+    p=prices59()
     mt=185*C//100
     require(0<pay<29850 and sm==1810 and mt==MM*C//100)
     require(p==sorted(p) and p[-1][0]==240*C//100 and all(k>0 and r>C*Q(359,3522) for r,k in p))
     multi(p,pay,sm,-1,mt)
     other_bodies(p,75*C//100,pay,small=sm,broad=-1,tight=True)
     affected_edges(p,75*C//100,mt,pay,10000,small=sm,broad=-1)
-    A5=(numerator(p,pay)-sm*(1-vsmall)+sum(k for _,_,k in CHARGES))/10000
+    A5=(numerator(p,pay)-sm*(1-vsmall)+sum(k for _,_,k in CHARGES)+3*sum(k for k,_,_ in PROBES))/10000
     # Finer upper sums for the two owner volumes in this test only.
     fine=owner(75*C//100,50000)
     fine_small=owner(C//4,50000)
@@ -3531,7 +3573,7 @@ def packing():
     print("Packing deficit in units of 1e-12, rounded down:",
           int(10**12*beta/(1+beta)))
     print("Reciprocal deficit, upper thousandths",int(1000*(1+beta)/beta)+1)
-    ceiling=Q(14939,14940)
+    ceiling=Q(14931,14932)
     require(1/(1+beta)<=ceiling)
     print(json.dumps({"interval":["4000/4671",str(ceiling)]}))
 
