@@ -3,12 +3,14 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{14122}{14123}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{13997}{13998}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/14123$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/13998$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Section 5.43 raises the proposed minimum empty fraction from $1/14213$ to $1/14123$ for arbitrary rotations and translations. It uses the fact that each neighbor has a fixed orientation as we vary the radius of a sphere through four distances. Earlier sections retain their intermediate bounds.
+**Update.** Section 5.44 raises the proposed minimum empty fraction from $1/14123$ to $1/13998$ for arbitrary rotations and translations. The key estimate bounds the volume a late neighbor can occupy in an inner ball by the area it occupies on a larger sphere. Earlier sections retain their intermediate bounds.
+
+**Previous update.** Section 5.43 raises the proposed minimum empty fraction from $1/14213$ to $1/14123$ for arbitrary rotations and translations. It uses the fact that each neighbor has a fixed orientation as we vary the radius of a sphere through four distances. Earlier sections retain their intermediate bounds.
 
 **Previous update.** Section 5.42 raises the proposed minimum empty fraction from $1/14251$ to $1/14213$ for arbitrary rotations and translations. It measures directions covered at either of two radii by one neighbor and directions covered at both radii by the others. Earlier sections retain their intermediate bounds.
 
@@ -4316,6 +4318,68 @@ $$
 Then $1<g_+<\gamma$ and $(g_++\kappa)^2\le4\kappa\gamma$. The lifted vertex charges in billionths are at most $8588960,7173654,1699575$ against $9160404,7472961,2410632$, and $1.176448(403962)<482126$. The lifted sum before faces exceeds $797412308$ trillionths and faces contribute $8152000$ trillionths. With the unchanged integrated error the reciprocal deficit is below $14122.267$. Thus by Section 5.8,
 $$
  \phi_T\le\frac{14122}{14123}
+$$
+for arbitrary rotations and translations.
+
+### 5.44. Charging inner volume to outer area
+
+Set $\varepsilon_+=.001852$ in (3). Keep $k=1.174$, $d=.359$, $t=.870$ and the vertex conditions of Section 5.39. Thus the guaranteed empty fraction in the ball of radius $.870$ is at least $.001852/.870^3>.002812439$. Up to the transfer all volumes are still in units of the volume of the **unit** ball unless specified otherwise.
+
+#### An area estimate for late arrivals
+
+We use the rank argument in Sections 4.2 and 5.43. The thresholds for ranks one through four are now
+$$
+ .125875,\quad .1672,\quad .2475,\quad .429.
+$$
+For the middle ranks the cost of treating every late neighbor as a full cap can be large. Instead bound the actual volume of each late wedge in a smaller ball by the area it must occupy on a larger sphere, then sum the areas using disjointness.
+
+Use $H=.55$. In the configuration after the unit-ball reduction in Section 4.1 and before any subball change in Section 4.3, all pieces in this ball are caps or wedges, by Section 4.1. The owner has a constant fraction $\alpha$. Fix rank $i=2$ or $3$ and suppose that fewer than $i$ neighbors enter before $v$. Take the following parameters, with $p$ in actual units.
+
+| $i$ | $v$ | $r$ | $v/H$ | $r/H$ | $p$ |
+|---:|---:|---:|---:|---:|---:|
+| 2 | .1672 | .1881 | .304 | .342 | .0021500 |
+| 3 | .2475 | .2552 | .450 | .464 | .0005180 |
+
+For each unchanged neighbor with entry distance in $[v,r]$, measure its volume $V$ in the ball of radius $r$ in units of the volume of the ball of radius $H$. Write $F$ for its fraction of the sphere at $H$. We verify
+$$
+ V\le p F . \tag{S}
+$$
+Indeed normalize to $H=1$ for this test only. In the notation of Section 3.1 the expression is $V_{r/H}-pF_1$. Use **region** with line restriction disabled, the indicated range of nearest distances, a single surface term at one, zero core credit and zero upper bound. After sorting, the first signed threshold is in $[-r/H,0]$. If the second exceeds one we may lower it to one without changing either measurement. The same representation works for an ordinary cap. In particular an edge missing the open unit ball is allowed. The squared nearest distance is $x^2+\max(0,-x-3y)^2/8$ as in Section 3.5. This covers both types of nearest points, and the monotone endpoint tests enclose the whole domain. The comparisons use 512 and 902 rectangles respectively.
+
+If there has been a local change in Section 4.3, apply (S) only to surviving neighbors other than the one changed piece. Their original patches on the sphere of radius $H$ are still mutually disjoint up to null boundaries, and disjoint from the owner there in the same sense. Their measurements and entry distances in the ball of radius $r$ are unchanged since the subball radius exceeds $.35$. Thus the sum of their late volumes in the original unit is at most $H^3p(1-\alpha)$. We need no disjointness assertion at $H$ for the enlarged cap. If that piece is late it has a supporting plane at distance at least $v$, so its extra cost is at most $(r-v)^2(2r+v)/4$. Allow this one cap cost also when there is no such late piece.
+
+Keep the at most $i-1$ early neighbors together with the owner. In the ball of radius $r$ their deficit is at least $\delta_i r^3$ by Section 3. Restoring the late arrivals leaves at least
+$$
+ B_i=\delta_i r^3-H^3p(1-\alpha)-(r-v)^2(2r+v)/4.
+$$
+The code uses the lower endpoint $A$ for $\alpha$. The estimate also holds for the original central deficit, since a cap replacement only increases coverage there. This argument uses no count of the late neighbors.
+
+Use $B_i=\delta_i v^3$, $r=v$ at ranks one and four. Apply **plus_sides** as in Section 5.43 through $.001835$, then $.001850$, $.00185199$ and finally $.001852$. At each step only the preceding target is used on the two side balls, always in the original packing. The last estimates, with both sides included, exceed respectively
+$$
+ .001856894954,\quad .001866987503,\quad .001853120126,\quad .001860460305 .
+$$
+
+#### Remaining branches
+
+Keep the 40 nominal rows and the subball radii of Section 5.43. In the units of Section 4.3 use steps $165,244$ through the row ending at 245 and $125,165,244$ thereafter. The smallest multiplier suffices since $.165(1.016)=.16764$ and $.244(1.016)=.247904$. The last three rows still start beyond the third rank threshold. Split the last-slot interval $[329,411]$ at 370 for nominal row $[2,3]$, and $[325,488]$ at 406 for row $[10,11]$, with slot distances in thousandths of the subball radius. Recheck the slot domains, exterior prices, spill bounds and unselected pieces with the new **tests**. The 120 comparisons use 329,802 rectangles and with the side credits exceed $.001852284$.
+
+In Section 4.5 keep the first three entry bounds $.090,.137,.218$ and the estimates of Section 5.43. For the fourth put $s=.335$, $D=.023$, $q=.351$, $e=q-s=.016$. The two balls in (A4) fit within $2q=.702$, so this also works with a fifth ordinary arrival at or beyond $.702$. We still have $e<2q/3$ and $D((4q/3)^3-2q^3)>e^3/2$. Thus the two cases of Section 5.42 give
+$$
+ 2Dq^3-\tfrac32qe^2+e^3/2>.001856467346 .
+$$
+Use $.126,.168,.248,.335$ for Section 4.6, replacing $.335$ by $.429$ when $s_5<.702$. The weights are unchanged. The new slot bounds in **local_shell** give at least $.001853305$ on 13,714 rectangles.
+
+Use the same tip, fan, line and angular comparisons as in Section 5.43 with the initial entry intervals $[0,335],[0,218],[0,137]$ for the fourth, third and second entries in thousandths. In each order, on the leaf with fourth entry in $[220,249]$, third in $[0,108]$, second in $[0,137]$ and both line intervals $[0,540]$, split the third entry at 74. Retain the checks on the whole closed intervals. Of the resulting 314 leaves, 265 use (Q4), with 432 records. Sixteen use first moments and nine use combined comparisons, with overlap. Of 1,256 slot calls, 1,018 are distinct and 238 reuse identical comparisons. The 1,000,575 rectangles counting repetitions give a minimum leaf estimate above $.001852427$. This completes (3) at the new target.
+
+#### Transfer
+
+Use Sections 5.35 and 5.28 with
+$$
+ \kappa=1.125,\qquad \gamma=.001852/.001559,\qquad g_+=1.187084.
+$$
+Then $1<g_+<\gamma$ and $(g_++\kappa)^2\le4\kappa\gamma$. In billionths the lifted vertex charges are at most $8666611,7238509,1714940$ against $9160404,7472961,2410632$ and $1.187084(403962)<482126$. The lifted sum before faces exceeds $804621532$ trillionths and the face term adds $8152000$ trillionths. With the same integrated error the reciprocal deficit is below $13997.012$. Therefore Section 5.8 yields
+$$
+ \phi_T\le\frac{13997}{13998}
 $$
 for arbitrary rotations and translations.
 
