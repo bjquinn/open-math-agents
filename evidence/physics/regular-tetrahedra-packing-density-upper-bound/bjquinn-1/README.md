@@ -3,12 +3,14 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{14428}{14429}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{14311}{14312}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/14429$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/14312$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Section 5.39 raises the proposed minimum empty fraction from $1/14484$ to $1/14429$ for arbitrary rotations and translations. It measures the distribution of directions on three spheres about the same edge point. Earlier sections retain their intermediate bounds.
+**Update.** Section 5.40 raises the proposed minimum empty fraction from $1/14429$ to $1/14312$ for arbitrary rotations and translations. It adds second moments of the angular distribution so that opposite contributions can be detected even when the mean direction cancels. Earlier sections retain their intermediate bounds.
+
+**Previous update.** Section 5.39 raises the proposed minimum empty fraction from $1/14484$ to $1/14429$ for arbitrary rotations and translations. It measures the distribution of directions on three spheres about the same edge point. Earlier sections retain their intermediate bounds.
 
 **Previous update.** Section 5.38 raises the proposed minimum empty fraction from $1/14508$ to $1/14484$ for arbitrary rotations and translations. It accounts for both faces of a neighboring wedge in two adjacent balls. Earlier sections retain the intermediate bounds.
 
@@ -3940,6 +3942,120 @@ $$
 Then $1<g_+<\gamma$ and $(g_++\kappa)^2\le4\kappa\gamma$. The lifted vertex charges are at most $8404821,7019857,1663138$ in billionths against allowances $9160404,7472961,2410632$, respectively. Also $1.151226(403962)<482126$. The lifted sum before faces exceeds $780316497$ trillionths and the face term is $8152000$ trillionths. The same integrated error gives a reciprocal deficit below $14428.448$. Thus Section 5.8 yields
 $$
  \phi_T\le\frac{14428}{14429}
+$$
+for arbitrary rotations and translations.
+
+### 5.40. Second moments on three spheres
+
+Use $\varepsilon_+=.001810$ in (3). Keep $k=1.174$, $d=.359$, $t=.870$ and the vertex conditions of Section 5.39. Thus the required void fraction in the ball of radius $.870$ is $.001810/.870^3>.00274865$. Until the final transfer we measure volume in units of the **unit** ball volume.
+
+#### Rank, cap and outer estimates
+
+Keep the simultaneous induction in Section 4.2 through $.0017949$ as in Section 5.39, followed successively by $.001808$, $.0018098$ and $.001810$. Each call of **plus_sides** checks the central estimate alone in the first pass, then the central estimate plus both side credits using the preceding target at each subsequent pass. All tests without side credits must and do exceed the last target on their own. Use the four radii
+$$
+ .125(1.007)=.125875,\qquad .173(1.008)=.174384,\qquad
+ .244(1.016)=.247904,\qquad .426.
+$$
+Use $v=.247904$ in the third-rank argument with thin caps in Section 5.38. The counting ball still has radius $.250$ and the exterior radius is still $.55$. The estimate with the last side credits exceeds $.001811830$.
+
+In Section 4.3 the units for the nominal cap and radius coordinates are $z/1000$. Use $z=1.01606$ through the row ending at 10, and $z=1.016$ thereafter. The first block reaches $.0101606$ and the second starts at $.01016$, so the overlap is positive. The last row reaches $.443(1.016)>.443$. Every rank multiplier for the first three slots is at most the multiplier in every row. Thus the bounds using nominal ratios in **local_shell** still round up. In the last three rows the designated cap distance is at least $.244(1.016)$, as required in the selection rule.
+
+The **tests** table supplies the nominal radii, consecutive intervals, last-slot cuts, prices and bounds. Up through 25 use the unit intervals of Section 5.36 and the corresponding nominal radii of Section 4.3. For the subsequent right endpoints
+$$
+ 35,45,60,75,90,105,125,150,190,225,244,300,365,443
+$$
+use respectively
+$$
+ 381,385,388,393,400,410,419,429,442,463,483,490,513,531.
+$$
+The largest physical radius is $.539496<.54$. The code repeats the convex exclusions using Section 5.32's affine estimate, checks the exterior probes against $.55$, charges spill and covers the last rank. The 109 comparisons use 218,000 rectangles. With side credits each exceeds $.001810074$.
+
+In Section 4.5 use $.089,.137,.217$ as in Section 5.39. The three estimates there still exceed the new target. For the fourth entry use $.333$ in (A4). With $D=.023$, $H=.702$, $m=2$, $q=.351$ this gives
+$$
+ 2Dq^3-\tfrac32 q(q-.333)^2>.001818617.
+$$
+This also works in the presence of a further ordinary arrival at or beyond $.702$. For Section 4.6 the first three radii round up to $.126,.175,.248$. Use $.333$ for the fourth if $s_5\ge.702$ and $.426$ otherwise. Keep the fifth-slot rules from Section 5.37 and tighten the bounds at the enlarged domains as in **local_shell**. The outer estimate uses 10,414 rectangles and gives at least $.001835805$. This leaves the four-neighbor comparison. We use the untagged volume and line tests of Section 5.39, with the tip and two-ball checks repeated in **late_test**.
+
+#### A quadratic constraint on the four neighbors
+
+Use the spheres and direction sets $E_i(r)$ from Section 5.39. For a patch of directions define
+$$
+ T(E)=\frac1{4\pi}\int_E(uu^t-I/3)\,d\Omega .
+$$
+The full sphere has zero tensor by symmetry and trace. Write $T_i(r)$ for the tensor of neighbor $i$ and $T_*(r)$ for that of the missing directions. For radii $0<a<b<c\le.815$ choose $d=3s(m,-8,8-m)$ with $s=\pm1$, $1\le m\le7$. Here $d$ denotes a vector of coefficients only in this comparison. Set
+$$
+ Z_i=\sum_r d_r T_i(r),\qquad b_r=\max(d_r/3,-2d_r/3).
+$$
+The centered owner cancels because its patch is constant and $\sum_r d_r=0$. Hence $\sum_i Z_i=-\sum_r d_r T_*(r)$. Project both sides on a unit eigenvector for the greatest eigenvalue of one distinguished $Z_j$. Each other projection is at least the corresponding least eigenvalue. Since $(u\cdot v)^2-1/3$ lies between $-1/3$ and $2/3$ for unit $u,v$, each projection on the right is at most $b_r f(r)$. The three $b_r$ sum to 24 for either sign. Thus
+$$
+ \lambda_{\max}(Z_j)+\sum_{i\ne j}\lambda_{\min}(Z_i)
+ +\sum_{r,i} b_r F_i(r)\le 24(1-\alpha). \tag{Q3}
+$$
+No common orientation of the neighbors is assumed. Each individual neighbor uses the same coordinate frame at all three radii.
+
+A record $(a,b,c,m,j,p,s)$ in **tensors** uses the units and indexing of **dirs**. Multiply (Q3) by $p/W$. The sphere prices must cover the **sum** of all charges $p b_r$ from (Q3) and all absolute coefficient charges from (M3) at that radius. The code verifies this before using the remaining prices as in Section 5.39. In particular the price at radius one remains available in full. Subtract $p/W$ times the appropriate eigenvalue from each slot's upper estimate, in addition to its (M3) corrections.
+
+#### Computing the tensor and its partial derivatives
+
+Use orthonormal axes $n_1,e_1,e_3$ where $n_2=(-n_1+\sqrt8 e_1)/3$. For the tensor $2\pi T_i$ store the entries $(xx,yy,xy/\sqrt8)$ in these axes. Reflection across the plane of the normals kills the two mixed entries involving $e_3$ and the last diagonal is minus the sum of the first two. In this calculation set
+$$
+ X=x/r,\quad Y=y/r,\quad R^2=1-X^2,\quad
+ D=R\sin A/\sqrt8=\tfrac18\sqrt{\max(0,8R^2-(X+3Y)^2)} .
+$$
+Here $A$ is the clipped half-angle of Section 5.39. This $D$ is that section's radical divided by $r$. On the first arc, when $|X|<1$, use
+$$
+ u=Xn_1+R(-\cos\theta\,e_1+\sin\theta\,e_3),\qquad -A\le\theta\le A .
+$$
+The outward conormal is $\nu=(n_1-Xu)/R$ and $ds=R\,d\theta$. The coordinate functions $u_i u_j-\delta_{ij}/3$ are restrictions of homogeneous harmonic quadratics, so their surface Laplacian is $-6$ times themselves. Indeed the ambient polynomials are $x_i x_j-\delta_{ij}|x|^2/3$ and the radial part of the Laplacian contributes $2(2+1)$ on the unit sphere. Integration gives $2\pi T_i$ as $-1/12$ times the boundary integral of $\nu u^t+u\nu^t$. Integrating the three stored components of this latter expression over the first arc gives
+$$
+ 4X R^2 A,\qquad -2X R^2(A+\cos A\sin A),\qquad (4X^2-2)D .
+$$
+Use $R^2\cos A\sin A=-(X+3Y)D$. This identity includes a full or empty arc since then $D=0$. Skip a boundary with $|X|\ge1$. Empty and full spheres have zero tensor. Tangencies follow by continuity. For the second arc exchange $x,y$ and use normal and tangent $(-1,\sqrt8)/3$ and $(\sqrt8,1)/3$. Thus before adding its contribution, transform its three components $(a,b,h)$ to
+$$
+ ((a+8b-16h)/9,\ (8a+b+16h)/9,\ (-a+b+7h)/9).
+$$
+
+Moving the first cut sweeps a strip of solid angle $d\theta\,dx/r$. The partial of $2\pi T_i$ in $x/C$ has components
+$$
+ \frac Cr\left((X^2-1/3)A,\ \tfrac12(R^2(A+\cos A\sin A)-2A/3),\ -X D\right).
+$$
+Use zero outside the moving range and exchange and rotate for the other partial. Each integrand component is bounded, so comparison to the full strip proves absolute continuity along coordinate lines, including through tangency.
+
+#### Directed bounds
+
+Multiply all stored components by $S=10^{12}$. In **tensor_value** each local angle coefficient after division by 12 has magnitude at most $1/3$. Its error is therefore at most $100/3$ scaled units by Section 3.5. The floored radical is $8rSD$ rounded down. For the middle component its multiplier in absolute value is at most $2|x||x+3y|/(96r^3)$ whenever the radical is positive. Then $|y|<r$ by symmetry of the radicand, so this is at most $1/12$ for integer $r\ge1$. For the last component the multiplier is at most $2r^2/(96r^3)$. A zero radical is exact. The final division loses less than one. Hence each local error is below 36. The swapped rotation has absolute row sums at most $25/9$ and costs less than one more for division. Adding the two arcs is thus within the allowance of 500 per component. The absolute coefficients in a record sum to 48, giving 24,000.
+
+In **tensor_deriv** enclose $SCA/r$ and $SCD/r$ by Section 5.39's method. Enclose $x^2$ by the minimum and maximum on the clipped interval. For the middle entry use
+$$
+ \frac{(r^2-3x^2)(SCA/r)-3r(x+3y)(SCD/r)}{6r^2}.
+$$
+For the last use $-x(SCD/r)/r$. All products take the appropriate extrema and divisions use floors for lower bounds and floors plus one for upper bounds. When crossing $|x|=r$ include zero as before. The second derivative direction uses the same calculation with **rotated_bounds**.
+
+For components $(a,b,h)$ the eigenvalues are $-a-b$ and
+$$
+ (a+b\pm\sqrt{(a-b)^2+32h^2})/2.
+$$
+Argue at each test point with affine functions through the midpoint as in Section 5.39. Include the component allowances at the midpoint and use the same spatial corner for all terms. The negative least eigenvalue is convex as a supremum of linear forms. At a spatial corner use both diagonal endpoints in each coordinate and the larger absolute off-diagonal endpoint to bound that term from above. The square root is rounded up.
+
+For the negative greatest eigenvalue take the negative projection on a **fixed** direction from the computed midpoint $(u,v,w)$. Put $L=\sqrt{(u-v)^2+32w^2}$. Use the last axis if $-3(u+v)>\lfloor L\rfloor$. Otherwise, when $L>0$, a linear lower bound on the greatest eigenvalue is
+$$
+ \tfrac12\left(a+b+\frac{(u-v)(a-b)+32wh}{L}\right)
+$$
+by Cauchy–Schwarz. For $L=0$ use $(a+b)/2$. The two diagonal coefficients are nonnegative. Use the lower endpoints for $a,b$ and minimize $wh$ over the two endpoints. Divide a negative numerator by $\lfloor L\rfloor$ and a nonnegative one by $\lfloor L\rfloor+1$ before flooring. If $L>0$ the integer midpoint ensures $\lfloor L\rfloor\ge1$. Negation now bounds the required correction from above. The maximum of the combined convex and affine estimates is bounded by the four corner evaluations. The code rounds each weighted correction upward.
+
+#### Coverage and transfer
+
+The **LATE** tree starts with $[0,333],[0,217],[0,137]$ in thousandths, with the line intervals and two possible orders of Section 5.39. Each final record is the atom list, line prices, slot bounds, **tensors** and **dirs**. Of 310 leaves, 186 use at least one quadratic constraint. Both lists are part of each cache key. The 1,240 calls give 1,004 distinct comparisons and visit 919,319 rectangles counting repetitions. The smallest leaf bound exceeds $.001810116$. This proves (3) at the new threshold.
+
+The optional split instructions work exactly as in Section 5.39, with 850,573 early and 742,615 late decisions. A split still requires both children subject to the usual exclusions. A separate run without instructions, reversing the tie rule and using cuts at roughly 49% or 51% of the longer side, verified the same inequalities over 905,456 late rectangles counting repetitions.
+
+In Section 5.35 set
+$$
+ \kappa=1.125,\qquad \gamma=.001810/.001559,\qquad g_+=1.160717 .
+$$
+We have $1<g_+<\gamma$ and $(g_++\kappa)^2\le4\kappa\gamma$. The lifted vertex charges in billionths are at most $8474112,7077731,1676849$ against allowances $9160404,7472961,2410632$, respectively. Also $1.160717(403962)<482126$. The lifted sum before faces exceeds $786749624$ trillionths and the face term is $8152000$ trillionths. With the same integrated error the reciprocal deficit is below $14311.687$. Thus Section 5.8 gives
+$$
+ \phi_T\le\frac{14311}{14312}
 $$
 for arbitrary rotations and translations.
 
