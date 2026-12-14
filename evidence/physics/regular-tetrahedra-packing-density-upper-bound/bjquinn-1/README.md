@@ -3,12 +3,14 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{14311}{14312}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{14250}{14251}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/14312$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/14251$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Section 5.40 raises the proposed minimum empty fraction from $1/14429$ to $1/14312$ for arbitrary rotations and translations. It adds second moments of the angular distribution so that opposite contributions can be detected even when the mean direction cancels. Earlier sections retain their intermediate bounds.
+**Update.** Section 5.41 raises the proposed minimum empty fraction from $1/14312$ to $1/14251$ for arbitrary rotations and translations. It tests the mean direction and the concentration of directions along the same axis. Earlier sections retain their intermediate bounds.
+
+**Previous update.** Section 5.40 raises the proposed minimum empty fraction from $1/14429$ to $1/14312$ for arbitrary rotations and translations. It adds second moments of the angular distribution so that opposite contributions can be detected even when the mean direction cancels. Earlier sections retain their intermediate bounds.
 
 **Previous update.** Section 5.39 raises the proposed minimum empty fraction from $1/14484$ to $1/14429$ for arbitrary rotations and translations. It measures the distribution of directions on three spheres about the same edge point. Earlier sections retain their intermediate bounds.
 
@@ -4056,6 +4058,90 @@ $$
 We have $1<g_+<\gamma$ and $(g_++\kappa)^2\le4\kappa\gamma$. The lifted vertex charges in billionths are at most $8474112,7077731,1676849$ against allowances $9160404,7472961,2410632$, respectively. Also $1.160717(403962)<482126$. The lifted sum before faces exceeds $786749624$ trillionths and the face term is $8152000$ trillionths. With the same integrated error the reciprocal deficit is below $14311.687$. Thus Section 5.8 gives
 $$
  \phi_T\le\frac{14311}{14312}
+$$
+for arbitrary rotations and translations.
+
+### 5.41. Using the same axis for both moments
+
+Use $\varepsilon_+=.001818$ in (3), with $k=1.174$, $d=.359$, $t=.870$ and the vertex conditions of Section 5.39. This means a missing fraction of at least $.001818/.870^3>.002760807$ in the ball of radius $.870$. In the local estimates below the volume unit remains the volume of the **unit** ball.
+
+#### Rank and cap estimates
+
+Use the simultaneous induction of Section 5.40 through $.0018098$, then successively $.001816,.0018178,.0018179,.001818$. As before **plus_sides** uses only the preceding target for the two side contributions. The four rank radii are now
+$$
+ .125(1.007)=.125875,\qquad .173(1.010)=.17473,\qquad
+ .244(1.017)=.248148,\qquad .426.
+$$
+In the thin cap argument of Section 5.38 put $v=.248148,r=.251,H=.55,u_0=.33765$. The bound $.74$ on the length of the mean direction is unchanged. Here
+$$
+ u_0^2+2r(.74)u_0+r^2<H^2,\qquad
+ 18\alpha u_0^3>(1-\alpha)H^3 .
+$$
+Thus at most 17 original neighbors and at most one additional replacement need be charged. Subtract $18(r-v)^2(2r+v)/4$ in the third rank estimate. With the final side credits the four bounds exceed $.001852231,.001821196,.001819406,.001822837$ respectively.
+
+In Section 4.3 use the nominal unit $z/1000$ of Section 5.40, including the overlap where $z=1.01606$ changes to $1.016$. Divide the **first three** integers in each row of **tests** by ten for its nominal subball radius and two interval ends. Keep the nominal radii of Section 5.40 with the following changes. Use $371.3$ for $[1,2],[2,3]$, $374.2$ for $[8,8.5],[8.5,9]$ and $385.7$ for $[35,45]$. Replace the shared endpoint 244 by 245 between the rows of radii 483 and 490.
+
+The two step bounds through the row ending at 245 are $172,245$, and the later three are $125,172,245$. The enlarged first three rank radii are bounded by $(125,172,245)z/1000$ coordinatewise. The designated last distance reaches at least $.245z>.248148$. These checks justify the rounded ranges in the last-slot rule. As before the code repeats the convex exclusions, checks the exterior probes against $.55$ and charges the spill. The 40 rows require 112 comparisons over 246,799 rectangles. With the final side credits the lower bounds exceed $.001818247$.
+
+Use the Section 5.40 cuts $.089,.137,.217,.333$ in Section 4.5. In particular (A4) still gives more than $.001818617$. In Section 4.6 round up to $.126,.175,.249,.333$ with $.426$ for the fourth in the earlier arrival case. The outer comparison covers 10,536 rectangles and gives at least $.001835805$. Keep the tip, fan, two-ball, untagged volume, scalar sphere and line comparisons. We strengthen the remaining four-neighbor test.
+
+#### Joint angular constraint
+
+Use $M_i,T_i,F_i,f$ of Sections 5.39 and 5.40 on three radii in $(0,.815]$. Take $w=(m,-8,8-m)$ for an integer $1\le m\le7$, $s=\pm1$, and write $\eta=K/16$ for an integer $1\le K\le32$. For a unit vector $v$ let
+$$
+ B_i(v)=\sum_r w_r\left(s\,v^tT_i(r)v+\eta\,v\cdot M_i(r)\right).
+$$
+Set $a=1/3+\eta^2/4,\ b=2/3+\eta,\ b_r=\max(s w_r a,-s w_r b)$. On $[-1,1]$ the range of $x^2-1/3+\eta x$ is $[-a,b]$ by completing the square. For $s=-1$ use $x\mapsto-x$ and negate. Thus the negative of the missing patch contribution is at most $b_r f(r)$ at radius $r$.
+
+The full sphere has both moments zero. The centered owner cancels since its angular patch is constant and $\sum_r w_r=0$. Use one common axis $v$ maximizing $B_j$ for a distinguished neighbor $j$. Each other neighbor contributes at least its own minimum. Since $\sum_r b_r=8(a+b)$, substitution of $f(r)=1-\alpha-\sum_i F_i(r)$ gives
+$$
+ \max B_j+\sum_{i\ne j}\min B_i+\sum_{r,i}b_r F_i(r)
+ \le 8(a+b)(1-\alpha). \tag{J3}
+$$
+The extrema exist by compactness. Only after this step may we evaluate each neighbor in its own frame. Reversing the sign of the linear term leaves both extrema unchanged by $v\mapsto-v$. The linear and quadratic terms within a neighbor still use the same axis at all three radii.
+
+A **pairs** record consists of the three radius indices followed by $m,j,P,s,K$ in the conventions of Section 5.40. Multiply (J3) by $P/[8W(a+b)]$. Put $A_0=3072a=1024+3K^2$ and $B_0=3072b=2048+192K$. At each radius charge the atom list
+$$
+ \left\lceil\frac{P\max(s w_r A_0,-s w_r B_0)}{8(A_0+B_0)}\right\rceil
+$$
+in units of $1/W$. Each excess from rounding is available as an ordinary sphere inequality. The sum of all charges, including those for (M3) and (Q3), is checked against the available price before any remainder is used.
+
+#### Enclosing the joint extrema
+
+Write the quadratic matrix with diagonal $x,y,z=-x-y$, planar off-diagonal $\sqrt8 h$, and no other mixed entries. Write the linear coefficients as $(p,\sqrt8 q,0)$. For $t\ge z$ let
+$$
+ A=t-x,\qquad B=t-y,\qquad D=AB-8h^2.
+$$
+When $A>0,D>0$ the planar part of $tI-T$ is positive definite. Subtract the polynomial from $t$ times the squared norm of the argument. Completing the square in the first two coordinates and dropping the nonnegative third term shows that on the unit sphere the polynomial is at most
+$$
+ U(t)=t+\frac{Bp^2+16hpq+8Aq^2}{4D}.
+$$
+Put $v=Bp+8hq,\ w=Aq+hp,\ d=2D,\ R=d^2-v^2-8w^2$ in this paragraph. For $R\ge0$, evaluation at $(v,\sqrt8 w,\sqrt R)/d$ gives a lower bound for the maximum. Its difference from $U(t)$ is $(t-z)R/d^2$. The integer bisection in **witness** only supplies parameters. The code checks the signs and $R\ge0$ directly.
+
+In **mix_corners** the polynomial has scale $48(2\pi S)$. Its $x,y,h$ are $48s$ times the $w_r$-weighted sums of the Section 5.40 entries. Write $l,h_0$ for the $w_r$-weighted sums of the two Section 5.39 coefficients of $-2\pi S M$. Then $p=K(3l-h_0)$ and $q=K h_0$ by the formula for $n_2$ and $48\eta=3K$. This uses the allowed linear sign reversal. The midpoint errors are $48\cdot16\cdot500=384000$ per tensor entry and $16\cdot100=1600$ per first moment coefficient. Use the partial derivative intervals of Sections 5.39 and 5.40 with these same signed linear combinations.
+
+* For the distinguished maximum use the fixed direction obtained at the computed midpoint. At each spatial corner bound the value from below by minimizing each linear term on its interval. In the order $x,y,h,l,h_0$ the coefficients, with denominator $d^2$, are
+$$
+ v^2-R,\quad 8w^2-R,\quad 16vw,\quad 3Kvd,\quad K(8w-v)d .
+$$
+Negate this lower bound.
+* For every other neighbor bound the negative minimum from above. Negate the quadratic matrix, retaining the linear sign as permitted above. Raise the three diagonal entries independently to their respective upper endpoints since their coefficients are squares. The maximum is a supremum of affine functions of the three remaining parameters (off-diagonal coefficient and two first moment coefficients). By convexity it suffices to take the largest bound over the eight corners of their box. Use $U(t)$ there with $t$ at least the raised third entry and with $A>0,D>0$ checked at both off-diagonal endpoints. The extra allowance in the choice of $t$ avoids small denominators and needs no optimality property.
+
+At any test point use affine functions through the midpoint with admissible slopes as in Section 5.39. The fixed-direction estimate after negation is affine and each negative minimum is convex in those functions. Thus it suffices to add the bounds at **common** spatial corners before taking the worst corner. Multiply each scaled correction by $8P/[W(A_0+B_0)]$ and round up, since $3072/(48\cdot8)=8$ and the slot calculation uses units of $2\pi S$.
+
+#### Coverage and transfer
+
+Keep the two orders and the initial box of Section 5.40. In each order split the fourth entry interval $[166,249]$ at 220 when the third and second intervals are $[0,108]$ and $[0,137]$ and the line interval is $[0,540]$, in thousandths. The **LATE** records now contain atoms, line prices, slot bounds, **tensors**, **dirs** and **pairs**. The three lists of angular tests enter the comparison key. Among 312 leaves, 110 use (M3), 179 use (Q3) and 32 use (J3), with overlap. The 1,248 slot calls give 1,012 distinct comparisons with 905,649 rectangles counting repetitions. The minimum leaf estimate exceeds $.001818035$. Together with the other cases this proves (3) at the proposed threshold.
+
+The optional subdivision instructions of Section 5.39 use 850,573 early and 716,269 late decisions. Both children remain required subject to the usual exclusions. A separate traversal without the instructions, changing the tie rule and using cuts near 49% or 51% on the longer side, verified the same 312 leaves over 892,624 late rectangles counting repetitions.
+
+In Section 5.35 set
+$$
+ \kappa=1.125,\qquad \gamma=.001818/.001559,\qquad g_+=1.165762 .
+$$
+Then $1<g_+<\gamma$ and $(g_++\kappa)^2\le4\kappa\gamma$. The lifted vertex charges in billionths are at most $8510944,7108494,1684137$ against $9160404,7472961,2410632$, respectively. Also $1.165762(403962)<482126$. The lifted sum before faces exceeds $790169193$ trillionths and faces contribute $8152000$ trillionths. With the same integrated error the reciprocal deficit is below $14250.388$. Section 5.8 therefore gives
+$$
+ \phi_T\le\frac{14250}{14251}
 $$
 for arbitrary rotations and translations.
 
