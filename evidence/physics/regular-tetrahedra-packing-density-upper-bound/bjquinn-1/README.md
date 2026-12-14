@@ -3,12 +3,14 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{14595}{14596}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{14507}{14508}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/14596$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/14508$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Section 5.36 raises the proposed minimum empty fraction from $1/14670$ to $1/14596$ with all orientations allowed. It separates ranges for two neighboring edge lines and uses a thin spherical cap to bound the volume a newly arriving particle can fill. Earlier tables record intermediate bounds.
+**Update.** Section 5.37 raises the proposed minimum empty fraction from $1/14596$ to $1/14508$ for all rotations and translations. It tracks the same three neighbors inside a smaller concentric ball. Earlier tables record intermediate bounds.
+
+**Previous update.** Section 5.36 raises the proposed minimum empty fraction from $1/14670$ to $1/14596$ with all orientations allowed. It separates ranges for two neighboring edge lines and uses a thin spherical cap to bound the volume a newly arriving particle can fill. Earlier tables record intermediate bounds.
 
 **Previous update.** Section 5.35 increases the proposed minimum empty fraction from $1/14675$ to $1/14670$ for arbitrary rotations and translations. It uses the position of a short measurement on an edge and combines two estimates for the cost of overlapping measurements. Earlier numerical tables are intermediate results.
 
@@ -3629,6 +3631,78 @@ $$
  \phi_T \le \frac{14595}{14596}
 $$
 for arbitrary orientations and translations.
+
+### 5.37. Using the positions of the same neighbors in two concentric balls
+
+This section replaces the final estimates of Section 5.36. It raises the right side of (3) to $\varepsilon_+=.001785$, in units of the **unit** ball. Thus at least $.001785/.870^3>.002710$ of the ball of radius $.870$ is empty under the same vertex conditions. Keep $k=1.174$, $d=.359$, $t=.870$.
+
+Use the first six passes of Section 5.36 and replace the target of its last pass by $.001785$. The third-rank central estimate with both sides still gives more than $.001785330$. We check the first, second and fourth central estimates, the 109 ordered cap tests and the outer comparison with this raised target. The cap and outer weights have not changed.
+
+#### Entry bounds when the other pieces are tips
+
+In Section 4.5 use the ordered entry distances $s_i$ of the four ordinary neighbors. Use the new upper bounds
+$$
+ .089,\quad .137,\quad .217,\quad .332.
+$$
+For the first three, the right side of (B) at the corresponding threshold exceeds $.001786376$, $.001793684$, $.001799589$, respectively. For the fourth, use (A4) with $D=.023$, $H=.702$, $m=2$, $t_0=.351$ and $s=.332$. This gives more than $.001799136$. Thus all four strict upper bounds hold under the small-void assumption. The fourth test also applies when another ordinary piece first appears at distance at least $.702$. Thus the **LATE** tree now starts with $[0,332],[0,217],[0,137]$ in thousandths for entries four, three and two. Use the same line intervals and two possible orders for the first pair as in Section 5.36.
+
+In Section 4.6 keep $.126,.175,.248$ and allow $.332$ for entry four in the case $s_5\ge.702$. Keep the fourth-entry bound $.426$ for $s_5<.702$ and the adjustments of Section 5.32 for the last slot. The outer comparison now uses 9,185 rectangles and gives at least $.001795805$.
+
+#### Reusing the entry distances at radius $R=.268$
+
+Consider only a leaf whose fourth entry has lower bound at least $R$, whose earlier two lines have upper bound at most $.190$ and whose third line has lower bound at least $.190$. In this paragraph suppose also $s_3\le S$ with $3S^2<R^2$. The open ball of radius $R$ contains the owner and the first three neighbors. The fourth neighbor and the tips have zero volume there.
+
+The first two edge lines are inside that ball. If the third is outside or tangent, replace that wedge there by its first cap. We verify that its entry remains $s_3$ and the other pieces can be kept. In the notation of Section 1.2 its thresholds are $-a,b$, with $0\le a\le S$ and $b\ge-a$. If $b\le S$, then $|3b-a|\le4S$ and the line distance squared is
+$$
+ a^2+(3b-a)^2/8\le3S^2<R^2,
+$$
+a contradiction. Thus $b>S\ge a$, so the first face foot belongs to the wedge and $a=s_3$. On the first face disk in the open ball the second inequality holds strictly. Indeed it holds at the foot and equality anywhere on the disk would put the line inside the open ball.
+
+Each other piece has an interior point of norm less than $\min(b,R)$ because its entry is at most $S$. Such a point satisfies the second inequality strictly. If it were inside the first cap it would already be inside the wedge, which is impossible. If the piece had any interior point inside the open first cap, a segment of interior points in the open ball would cross the first face disk and then meet the wedge interior. This is also impossible. The enlargement therefore preserves disjoint interiors and can only reduce the void.
+
+Rescale by $1/R$ and use Section 3.3 with the third arrival designated farthest, using assigned line distance one for a cap. Label the neighbors in entry order in the smaller ball. If the earlier of the first pair has the nearer line use $k=0$ in **verify**, otherwise use $k=1$. This is exactly the index of the earlier arrival in the larger ball's pair sorted by line distance. Either choice in a tie must use the same labels throughout. The interval checks and weak inequalities are valid at their endpoints.
+
+The table **INNER** gives eleven conditional four-piece bounds. In the next table entry intervals are in thousandths of the original radius, $D$ is a fraction of the smaller ball and the final column counts leaves of **LATE** using the row.
+
+| Order | Third entry | Second entry | $D$ | Uses |
+|---:|---:|---:|---:|---:|
+| 0 | 81–99 | 0–18 | .0233 | 2 |
+| 1 | 81–99 | 0–18 | .0233 | 2 |
+| 0 | 81–108 | 13–27 | .0243 | 6 |
+| 0 | 81–108 | 27–81 | .0249 | 4 |
+| 0 | 81–108 | 54–81 | .0276 | 2 |
+| 1 | 81–108 | 54–81 | .0259 | 4 |
+| 1 | 81–108 | 41–81 | .0236 | 9 |
+| 1 | 81–98 | 9–27 | .0232 | 4 |
+| 0 | 81–98 | 9–27 | .0245 | 3 |
+| 0 | 81–98 | 27–54 | .0262 | 2 |
+| 1 | 81–98 | 27–54 | .0232 | 4 |
+
+For each row **inner_bounds** checks that the scaled and outward-rounded entry intervals cover the indicated ranges. Both earlier entries divided by $R$ are at most $.306$ and the third is at most $.427$. Thus the usual cuts $.306,.423,.427$ lose nothing. We do not infer stronger entry bounds from $D$. The line interval starts at or below $.190/R$ in scaled units and continues to one. Its consecutive closed subintervals are checked without gaps, with the entry intervals held fixed. **verify** uses the original four-piece procedure with $j=2$ in zero-based indexing and the row's order. The caller checks that the actual lower bound exceeds $D$ on each subinterval. These 95 subintervals require 94,503 rectangles.
+
+#### Payment for the smaller ball
+
+A leaf with a nonnegative table index may use just that one row, after checking its order and the inclusion of its entire relevant domain. In the notation of the tree, if $[l,h],[u,v],[w,b]$ are the three entry intervals for ranks four, three and two, then the upper end for rank two can be reduced to $\min(b,v,h)$ by ordering. We check $l\ge268$, $h_2\le190\le g_3$ in thousandths, and both entry ranges against the row. Other leaves use the old comparison alone.
+
+Only volume terms at radius $R$ are changed, with total weight $p$ (the sum of weights at code $-2680$ divided by $W$). For a lower entry bound $z\ge R$, **bonus_value** already gives $.023R^3$ on these terms. The single-ball choice attains it. All other choices have $mt_0\le R$, so $m t_0^3\le R^3$ and the cap cost is nonnegative. The code uses $z$ at least the leaf lower entry bound. Replacing the existing allowance by $D R^3$ adds exactly
+$$
+ p(D-.023)R^3
+$$
+to the lower bound in unit-ball terms. A rounded-down allowance in an individual rectangle stays conservative. All other terms and the compensation for tips remain as before.
+
+For the new **LATE** tree 42 of 300 leaves use these conditional tests. The 300 leaves require 1,954,752 rectangles. The minimum lower bound is at least $.001785098$. This proves the new local estimate together with the remaining comparisons above.
+
+#### Passing to the whole packing
+
+In Section 5.35 retain $\kappa=1.125$ and $E_*=\kappa K/.160$. Use
+$$
+ \gamma=.001785/.001559,\qquad g_+=1.144876 .
+$$
+Then $1<g_+<\gamma$ and $(g_++\kappa)^2\le4\kappa\gamma$. The lifted vertex costs are at most $8358461,6981137,1653964$ in billionths, against respective lower allowances $9160404,7472961,2410632$. Also $1.144876(403962)<482126$. With the same face payments and integrated error, the lifted sum before faces is at least $776012381$ trillionths, and faces contribute $8152000$ trillionths. The final reciprocal deficit is less than $14507.637$. Applying Section 5.8 gives
+$$
+ \phi_T\le\frac{14507}{14508}
+$$
+for arbitrary rotations and translations.
 
 ## 6. Reproduction and rounding
 
