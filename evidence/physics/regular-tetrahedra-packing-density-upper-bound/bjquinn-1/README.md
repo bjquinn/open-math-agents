@@ -3,12 +3,14 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{13710}{13711}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{13189}{13190}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/13711$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/13190$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Section 5.46 raises the proposed minimum empty fraction from $1/13825$ to $1/13711$ for arbitrary rotations and translations. We use separate weights for the direction and spread of each patch across several spheres. A smaller sphere in the integrated estimate lets us retain more of the local gain.
+**Update.** Section 5.47 raises the proposed minimum empty fraction from $1/13711$ to $1/13190$ for arbitrary rotations and translations. The calculation now gives a contribution from every face. It uses all three corners of each match and separates their contributions from earlier payments for failed matches.
+
+**Previous update.** Section 5.46 raises the proposed minimum empty fraction from $1/13825$ to $1/13711$ for arbitrary rotations and translations. We use separate weights for the direction and spread of each patch across several spheres. A smaller sphere in the integrated estimate lets us retain more of the local gain.
 
 **Previous update.** Section 5.45 raises the proposed minimum empty fraction from $1/13998$ to $1/13825$ for arbitrary rotations and translations. Neighbors near the center already occupy part of the outer sphere, which leaves less area available to later arrivals. A shared allowance near each vertex carries the improvement to the global bound. Earlier sections retain their intermediate estimates.
 
@@ -4523,6 +4525,103 @@ $$
  \phi_T\le\frac{13710}{13711}
 $$
 for arbitrary rotations and translations.
+
+### 5.47. A contribution from every face
+
+Use the local theorem, multiplier $g_+=1.212278$ and final transfer of Section 5.46. We now retain part of the deletion estimate on a **successful** face as well. A match in just one direction suffices. This removes the need for a lower bound on the number of failures in the final sum. We keep the earlier walk checks for comparison.
+
+#### Three intervals of levels
+
+Use the actual nested main intervals from Sections 5.29 and 5.30. For a lower bound on surviving length at a fixed level, we may start with a shorter interval and subtract an upper bound on the length deleted from it. Only the actual sets have to be nested in the layer sum. Use $r=j/D_*$, $D_*=50000000$, $\sigma=500/587$. Write $p$ for the test center obtained by shifting a vertex through $Dr$ towards the centroid, $D=359/1174$. The following rows give the levels (left endpoint excluded), the sphere sum, the trim $M$ for the edge test in units of $r$, and the outer volume coefficient. All three inner coefficients equal $.181$.
+
+| Levels | Test | $M$ | $\lambda$ | $q$ | $U$ | $l$ | $h$ | Boxes |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 2801192 to 3205000 | Section 5.26 | 2 | 2.985 | .225 | 1.411 | .049 | .060 | 32384 |
+| 3205000 to 3633000 | Section 5.29 | 1.90 | 2.6671 | .300 | 1.254 | .056 | .067 | 61122 |
+| 3633000 to 4050000 | Section 5.30 | 1.85 | 2.9716 | .280 | 1.098 | .064 | .075 | 68978 |
+
+For the lower estimate use trim $\max(2.10\rho, Mr)$ in the first two rows and $\max(2.28\rho, Mr)$ in the last. From 3150001 through 3205000 this uses the earlier interval inside that of Section 5.29. From 3601534 through 3633000 it uses the previous interval inside that of Section 5.30. Elsewhere there is no change. In **longer** remove the gross increase up to 3205000 and start the price difference above that index. In **final_extension** start both changes above 3633000. The same envelope $(2.985,.181)$ on these levels suffices for the pointwise volume comparison of Section 5.26. The changes add over 129924 and 53789 trillionths respectively after the multiplier.
+
+The failed-face payments of **more_faces** on $(.063,.066]$ must therefore work with either of the first two rows. The program rechecks each affected entry on that entire band with **late_face** as well as **late_two**. The other changed levels are beyond $.072$. All failed-face alternatives still give at least $10198280/10^{12}$ each, with the three lower bounds in trillionths 10367039, 15862050 and 10198286.
+
+#### What a match saves
+
+Use the success test of Sections 5.20 and 5.23 with inset $.079$, angle at most $.000020$ and maximum height $.000021$. Choose a witnessing face $G$ for a successful face $F$. For each of the three shifted vertices of $F$ consider just the contribution of the body with face $G$. In units of $r$, let $w$ be its edge length in the unit ball about $p$ after trimming $M$ at both ends. With sphere sum $J$ and occupied volume fractions $V,V_s$ about $p$, put
+$$
+ R=\max(0,J-\lambda V-.181 V_s-w/2).
+$$
+This is available in addition to the bound for $w/2$. Indeed the tested inequality for this individual body includes only nonnegative extra allowances on the left. Its full remainder dominates both zero and the expression inside the maximum. Thus we can subtract $2rR$ from the upper bound for deleted length at this vertex. We will show that the three values of $R$ sum to at least the stated $q$.
+
+Use the reflection $B$ of Section 5.10 to bring $G$ into the plane of $F$. It maps the inward normal of $G$ to the inward normal of $F$. On $F$ and at the shifted vertices, $B$ differs from reflection in $F$ by less than $.00005$. At the face centroid this follows from the height bound divided by $\cos(.000021/2)$. The linear parts differ in norm by at most $.000021$ by the two-reflection formula, and the points used are within $.61$ of the centroid. In particular the error is below $.001r$.
+
+Put $a_0=1/\sqrt{12}$. By the support estimate of Section 5.10 the slide vector from the centroid of $B(G)$ to that of $F$ has projection on each outward side normal of $B(G)$ at most
+$$
+ T=a_0+10^{-8}-(a_0-.079)(\cos\gamma+\sqrt3\sin\gamma)
+ \le .07900001-.33\gamma.
+$$
+Here $0\le\gamma<.236$ by Section 5.23. The last inequality follows from $\cos\gamma\ge1-\gamma^2/2$, $\sin\gamma\ge\gamma-\gamma^3/6$ and $(.288675-.079)(1.732(1-.236^2/6)-.236/2)>.33$. The slide length is at most $2T$.
+
+#### No repeated use
+
+The center of the partner tetrahedron is within $.16$ of the reflection of the first tetrahedron's center across $F$. Indeed the face centroids are within $.159$ by Section 5.23 and the unit normals differ after reversal by at most $.000021$. For distinct faces the two reflected centers are $2/3$ apart, by the inradius $\sqrt6/12$ and the normal inner product $-1/3$. Thus different successes use distinct ordered body pairs, and the three vertices give separate tests.
+
+It remains to separate the saving from that made for failures. At these levels the only possible repeated term is from **more_faces**, since the other failed-face deletion savings end by $.054$. The volume payments use a separate remainder. To repeat a term there would have to be a point $x$ over a failed face of the partner, with projected depth at least $.079$, height at most $.000012$, and a vertex $v$ of $F$ within $(1+D).025<.03265$ of $x$. Indeed the first obstruction involved in these rows has scale at most $.025$ and uses this same true vertex at the later levels.
+
+If the failed face differs from $G$, the distance of $x$ from the plane of $G$ is at least $.9428(.079)-.000012$, whereas $v$ is within $.00005$ of that plane. If it is $G$, consider the two signed inward side distances in $B(G)$ at the corner corresponding to $v$. Their sum has unit gradient along the inward bisector, which is also the outward normal of the opposite side. At $v$ the sum is at most
+$$
+ T+(1-\cos\gamma)/\sqrt3\le .07900001-.33\gamma+.289\gamma^2\le .07900001.
+$$
+At the projection of $B(x)$ it is at least $.158$. These points are at distance at most $.03265+.00005$ by reflection and projection. This is impossible. This argument includes the case when $G$ fails the reverse test.
+
+#### Coordinates for the three corners
+
+In the plane use at each corner of $B(G)$ the inward bisector as first coordinate. Choose the second coordinate consistently so that the common spin contributes nonnegatively there. Use lengths in units of $r$. Put
+$$
+ d=359/3522,\quad b=\sqrt8\,d,\quad K=1/(\sqrt3 r)-b,\quad
+ y=K\sin\gamma,\qquad x_0=b+\frac{y^2}{K(1+\cos\gamma)}.
+$$
+The shift has normal component $dr$ and in-plane component $br$ toward the centroid of $F$. The radius from that centroid after the planar shift is therefore $Kr$ and $x_0=1/(\sqrt3 r)-K\cos\gamma$. Let $(u,v)$ be the components of the slide divided by $r$ in the frame with largest first component. The other two pairs $(u_i,v_i)$ result from rotations by $\pm120^\circ$. We have
+$$
+ 0\le u,\quad |v|\le\sqrt3 u,\quad
+ u\le U-.587y,\qquad
+ \sqrt{u^2+v^2}\le2(U-.587y).
+$$
+Indeed $u\le T/r$, $.07900001/r\le U$ and $yr\le .562\gamma$ since $r>.056$ and $b>.2883$. Also $0\le y<3$, $u,|v|<3$. For each row,
+$$
+ l\le 1/[K(1+\cos\gamma)]\le h.
+$$
+For the lower bound use the lower radius endpoints $.056,.0641,.07266$, respectively, and $1+\cos\gamma\le2$. For the upper bound use $.0641,.07266,.081$ and $1+\cos\gamma\ge 2-.236^2/2$. The endpoints follow with $.577350<1/\sqrt3<.577351$ and $.2883<b<.2884$.
+
+In each frame let $(X,Y)$ be the projection of $B(p)$ relative to the corresponding corner. By the reflection estimate these differ from $(x_0+u_i,y+v_i)$ by at most $.001$ each. The height $A$ outside the base plane lies in $[.1009,.1030]$. The distance to the corresponding corner before scaling is bounded above by
+$$
+ .158001+.236/\sqrt3+.306(.081)+.00005<.322 .
+$$
+Thus the opposite plane is beyond even the largest sphere since $.816-.322>2.40(.081)$. The edge from the corner to the apex cannot contribute because its depth after trimming is at least $.816M>1$ in scaled units.
+
+Order the remaining two sides so the nearer signed inward distance comes first. Their planar inward distances and coordinates along the rays from the corner are
+$$
+ m_\mp=X/2\mp\sqrt3 |Y|/2,\qquad
+ z_\pm=\sqrt3 X/2\pm |Y|/2.
+$$
+Pair $m_-$ with $z_+$ and $m_+$ with $z_-$. The three inward plane margins for the sphere and volume tests are $-A$ and $A/3+\sqrt{8/9}\,m_\mp$. For each side put $t=\sqrt{\max(0,1-A^2-m^2)}$. The edge contributes at most $\max(0,\min(2t,z+t-M))$ by intersecting the chord with the trimmed ray.
+
+#### Directed rounding and sum
+
+**partners** starts with $[0,3]^2\times[-3,3]$ for $(y,u,v)$ and discards boxes only by the slide restrictions above using $1.733>\sqrt3$. It bisects along a longest coordinate whenever the sum of the three lower bounds falls short. All comparisons use integers. The counts include split boxes after the slide exclusions.
+
+In units of $1/C=10^{-8}$, the common coordinate bounds already include the reflection error. The extra 10 units absorb the rotations of $(u,v)$ and the rounding of halves, since $|u|,|v|\le3$ and $.86602540<\sqrt3/2<.86602541$. Take the interval of absolute values for the second coordinate. The bounds for $m$ use $1.73205080<\sqrt3<1.73205081$ with two more units outward. Use the upper $X$ for $z$ with five extra units, sufficient since $|X|<5.1$ throughout the starting box and $\sqrt3/2-.86602540<4\cdot10^{-9}$. The chord uses the lower $A$, the least possible absolute $m$, and the integer square root plus one. For the two side margins the extra eight units cover the divisions and factor $.94280904$ since $|m|<10$ and $0<\sqrt{8/9}-.94280904<2\cdot10^{-9}$. Round these margins further out to multiples of one plus the floor of the longest box width in integer units divided by eight, for reuse of identical evaluations.
+
+Use **occupied** on lower margins. Sort the upper margins for **volume_cost** with the extra ball subtraction of Section 5.26. A second valid upper bound raises the last two sorted margins to at least zero, by inclusion, so we take the smaller of the two bounds. These calls always have a strictly negative smallest margin. With sphere coefficients in ten-thousandths and fractions in units of $1/W$, $W=10^7$, the half-length charge in those same units is $500$ times the integer upper length since $C=10W$. Truncate the resulting lower bound at zero separately for each vertex.
+
+For $P(j)=j^4-[j(j-1)/2]^2$, the contribution of a successful face after the multiplier is at least
+$$
+ 2g_+\sigma^3 D_*^{-4}
+ \sum_{(a,b]} q\,[P(b)-P(a)] > 10257864/10^{12},
+$$
+where the sum runs over the three rows. This follows by multiplying $2r q$ by each successive cubic weight increment, as in Section 5.27, and using Section 5.28 for the multiplier on deletion savings. We may now retain $10198280/10^{12}$ on **each of the four faces**, using the older payment on a failure and the new one on a success. Consequently use $40793120/10^{12}$ in place of $8152000/10^{12}$ in the final transfer of Section 5.46. The reciprocal deficit is less than $13189.180$. Section 5.8 gives
+$$
+ \phi_T\le \frac{13189}{13190}.
+$$
 
 ## 6. Reproduction and rounding
 
