@@ -3,12 +3,14 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{14212}{14213}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{14122}{14123}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/14213$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/14123$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Section 5.42 raises the proposed minimum empty fraction from $1/14251$ to $1/14213$ for arbitrary rotations and translations. It measures directions covered at either of two radii by one neighbor and directions covered at both radii by the others. Earlier sections retain their intermediate bounds.
+**Update.** Section 5.43 raises the proposed minimum empty fraction from $1/14213$ to $1/14123$ for arbitrary rotations and translations. It uses the fact that each neighbor has a fixed orientation as we vary the radius of a sphere through four distances. Earlier sections retain their intermediate bounds.
+
+**Previous update.** Section 5.42 raises the proposed minimum empty fraction from $1/14251$ to $1/14213$ for arbitrary rotations and translations. It measures directions covered at either of two radii by one neighbor and directions covered at both radii by the others. Earlier sections retain their intermediate bounds.
 
 **Previous update.** Section 5.41 raises the proposed minimum empty fraction from $1/14312$ to $1/14251$ for arbitrary rotations and translations. It tests the mean direction and the concentration of directions along the same axis. Earlier sections retain their intermediate bounds.
 
@@ -4241,6 +4243,79 @@ $$
 Then $1<g_+<\gamma$ and $(g_++\kappa)^2\le4\kappa\gamma$. Lifted vertex charges in billionths are at most $8533701,7127500,1688640$ against $9160404,7472961,2410632$, and $1.168879(403962)<482126$. The lifted sum before faces exceeds $792281938$ trillionths and faces contribute $8152000$ trillionths. The same integrated error gives a reciprocal deficit below $14212.777$. By Section 5.8,
 $$
  \phi_T\le\frac{14212}{14213}
+$$
+for arbitrary rotations and translations.
+
+### 5.43. Comparing four radii on one axis
+
+Take $\varepsilon_+=.001835$ in (3). Keep $k=1.174$, $d=.359$, $t=.870$ and the vertex conditions of Section 5.39. The corresponding void fraction in the ball of radius $.870$ is at least $.001835/.870^3>.002786623$. Until the transfer we measure volumes in units of the volume of the **unit** ball.
+
+#### Rank estimates and ordered caps
+
+Continue the simultaneous induction in Section 5.42 through $.00182295$, then use $.001834$, $.00183499$ and $.001835$. In **plus_sides** the two side balls add $2\varepsilon_{\rm old}a^3$ to the central estimate for radius $r$, where $a=(.815-r)/1.685$ and $\varepsilon_{\rm old}$ is the preceding target. The new four rank radii are
+$$
+ .125875,\qquad .1717,\qquad .2489,\qquad .428.
+$$
+At ranks one and four take $r$ equal to the listed radius and use $\delta_i r^3$ in the center. At ranks two and three apply the thin cap count of Section 5.38 with $(v,r,u_0,n_0)$ respectively equal to
+$$
+ (.1717,.181,.402,11),\qquad (.2489,.2518,.3369,18).
+$$
+Indeed $H=.55$ and the mean direction estimate $.74$ of Section 5.41 give
+$$
+ u_0^2+2r(.74)u_0+r^2<H^2,\qquad n_0\alpha u_0^3>(1-\alpha)H^3 .
+$$
+Thus at most $n_0-1$ original neighbors enter the radius $r$, and at most one more can enter after replacement. If rank $i$ is at least $v$, at most $i-1$ neighbors are closer than $v$. Keep them with the owner and subtract the maximum cap cost of the remaining arrivals. The central estimate is at least
+$$
+ \delta_i r^3-n_0(r-v)^2(2r+v)/4 .
+$$
+With the last side credits the four estimates exceed, respectively,
+$$
+ .001854569149,\quad .001871195298,\quad .001835490188,\quad .001847726103 .
+$$
+
+Keep the 40 nominal intervals and subball radii of Section 5.42, with multiplier $1.01606$ through the interval ending at 10 and $1.016$ thereafter. Use nominal steps $169,245$ through the row ending at 245, and $125,169,245$ thereafter. The smallest multiplier suffices since $.169(1.016)=.171704$ and $.245(1.016)=.24892$. On the last three rows the designated distance is at least $.24892$. For the last slot in **tests**, split the interval $[329,411]$ at 370 in the nominal rows $[0,1],[1,2]$, $[326,489]$ at 407 in the rows $[8,8.5],[8.5,9],[9,10]$, and $[318,636]$ at 477 in the row $[35,45]$. The last-slot coordinates are in thousandths of the subball radius. Recheck all prices, exterior radii, spill costs and inner comparisons. The 118 comparisons use 295,400 rectangles. With the side credits all exceed $.001835180$. The outer estimate in Section 4.6 uses $.126,.175,.249,.334$ with $.428$ replacing $.334$ if $s_5<.702$. Its 10,913 rectangles give at least $.001835805$.
+
+#### Entry distances
+
+In Section 4.5 use $.090,.137,.218,.334$. In the first three tests use the variant of (B) from Section 5.38 with steps $.098,.150,.227$. The estimates exceed $.001877614288,.001880916938,.001852753104$. For the fourth entry put
+$$
+ D=.023,\qquad s=.334,\qquad q=s/(1-2D)=167/477,\qquad e=q-s .
+$$
+Here $2q<.702$, so any further arrival at or beyond $.702$ is excluded from the smaller ball. As in Section 5.42, in (A4) keep both cap corrections for axial component $c\le1/2$, since $e<2q/3$. For $c\ge1/2$ the first ball alone suffices since $D((4q/3)^3-2q^3)>e^3/2$. This gives
+$$
+ 2Dq^3-\tfrac32 q e^2+e^3/2>.001839903503 .
+$$
+Keep the tip, line and fan tests and volume estimates of Section 5.42. The $.217$ in **two_counts** bounds the cap height divided by the ball radius, since $2(.108170)<.217$. It is independent of the new third entry limit.
+
+#### Four signed second moments
+
+A neighbor may be rotated arbitrarily, but its orientation is fixed as the radius changes. We can use this fact at four distances while keeping the error budget of Section 5.40.
+
+Use $E_i(r),F_i(r),T_i(r)$ as in Sections 5.39 and 5.40. Thus $F_i$ is the fraction of the sphere in the patch and $T_i$ is the integral of $uu^t-I/3$ on that patch with measure $d\Omega/(4\pi)$. Let $f(r)=1-\alpha-\sum_i F_i(r)$ denote the fraction missing and $T_*(r)$ its tensor. Choose four distinct increasing radii in $(0,.815]$. At those radii take nonzero signed integers $d_r$ with $\sum_r d_r=0$ and $\sum_r|d_r|\le16$. Define
+$$
+ Z_i=3\sum_r d_r T_i(r),\qquad b_r=\max(d_r,-2d_r),\qquad
+ B_*=\sum_r b_r=\tfrac32\sum_r|d_r|\le24 .
+$$
+The equality follows from $2b_r=3|d_r|-d_r$. Fix one neighbor $j$. In the physical frame the owner's constant patch cancels, so $\sum_i Z_i=-3\sum_r d_r T_*(r)$. Project onto a unit eigenvector of $Z_j$ with greatest eigenvalue. The other projected quadratic forms are at least their respective least eigenvalues. Since $-1/3\le (u\cdot v)^2-1/3\le2/3$ for unit vectors $u,v$, the projected right side is at most $\sum_r b_r f(r)$. Consequently
+$$
+ \lambda_{\max}(Z_j)+\sum_{i\ne j}\lambda_{\min}(Z_i)
+ +\sum_{r,i} b_r F_i(r)\le B_*(1-\alpha). \tag{Q4}
+$$
+Each neighbor's eigenvalues can be computed in its own frame. The axis used in the projection argument is common to all four radii and all neighbors for this record. Different records can use different axes.
+
+A three-field **tensors** record contains $j,p$ and the four pairs of radius index and coefficient. Indices are in ten-thousandths and $p>0$. Multiply (Q4) by $p/W$. Charge $p b_r$ at each radius, adding all charges from all records before checking the atom prices. With these prices the area term and the constant on the right are already accounted for as in (Q3). Subtract the eigenvalue term times $p/W$ in each slot. In **tensor_corners** the sum of absolute coefficients, including the factor 3, is at most 48. Thus the Section 5.40 component error of 500 gives at most 24,000 scaled units at the center. Taking the lower and upper derivative bounds in sign order for each term gives the same affine bounds. The supporting functional for the distinguished slot and convex corner majorants for the other slots in Section 5.40 now apply unchanged.
+
+Use both orders of Section 5.42 and the initial intervals $[0,334],[0,218],[0,137]$ in thousandths for the fourth, third and second entries, respectively. The 312 leaves use 403 records of type (Q4) across 249 leaves. In all, 250 leaves use second moments and 12 use first moments. No mixed or union records are required. Of the 1,248 slot calls, 1,011 are distinct and 237 reuse identical comparisons. The run visits 929,937 rectangles with repetitions and all leaf bounds exceed $.001835138$. Together with the preceding cases this proves (3) at the new target.
+
+#### Transfer
+
+In Sections 5.35 and 5.28 take
+$$
+ \kappa=1.125,\qquad \gamma=.001835/.001559,\qquad g_+=1.176448 .
+$$
+Then $1<g_+<\gamma$ and $(g_++\kappa)^2\le4\kappa\gamma$. The lifted vertex charges in billionths are at most $8588960,7173654,1699575$ against $9160404,7472961,2410632$, and $1.176448(403962)<482126$. The lifted sum before faces exceeds $797412308$ trillionths and faces contribute $8152000$ trillionths. With the unchanged integrated error the reciprocal deficit is below $14122.267$. Thus by Section 5.8,
+$$
+ \phi_T\le\frac{14122}{14123}
 $$
 for arbitrary rotations and translations.
 
