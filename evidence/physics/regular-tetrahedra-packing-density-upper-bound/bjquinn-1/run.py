@@ -2502,39 +2502,6 @@ def pair_boxes(price2,mn,ax,sm,ppm):
         stack.extend(halve([m,a],[M,A]))
     return count
 
-def curved_boxes(price,more,left,h,blocked,gain):
-    p=75*C//h
-    shift=(C*306*left+C*694*blocked+1000*left-1)//(1000*left)
-    error=2*C//1000
-    low=101*C//1000
-    high=shift+error
-    stack=[([low,min(3*C,p-shift)],[high,3*C])]
-    count=0
-    while stack:
-        (a,m),(A,M)=stack.pop()
-        count+=1
-        # Planar motion is only the horizontal component.
-        dist2=shift*shift-(a-error)**2
-        require(dist2>=0)
-        m=max(m,min(3*C,p-isqrt(dist2)-1))
-        if m>M:continue
-        b=94280904*m//C+a//3
-        B=divup(94280905*M,C)+divup(A,3)
-        m2=m
-        for i in range(1,12):
-            m2=max(m2,(i+1)*p-i*M-isqrt((i*i-i+1)*dist2)-1)
-        c=94280904*m2//C+a//3
-        b=min(b,260*C//100)
-        c=min(c,260*C//100)
-        chord=1+isqrt(max(0,C*C-a*a-m*m)) if a*a+m*m<C*C else 0
-        v=radial(-a,B,75*C//100,True) if a<75*C//100 else 0
-        vs=radial(-a,B,C//4,True) if a<C//4 else 0
-        if all(occupied(pr,A,b,c)-pay*v-small*vs-divup(W*10000*chord,C)>=gain*10*W
-               for pr,pay,small in [(price,20060,1186),(more,21600,1650)]):
-            continue
-        require(count<10000)
-        stack.extend(halve([a,m],[A,M]))
-    return count
 
 def integrated_fan():
     # One link may only cover the inset in one direction.
@@ -2605,8 +2572,8 @@ def integrated_fan():
 
 
 
-def arc_boxes(price,more,left,h,blocked,gain):
-    p=79*C//h
+def arc_boxes(price,more,left,h,blocked,gain,u=79):
+    p=u*C//h
     shift=(C*306*left+C*694*blocked+1000*left-1)//(1000*left)
     error=2*C//1000
     low=101*C//1000
@@ -2639,39 +2606,6 @@ def arc_boxes(price,more,left,h,blocked,gain):
         stack.extend(halve([a,m],[A,M]))
     return count
 
-def deep_boxes(price,more,left,h,blocked,gain):
-    p=85*C//h
-    shift=(C*306*left+C*694*blocked+1000*left-1)//(1000*left)
-    error=2*C//1000
-    low=101*C//1000
-    high=shift+error
-    stack=[([low,min(3*C,p-shift)],[high,3*C])]
-    count=0
-    while stack:
-        (a,m),(A,M)=stack.pop()
-        count+=1
-        # Planar motion is only the horizontal component.
-        dist2=shift*shift-(a-error)**2
-        require(dist2>=0)
-        m=max(m,min(3*C,p-isqrt(dist2)-1))
-        if m>M:continue
-        b=94280904*m//C+a//3
-        B=divup(94280905*M,C)+divup(A,3)
-        m2=m
-        for i in range(1,12):
-            m2=max(m2,(i+1)*p-i*M-isqrt((i*i-i+1)*dist2)-1)
-        c=94280904*m2//C+a//3
-        b=min(b,260*C//100)
-        c=min(c,260*C//100)
-        chord=1+isqrt(max(0,C*C-a*a-m*m)) if a*a+m*m<C*C else 0
-        v=radial(-a,B,75*C//100,True) if a<75*C//100 else 0
-        vs=radial(-a,B,C//4,True) if a<C//4 else 0
-        if all(occupied(pr,A,b,c)-pay*v-small*vs-divup(W*10000*chord,C)>=gain*10*W
-               for pr,pay,small in [(price,20060,1186),(more,21600,1650)]):
-            continue
-        require(count<10000)
-        stack.extend(halve([a,m],[A,M]))
-    return count
 
 def disk_clearance():
     # Section 5.27, units r for distances, R for the nearest-face boxes.
@@ -2791,7 +2725,7 @@ def later_bands(after,scale,rows):
     require(Q(179,1000)<Q('.18') and 4*(1-Q(359,3522)**2)<Q('1.99')**2)
     require(Q('.611')**2+Q('.002')**2<1 and Q('.816')*Q('1.9')>Q('1.5'))
     for u,j,prices in rows:
-        require(u in (79,85) and 11<=j<=25 and 1<=len(prices)<=5)
+        require(u in (79,85,95) and 11<=j<=25 and 1<=len(prices)<=5)
         bonus=Q(0)
         left=57
         for gain in prices:
@@ -2828,6 +2762,11 @@ def more_faces(after,scale):
         (85,19,[211,135,97]),
         (85,21,[195,141]),
         (85,23,[145]),
+        (95,13,[475,390,310,180]),
+        (95,16,[390,290,205,118]),
+        (95,19,[315,228,157,110]),
+        (95,22,[255,190,130,70]),
+        (95,25,[199,149,88]),
     ]
     return later_bands(after,scale,rows)
 
@@ -2862,7 +2801,7 @@ def second_point(j,L,eps,scale):
     return min(blocked,clear)
 
 
-def two_points(price,more,price2,rho,L,K,eps,t,scale,after):
+def two_points(price,more,price2,rho,L,K,eps,t,scale,after,lift):
     second_clear(price2,rho)
     disk_clearance()
     tests=more_faces(after,scale)
@@ -2901,6 +2840,8 @@ def two_points(price,more,price2,rho,L,K,eps,t,scale,after):
     old=Q(0)
     corners=0
     deep=[]
+    extra95=[]
+    cap95=Q(0)
     for j in sorted(rows):
         saved=Q(0)
         left=j
@@ -2908,12 +2849,14 @@ def two_points(price,more,price2,rho,L,K,eps,t,scale,after):
             if left==41:left=42
             h=left+1
             require((j<=left<h<=41 or 42<=left<h<=54) and gain>51)
-            corners+=deep_boxes(price,more,left,h,j,gain)
+            corners+=arc_boxes(price,more,left,h,j,gain,85)
             residual=Q(gain,1000) if h<=38 else Q('.95')*Q(gain-51,1000)
             saved+=Q(3,2)*scale**3*residual*(Q(h,1000)**4-Q(left,1000)**4)
             left=h
         extra=max([Q(0)]+[v for (u,k),v in tests.items() if u==85 and k>=j])
         deep.append(cap+saved+extra)
+        z=max([Q(0)]+[v for (u,k),v in tests.items() if u==95 and k>=j])
+        extra95.append(cap95+lift*(saved+z))
         radius=face_radius(j)
         m=int(1000*(Q('.085')-radius)/rho)*C//1000
         sm=int(1000*(Q('.170')-radius)/rho)*C//1000
@@ -2921,10 +2864,20 @@ def two_points(price,more,price2,rho,L,K,eps,t,scale,after):
         require(m>838*C//1000 and ax<=429*C//1000 and 2*sm-m<4*173205080)
         pair_boxes(price2,max(C,m),ax,sm,face_rate(j)*1000)
         if m<C:central_boxes(price2,m,ax,sm,face_rate(j)*1000,True)
+        m=int(1000*(Q('.095')-radius)/rho)*C//1000
+        sm=min(3*C,int(1000*(Q('.190')-radius)/rho)*C//1000)
+        require(C<=m<=sm//2 and 2*sm-m<4*173205080)
+        rate=face_rate(j)+48
+        require(not old or rate<=last_rate)
+        last_rate=rate
+        pair_boxes(price2,m,ax,sm,rate*1000)
+        cap95+=L*(Q(rate,1303)-Q('.00145'))*(radius**3-old**3)*Q('.0299')/eps
         v=Q(face_rate(j),1000)
         cap+=L*(v/Q('1.303')-Q('.00145'))*(radius**3-old**3)*Q('.0299')/eps
         old=radius
     deep.append(cap)
+    extra95.append(cap95)
+    print("Inner failure minimum trillionths",int(min(extra95)*10**12))
     print("Deeper boxes and minimum trillionths",corners,int(min(deep)*10**12))
     # Alternative 2. Mean of a height clipped at top.
     top=Q('.000008')
@@ -2955,7 +2908,7 @@ def two_points(price,more,price2,rho,L,K,eps,t,scale,after):
     require(sep==Q('.048'))
     vals=[min(deep),mean,paired]
     print("Three improved alternatives, lower trillionths",*[int(v*10**12) for v in vals])
-    return min(vals)
+    return min(vals),min(mean,min(extra95))
 
 
 def integrated_gain(price,more,price2,rho,L,K,eps,t,scale,tests):
@@ -3126,7 +3079,7 @@ def layered_gain(price,more,price2,rho,L,K,eps,t,scale):
             if left==41:left=42
             h=left+1
             require((j<=left<h<=41 or 42<=left<h<=54) and gain>51)
-            corners+=curved_boxes(price,more,left,h,j,gain)
+            corners+=arc_boxes(price,more,left,h,j,gain,75)
             residual=Q(gain,1000) if h<=38 else Q('.95')*Q(gain-51,1000)
             saved+=Q(3,2)*scale**3*residual*(Q(h,1000)**4-Q(left,1000)**4)
             left=h
@@ -3925,14 +3878,35 @@ def read_bisections():
     return iter(data)
 
 
-def partners(p,q,pay,mt,maxu,L,H):
+@lru_cache(maxsize=131072)
+def triple_ball(x,y,z,h):
+    require(x<=y<=z and x<0 and C//4<=h<=75*C//100)
+    if x<=-h:return 0
+    if z>=h:return radial(x,y,h,True)
+    t=x+y+z
+    d=isqrt(3*(x*x+y*y+z*z+t*t))//2
+    def p(i,j,r):return evaluate(i,j,r,True)
+    def base(r):
+        return 2*(p(x,y,r)+p(x,z,r)+p(y,z,r))-p(r,r,r)-2*PI*t*r*r//C**3
+    def outer(r):
+        if t+z<=0:return 0
+        a=p(x,y,r)
+        if t+y<=0:return a
+        return a+p(x,z,r)-p(x,r,r)+(p(-y,-z,r) if t+x>0 else 0)
+    v=4*outer(min(d,h))
+    if d<h:v+=base(h)-base(d)+2000000
+    require(v>=-7000)
+    return divup((v+7000)*W*C**3,8*(PI-1)*h**3)
+
+def partners(p,pay,mt,maxu,L,H,q,Q0,cut):
     a,A=1009*C//10000,1030*C//10000
     @lru_cache(maxsize=65536)
     def rate(b,c,e,f):
         d,h,k=sorted((-a,e,f))
-        def v(r):
-            return min(volume_cost(-d,h,k,r,True),volume_cost(-d,max(h,0),max(k,0),r,True))
-        return occupied(p,A,b,c)-pay*v(75*C//100)-1810*v(C//4)
+        w=0
+        if mt==190:w=wide_discount(A,b)
+        if mt==185:w=sum(v for x,y,v in wide_rows() if 1000*b>=y*C)
+        return occupied(p,A,b,c)+w*W-pay*triple_ball(d,h,k,75*C//100)-(1650 if mt==225 else 1810)*triple_ball(d,h,k,C//4)
     def val(x,X,y,Y,s):
         y,Y=max(0,y,-Y),max(Y,-y)
         b=(x-173205081*Y//C)//2-2
@@ -3947,7 +3921,7 @@ def partners(p,q,pay,mt,maxu,L,H):
         def g(m):return 94280904*m//C
         t=rate((g(b)+a//3-8)//s*s,(g(c)+a//3-8)//s*s,
                divup(g(e)+A//3+8,s)*s,divup(g(f)+A//3+8,s)*s)
-        return max(0,t-500*w)
+        return max(0,t-divup((1051 if mt==225 else 1000)*w,2))
     start=3*C
     todo=[([0,0,-start],[start,start,start])]
     count=0
@@ -3955,9 +3929,10 @@ def partners(p,q,pay,mt,maxu,L,H):
         l,h=todo.pop()
         y,u,v=l
         Y,U,V=h
-        limit=maxu*C//1000-587*y//1000
+        limit=maxu*C//1000-(522 if maxu==1310 else 580 if mt==225 else 587)*y//1000
         r=2*limit
-        if u>limit:continue
+        if u>limit or y>(2452 if maxu==1310 else 2765)*C//1000:continue
+        value=(q if y<=cut*C//1000 else Q0) if q>=Q0 else (Q0 if Y>=cut*C//1000 else q)
         if r<0 or max(0,v,-V)*1000>1733*U or u*u+max(0,v,-V)**2>r*r:continue
         x=2873*C//10000+L*y*y//(1000*C)-10
         X=2894*C//10000+H*Y*Y//(1000*C)+10
@@ -3969,10 +3944,10 @@ def partners(p,q,pay,mt,maxu,L,H):
         for b,B,d,D in [(v,V,turn(u),turn(U)),(-V,-v,-turn(U),-turn(u))]:
             t+=val(x-U//2-turn(B),X-u//2-turn(b),y-V//2+d,Y-v//2+D,s)
         count+=1
-        if t<q*W:
-            require(s>=90)
+        if t<value*W:
+            require(s>=90 and count<190000)
             todo.extend(halve(l,h))
-    print('Success boxes',q,count,flush=True)
+    print('Success boxes',mt,q,Q0,count,flush=True)
 
 def packing():
     global BISECT
@@ -4309,7 +4284,7 @@ def packing():
     fan_check()
     asymmetric_fan()
     projected_fan()
-    faces=two_points(price,more,price2,rho,L,cost_per_half,eps,t,scale,after)
+    oldface,failed=two_points(price,more,price2,rho,L,cost_per_half,eps,t,scale,after,lift)
     total+=opposed_chords(price2,scale,t,rmax,rho,eps,L,lam2,penalty,cost,A0,A1,last,den,trim,a,b)
     # Extra charge at a fixed maximum level on a subset of the end band.
     rates=[v-1100 for v in [4771,4583,4389,4189,3982,3770,3550,3363]]
@@ -4378,17 +4353,24 @@ def packing():
     require(gapGain>Q(129037,10**12))
     print("Gap gain, lower trillionths",int(10**12*gapGain))
     total+=gapGain
-    succ=Q(0)
-    a=2801192
-    for b,p,q,w,m,u,l,h0 in [(3205000,after,2250,29850,200,1411,49,60),
-        (3633000,new_price(),3000,26671,190,1254,56,67),
-        (last,prices59(),2800,29716,185,1098,64,75)]:
-        partners(p,q,w,m,u,l,h0)
-        succ+=2*lift*scale**3*Q(q,10000)*(moment(b)-moment(a))/den**4
+    low=high=Q(0)
+    a=2386015
+    for b,p,w,m,u,l,h0,q,z,k in [
+        (2801192,more,21600,225,1656,42,51,2400,1500,473),
+        (3205000,after,29850,200,1411,49,59,2700,2500,402),
+        (3633000,new_price(),26671,190,1233,57,67,3330,3450,305),
+        (last,prices59(),29716,185,1088,65,75,3700,3950,273)]:
+        partners(p,w,m,u,l,h0,q,z,k)
+        factor=2*lift*scale**3*(moment(b)-moment(a))/(10000*den**4)
+        if m==225:factor*=Q('.95')
+        low+=q*factor
+        high+=z*factor
         a=b
-    print('Success lower trillionths',int(succ*10**12))
-    require(min(succ,faces)>Q(10198280,10**12))
-    faces=4*Q(10198280,10**12)
+    partners(prices59(),29716,185,1310,64,76,2360,2360,0)
+    loose=oldface+2360*factor
+    print('Face alternatives in trillionths',*[int(t*10**12) for t in (low,high,loose,failed)])
+    require(min(low,high,loose,failed)>Q(13719360,10**12))
+    faces=4*Q(13719360,10**12)
     print("Lifted survival sum before faces, lower trillionths",int(lift*total*10**12))
     total=lift*total+faces
     beta=total*(4*P/3)*eps*12/(Q("1.414214")*(L+error))
@@ -4396,7 +4378,7 @@ def packing():
           int(10**12*beta/(1+beta)))
     print("Reciprocal deficit, upper thousandths",int(1000*(1+beta)/beta)+1)
     require(next(BISECT,None) is None)
-    ceiling=Q(13189,13190)
+    ceiling=Q(12977,12978)
     require(1/(1+beta)<=ceiling)
     print(json.dumps({"interval":["4000/4671",str(ceiling)]}))
 

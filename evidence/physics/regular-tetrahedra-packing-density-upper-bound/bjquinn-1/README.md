@@ -3,90 +3,14 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{13189}{13190}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{12977}{12978}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/13190$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/12978$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Section 5.47 raises the proposed minimum empty fraction from $1/13711$ to $1/13190$ for arbitrary rotations and translations. The calculation now gives a contribution from every face. It uses all three corners of each match and separates their contributions from earlier payments for failed matches.
+**Update.** Section 5.48 raises the proposed minimum empty fraction from $1/13190$ to $1/12978$. It uses a single spin for each matched pair at four scales, a sharper estimate on the volume inside a corner, and an additional test of the central region of a failed face. The full geometric reduction still needs independent review.
 
-**Previous update.** Section 5.46 raises the proposed minimum empty fraction from $1/13825$ to $1/13711$ for arbitrary rotations and translations. We use separate weights for the direction and spread of each patch across several spheres. A smaller sphere in the integrated estimate lets us retain more of the local gain.
-
-**Previous update.** Section 5.45 raises the proposed minimum empty fraction from $1/13998$ to $1/13825$ for arbitrary rotations and translations. Neighbors near the center already occupy part of the outer sphere, which leaves less area available to later arrivals. A shared allowance near each vertex carries the improvement to the global bound. Earlier sections retain their intermediate estimates.
-
-**Previous update.** Section 5.44 raises the proposed minimum empty fraction from $1/14123$ to $1/13998$ for arbitrary rotations and translations. The key estimate bounds the volume a late neighbor can occupy in an inner ball by the area it occupies on a larger sphere. Earlier sections retain their intermediate bounds.
-
-**Previous update.** Section 5.43 raises the proposed minimum empty fraction from $1/14213$ to $1/14123$ for arbitrary rotations and translations. It uses the fact that each neighbor has a fixed orientation as we vary the radius of a sphere through four distances. Earlier sections retain their intermediate bounds.
-
-**Previous update.** Section 5.42 raises the proposed minimum empty fraction from $1/14251$ to $1/14213$ for arbitrary rotations and translations. It measures directions covered at either of two radii by one neighbor and directions covered at both radii by the others. Earlier sections retain their intermediate bounds.
-
-**Previous update.** Section 5.41 raises the proposed minimum empty fraction from $1/14312$ to $1/14251$ for arbitrary rotations and translations. It tests the mean direction and the concentration of directions along the same axis. Earlier sections retain their intermediate bounds.
-
-**Previous update.** Section 5.40 raises the proposed minimum empty fraction from $1/14429$ to $1/14312$ for arbitrary rotations and translations. It adds second moments of the angular distribution so that opposite contributions can be detected even when the mean direction cancels. Earlier sections retain their intermediate bounds.
-
-**Previous update.** Section 5.39 raises the proposed minimum empty fraction from $1/14484$ to $1/14429$ for arbitrary rotations and translations. It measures the distribution of directions on three spheres about the same edge point. Earlier sections retain their intermediate bounds.
-
-**Previous update.** Section 5.38 raises the proposed minimum empty fraction from $1/14508$ to $1/14484$ for arbitrary rotations and translations. It accounts for both faces of a neighboring wedge in two adjacent balls. Earlier sections retain the intermediate bounds.
-
-**Previous update.** Section 5.37 raises the proposed minimum empty fraction from $1/14596$ to $1/14508$ for all rotations and translations. It tracks the same three neighbors inside a smaller concentric ball. Earlier tables record intermediate bounds.
-
-**Previous update.** Section 5.36 raises the proposed minimum empty fraction from $1/14670$ to $1/14596$ with all orientations allowed. It separates ranges for two neighboring edge lines and uses a thin spherical cap to bound the volume a newly arriving particle can fill. Earlier tables record intermediate bounds.
-
-**Previous update.** Section 5.35 increases the proposed minimum empty fraction from $1/14675$ to $1/14670$ for arbitrary rotations and translations. It uses the position of a short measurement on an edge and combines two estimates for the cost of overlapping measurements. Earlier numerical tables are intermediate results.
-
-**Previous update.** Section 5.34 raises the proposed minimum empty fraction from $1/14782$ to $1/14675$ for unrestricted rotations and translations. The proof separates two ranges of the third edge distance. It also uses the fact that an area and a volume measured at one position must come from that same position. Earlier numerical tables describe intermediate results.
-
-**Previous update.** Section 5.33 increases the proposed minimum empty fraction from $1/14899$ to $1/14782$ with all orientations and translations allowed. It uses the curvature of the measuring sphere to reduce an overlap allowance and gives the final rank tests, four-neighbor comparisons and density estimate. Earlier numerical tables describe intermediate results.
-
-**Previous update.** Section 5.32 increases the proposed minimum empty fraction from $1/14924$ to $1/14899$ for arbitrary rotations and translations. Four pieces in one of the difficult local configurations would require more than a full circle. Eliminating that configuration strengthens both the four- and five-piece estimates. The final parameters, new subdivision rules and changes to earlier calculations are in Section 5.32. Earlier numerical results are retained to explain the intermediate bounds.
-
-**Previous update.** The proposal increases the minimum empty fraction from $1/14932$ to $1/14924$ under arbitrary rotations and translations. Section 5.31 changes the seven weights that limit how often the same empty space can be counted. It gives the final parameters and the recomputed face estimates. Numerical evaluations involving the old test II in Sections 5.1–5.30 describe the previous stages. Use Section 5.31 for the current calculation. The geometry and its connection to the arithmetic still require independent review.
-
-**Earlier update.** The proposed minimum empty fraction increases from $1/15214$ to $1/14988$ for arbitrary orientations. See Section 5.29 for all new parameters and their effect on earlier estimates. The proof keeps more of each edge by bounding pairs of short chords together, tests nearby faces at five widths and adjusts the charges for overlapping measurements. The geometric argument and its connection to the arithmetic still need independent review.
-
-**Earlier update.** The proposed minimum empty fraction increases from $1/15415$ to $1/15214$ for arbitrary orientations. Section 3.3 raises the bound for four pieces to $.0224$. Section 4 uses a third pass on smaller balls along an edge. Section 4.4 measures directions in a tip in four bands. Section 5.28 uses a uniform surface bound to increase the multiplier in the overlap calculation. The geometry needs independent review.
-
-**Earlier update.** The proposed minimum empty fraction rises from $1/15676$ to $1/15415$ for arbitrary orientations. Section 3.3 uses two edge-line distances and a cap volume estimate to raise the four-piece bound to $0.022$. Sections 4.2 to 4.6 apply the stronger estimate and new tables to the edge neighborhood. Section 5.28 separates two classes of directions in a vertex cone to control the overlap. Independent review of the geometric reduction is still needed.
-
-**Earlier update.** The proposed minimum empty fraction rose from $1/15766$ to $1/15676$ for arbitrary orientations. Section 4.5 uses two different edge-line distances to bound the two closest neighbors jointly while still checking one neighbor at a time. Sections 4.2 to 4.6 adjust the entry distances, one cap test and the local coefficients. Section 5.28 changes the close-vertex cutoff and the allowance there. These geometric steps still require independent review.
-
-**Earlier update.** The proposed empty fraction is $1/15766$, previously $1/15949$. Section 4.3 tests a larger sphere even when a face ends just outside the smaller ball. It uses a single area allowance for all selected pieces that can pass around that face. Sections 4.5 and 4.6 adjust the fourth and fifth neighbor thresholds. Section 5.28 extends the close-vertex estimate. Independent review of the geometric argument is needed.
-
-**Earlier update.** The proposed empty fraction was $1/15949$, previously $1/16855$. Sections 4.2–4.6 test additional balls along a single edge. In particular the fourth and fifth neighbors can no longer take their respective worst positions independently. Section 5.28 carries the increased local estimate through the overlap calculation. The geometry remains subject to independent review.
-
-**Earlier update.** Section 5.27 increases the proposed minimum empty fraction from $1/16897$ to $1/16855$ for arbitrary rotations and translations. It uses the broad face below an edge to admit a larger measuring ball and tracks which part of a chord survives the removal of an edge's ends. The proof still requires independent mathematical review.
-
-**Earlier update.** Section 5.26 accounts for how long a fixed void point can stay inside each moving ball. It replaces the comparison of Section 5.25 and improves the proposed minimum empty fraction from $1/16922$ to $1/16897$ for arbitrary rotations and translations. Independent mathematical review is still needed.
-
-**Earlier update.** Section 5.25 measures the other tetrahedra on eight spheres about each shifted vertex at the last 1,248,808 levels. This improves the proposed minimum empty fraction from $1/16946$ to $1/16922$ for unrestricted rotations and translations. Independent review of the geometry and its reduction to the calculation is still needed.
-
-**Earlier update.** Section 5.24 integrates a clipped height on polygons and uses two points when a neighboring face covers a smaller triangle. This improves the proposed minimum empty fraction from $1/16958$ to $1/16946$ for unrestricted rotations and translations. The written geometry and the reduction to the arithmetic still need independent review.
-
-**Previous update.** Section 5.20 tracks an edge midpoint and a center along the same five transitions. It then follows the position of a single obstructing corner over a range of scales. The proposed minimum empty fraction increases from $1/17082$ to $1/17046$ for unrestricted packings. Independent mathematical review is still needed.
-
-**Previous update.** Section 5.19 uses links that cover the central triangle of a face in just one direction. This doubles the guaranteed fraction of failed faces from one tenth to one fifth. With the existing payments it improves the minimum empty fraction from $1/17097$ to $1/17082$ for arbitrary rotations. The geometric argument and the link to the arithmetic still require independent review.
-
-**Previous update.** Section 5.18 counts additional small neighborhoods on a previously unused stretch of each edge. The proposed minimum empty fraction increases from $1/17100$ to $1/17097$. This step works with arbitrary rotations. Independent review of the geometry is still needed.
-
-**Previous update.** Section 5.17 uses some of the edge length already covered by the corner estimate to pay for additional, smaller measurements. It improves the proposed minimum empty fraction from $1/17126$ to $1/17100$ for unrestricted packings. The full argument needs independent review.
-
-**Whole neighbors.** Section 5.16 uses the integer number of neighbors in one of two length classes around a shifted vertex. It gives a stronger estimate for their combined length. The resulting minimum empty fraction improves from $1/17129$ to $1/17126$ for unrestricted packings. The geometric argument and the correspondence of the interval computation with the geometric bounds still need independent review.
-
-**Previous calculation.** Section 5.15 uses a closer lower bound on the distance to a tetrahedron's end plane in two of the sphere tests. This decreases the estimated edge length interrupted by nearby corners, improving the proposed minimum empty fraction from $1/17145$ to $1/17129$. The interval calculations still require independent review of the underlying geometry.
-
-**End bands.** Section 5.14 uses the lower cost of deleting edge length once the end band disappears. At earlier levels it also counts the decrease in band length when weighting the shorter measurements. This increases the proposed minimum empty fraction from $1/17147$ to $1/17145$. The arithmetic checks support the calculation. Independent mathematical review is still needed.
-
-**Previous update.** Section 5.13 uses the positions of two points on the same edge. When a corner forces a small ball at a third point, the two larger measurements cannot both contribute at the same location in the outer part of a chord. Counting that loss allows a higher weight at small radii. This improves the proposed unrestricted empty fraction from $1/17151$ to $1/17147$. The arithmetic checks support the argument. Independent review of the geometry is still needed.
-
-**Two scales over a face.** Section 5.12 strengthens the payment for a failed face. If an edge projects above the interior of the face, two sizes of ball give a choice between an estimate using the nearby plane and savings from the vertex tests. The resulting unrestricted empty fraction improves from $1/17165$ to $1/17151$. There is no assumption on the distribution of orientations.
-
-**Face matching.** Sections 5.10 and 5.11 use whole faces in addition to edge measurements. A central triangle can be spanned by one nearly parallel neighbor, but five successive reciprocal matches are impossible. Each failed face has a cost even when a nearby vertex prevents a local ball measurement. This strengthens the proposed unrestricted empty fraction from $1/17166$ to $1/17165$. The geometry still requires mathematical review.
-
-**Previous overlap improvement.** Sections 5.7 and 5.8 use the area left over from one sphere test when estimating the error of another. This improves the unrestricted proposed empty fraction from $1/17173$ to $1/17166$. The estimate requires no frequency assumption about local configurations.
-
-**Two measurements.** Section 5.9 uses a second family of smaller balls along all six edges, with the most weight near their ends. One inequality limits the total claimed by both measurements even where they overlap. The base estimate in Section 5.8 is retained as an intermediate result. The full argument remains subject to mathematical review.
-
-**Earlier endpoint change.** Section 5.5 uses two different endpoint cutoffs to estimate the length removed by a vertex. At small radii the longer cutoff still covers all the edge points being counted. At intermediate radii only the central part needs full weight. A second test on six spheres gives a smaller deletion bound in those regimes. Section 5.6 pays both costs of this change at their larger rates. The local geometric bound and the two overlap tests are unchanged from revision 28. The full argument remains subject to review.
+**Reading guide.** Sections 1–4 establish the local estimate, with refinements through Section 5.46. Sections 5.1–5.8 set up the global count. Subsequent sections record replacements to the original estimates. The present face calculation in Section 5.48 uses the coordinates and two length adjustments of Section 5.47 and supersedes its payment. The [previous revision](https://github.com/bjquinn/open-math-agents/commit/fa4de2007e2db48dc33aff97443ba3c7e2b6eea4) retains the longer change history.
 
 **Previous changes.** Section 3 measures how the occupied directions change across several concentric spheres. Section 4 uses these stronger local bounds and a tangent estimate to enlarge the balls used to test a nearby face. Section 5 retains an extra band near each end of an edge with weight one quarter. The smaller measuring balls in the band permit two separate overlap bounds, one for the local charge and another for the integrated error. Section 5.1 bounds how many broad faces from other tetrahedra can approach a shifted vertex. This allows different weights in the first sphere test. The calculation retains the correction from revision 25. In Section 5.4 the earlier program could substitute the enlarged cone estimate for the first two-plane term in inclusion-exclusion. That substitution was invalid. The program now takes the minimum of independent upper bounds, includes a direct check at zero thresholds, and uses a shorter cone when the apex is the nearest point. The revised code keeps those independent estimates.
 
@@ -4621,6 +4545,121 @@ $$
 where the sum runs over the three rows. This follows by multiplying $2r q$ by each successive cubic weight increment, as in Section 5.27, and using Section 5.28 for the multiplier on deletion savings. We may now retain $10198280/10^{12}$ on **each of the four faces**, using the older payment on a failure and the new one on a success. Consequently use $40793120/10^{12}$ in place of $8152000/10^{12}$ in the final transfer of Section 5.46. The reciprocal deficit is less than $13189.180$. Section 5.8 gives
 $$
  \phi_T\le \frac{13189}{13190}.
+$$
+
+### 5.48. One spin across four ranges
+
+Keep the edge contribution and the integrated transfer through Section 5.47. Replace its face term as follows. The new estimates use more of the volume comparison at each corner. The same rotation must describe a given face pair even when we change the size of the ball. For a failure we test a smaller central triangle, which separates obstructions close to the center from almost successful matches.
+
+#### Three-plane ball volume
+
+The new calculation **triple_ball** is used only in **partners**. The sphere estimate and the formulas for the chord still use Sections 5.2 and 5.47. For an upper bound on occupied volume we can increase all three plane margins to their upper endpoints. In the following argument these margins have been sorted as $x\le y\le z$ in local length units, with $x\le-.1009$. The two radii $h$ are $.25,.75$. If $x\le-h$ the volume vanishes. If $z\ge h$ we can use the previous two-plane bound. Assume henceforth $x>-h$ and $z<h$.
+
+Write $s=x+y+z$ and $D_P=\sqrt{3(x^2+y^2+z^2+s^2)/4}$ for the distance to the common vertex $P$ from Section 5.2. Let $I(r)$ denote $r^3$ times the occupied fraction of the ball and let $I_{x,y}(r)$ use just those two halfspaces. Similarly write $I_x$ for one constraint. In ball integrals the radial weight for this convention is $3t^2\,dt$. For $r\le D_P$ we have
+$$
+ I(r)=
+ \begin{cases}
+ 0& s+z\le0,\\
+ I_{x,y}(r)&s+y\le0<s+z,\\
+ I_{x,y}(r)+I_{x,z}(r)-I_x(r)&s+x\le0<s+y,\\
+ I_{x,y}(r)+I_{x,z}(r)-I_x(r)+I_{-y,-z}(r)&s+x>0.
+ \end{cases}
+$$
+Indeed the signs used in the outside-vertex argument of Section 5.2 apply to every point inside this ball. The last pair uses both normals reversed. The formulas also hold when a plane misses the ball, by the same set inclusions. The boundary does not affect volume.
+
+For $r\ge D_P$, use the following primitive for the contribution **above** $D_P$.
+$$
+ B(r)=2\big(I_{x,y}(r)+I_{x,z}(r)+I_{y,z}(r)\big)-r^3-s r^2,\qquad
+ 4I(r)=4I(D_P)+B(r)-B(D_P).
+$$
+Integrate (7) on $[D_P,r]$. The last term of (7), after multiplying by four and by $3t^2$, is $-2st$. Only differences of $B$ are used.
+
+Use $d=\lfloor CD_P\rfloor/C$ and apply the outside-vertex calculation to $\min(d,h)$. If $d<h$, add $B(h)-B(d)$ with a correction for $[d,D_P]$. On that interval $|s|\le D_P$ since the three normals sum to a unit vector. We have $d\ge.1009$, so $|s|/t<2$. Even where (7) need not apply, its right side differs from the true sphere fraction by less than 2 since the three pair fractions lie in $[0,1]$. In units of $2\pi S$, $S=10^{12}$, the error for $4I$ is therefore bounded by
+$$
+ 4(2\pi S)\,2\, (D_P^3-d^3)
+ \le 4(2\pi S)\,2\cdot3(.75)^2/C < 2000000 .
+$$
+
+The code uses integer lengths in units $1/C$, hence the integer square root followed by division by two and flooring. All calls to **evaluate** here have radius at most one. It gives the pair primitive in units of $2\pi S$, including the cases of $I_x$ and $r^3$ by setting one or both thresholds equal to the radius. The signed formula of Section 3.4 is symmetric in its two arguments. When neither plane misses, the error bounds of Section 3.5 use absolute values and apply to positive as well as negative thresholds. The cap branch has the same 200-unit allowance. In **outer** there are at most four such terms, multiplied by four. Each **base** costs at most $7(200)+4$ units, allowing for the use of PI and integer division in the term $s r^2$ since $|s|\le .75$ when that term is needed. Thus 7000 more units cover the arithmetic. The denominator for conversion to a volume fraction is $4(2\pi S)h^3$. Check that the upper numerator is nonnegative, round the denominator down and the quotient up in units $1/W$.
+
+#### Common motion
+
+Use the same success predicate at inset $.079$ and the coordinates $y,u,v,x_0,X,Y$ of Section 5.47. Partition the possibilities for the spin $\gamma$ at $.04$. The two lower bounds in the table are for the sum of the three positive parts at one level, in units of $1/10000$. The first range precedes the other three and uses test IA. The last row, marked relaxed, is only for an alternative on a failed face below.
+
+| Levels, excluding left | $M$ | $1000U$ | $1000l$ | $1000h$ | $1000c$ | $1000y_*$ | Small spin | Large spin | Boxes |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2386015 to 2801192 | 2.25 | 1656 | 42 | 51 | 580 | 473 | 2400 | 1500 | 15542 |
+| 2801192 to 3205000 | 2 | 1411 | 49 | 59 | 587 | 402 | 2700 | 2500 | 37747 |
+| 3205000 to 3633000 | 1.90 | 1233 | 57 | 67 | 587 | 305 | 3330 | 3450 | 44472 |
+| 3633000 to 4050000 | 1.85 | 1088 | 65 | 75 | 587 | 273 | 3700 | 3950 | 58140 |
+| Relaxed, 3633000 to 4050000 | 1.85 | 1310 | 64 | 76 | 522 | 0 | 2360 | 2360 | 19349 |
+
+Here $U,l,h$ replace the corresponding constants in Section 5.47. Use $u\le U-cy$ and slide length at most $2(U-cy)$ in local units. For inset $e$ equal to $.079$ or $.095$ use respectively $g=.236$ or $.32$. In either case the upper bound for $T$ is negative at $g$, as checked by
+$$
+ (.288675-e)(1+g(1.732(1-g^2/6)-g/2))>.28867601 .
+$$
+The support factor is increasing up to $\pi/3$, so $\gamma<g$. For left and right level radii $a,b'$ in the row put $K_+=.577351/a-.2883$ and $K_-=.577350/b'-.2884$. The following rational comparisons give all the bounds used in the subdivision.
+$$
+ \begin{aligned}
+ &(e+10^{-8})/a<U,\qquad
+ c(.577351-.2883a)<(.288675-e)(1.732(1-g^2/6)-g/2),\\
+ &2l K_+<1,\qquad h K_-(2-g^2/2)>1,\\
+ &y\le K_+(g-g^3/6+g^5/120)<2.765
+ \quad\text{(below 2.452 for the relaxed row).}
+ \end{aligned}
+$$
+In particular $cy r$ is bounded by the linear decrement from the support estimate. The coordinate $u$ is at most $1.656$ and $|v|\le\sqrt3 u<3$. The original reflection error is below $.000021/.999+.000021(.61)<.000047$, which remains less than $.001r$. For the relaxed row the bound on the physical distance to the corresponding corner becomes $.190001+.32/\sqrt3+.306(.081)+.00005<.401$, so even the sphere at $2.60r$ misses the opposite plane. The original rounding allowances still hold since $|X|<5.1$, $|Y|<7.2$ on the initial box.
+
+In the first two rows $.04K_+<y_*$. For a box whose lower $y$ is at most $y_*$ require the larger, small-spin value, otherwise require the large-spin value. In the next two rows $(.04-.04^3/6)K_->y_*$. If the upper $y$ reaches $y_*$ require the larger, large-spin value, otherwise require the small-spin value. Thus every box has to pass all the bounds that might apply to it. At equality of the spin with $.04$ either column can be used consistently. This uses just one subdivision in each row.
+
+#### The price at a shifted vertex
+
+For the last three original tests retain the construction of Section 5.47 with two changes. First use **triple_ball**. For $M=1.90,1.85$ include the wide-face allowances from Sections 5.29 and 5.30, respectively. The base has exterior distance at most $.103$, below all these cutoffs. Require the smaller lower side margin to meet the required width. The other side has at least that margin, and the opposite plane is farther. For $M=1.85$ these are just the eight allowances of **wide_rows**. We do not include any of the separate three-point payments in the new remainder.
+
+For the earlier range the band is already absent and the accounting uses test IA alone by Section 5.16. Write $s_e=w'/2$ for its normalized half length. Use
+$$
+ R=\max(0,F^{\rm IA}-2.16 V-.165V_s-1.051 s_e).
+$$
+When $R>0$ the remaining excess in the comparison with coefficient $1.001$ is exactly $.05s_e$. Thus the Low alternative in Section 5.16 holds after reserving $R$. Leave the other bodies as in Section 5.21, including the savings already used for failures. The integer-count elimination there applies with all reserved amounts together and retains at least $.95R$ from the new reservation. The edge upper bound in the code uses a ceiling of $1051/2$ times the integer length instead of $500$ times that length. For this range only, multiply the final cubic contribution by $.95$.
+
+The non-repetition check of Section 5.47 now has to cover the earlier levels too. In the first original row the failed-face savings from another body, if present, come from a first obstruction at scale at most $.037$, using the same vertex throughout the subsequent levels. For the other rows the bound $.025$ suffices as before. Even allowing the second point from Section 5.24 the projected inset of the obstruction is at least $.066$, and its height is at most $.000012$. The true vertex would have to be within $1.306(.037)$ of that point. In the two cases of the non-repetition argument use
+$$
+ .9428(.066)-.000012-.00005>1.306(.037),\qquad
+ .07900001+1.306(.037)+.00005<2(.066).
+$$
+These give the contradictions for a different partner face and the same partner face respectively. The relaxed row uses only levels above $.07266$, after all the older failed-face deletion savings end. There can still be no two different faces of one body making a claim on the same partner at a level. Even with the larger inset the partner center lies within $.192$ of the reflected center, by $2T\le .19000002$ and the height and normal bounds. Twice $.192$ is below $2/3$.
+
+Take the sums of Section 5.47 over the first four rows in the table, applying the $.95$ factor in the first. In trillionths, rounded down, the small-spin lower bound is 13751159 and the large-spin lower bound is 13719369. In particular this applies to a one-way success. No lower bound on the number of failures is required.
+
+#### Price of a failure
+
+Use Section 5.24 with the smaller central triangle $C'=F_{.095}$ and the same upper height $.000008$. The cases below are exclusive by taking the first applicable one.
+
+1. **A low edge over $C'$.** At a foreign edge point over $C'$ at height in $[0,.000008]$, keep the radii and obstruction indices for the deep case in Section 5.47. For the earlier saved lengths through $.054$ use precisely the same lower bounds as at inset $.085$. This is valid by containment. In the program the three identical subdivisions previously named **curved_boxes**, **arc_boxes** and **deep_boxes** are now one routine **arc_boxes** taking the respective inset in thousandths as an argument. The row used here still has parameter 85.
+
+   For the additional levels in Section 5.27 take the new rows below instead of the earlier extra payment. The syntax is that of **more_faces**. Each entry is a lower bound in thousandths for the same blocked vertex starting with $(.057,.060]$ and proceeding by $.003$. Use the largest eligible sum for which the row index is at least the first obstruction index, or zero. These are still first obstructions by $.025$. In the proof of Sections 5.27 and 5.29 replace $79$ or $85$ by $95$ in the lower bounds on the projected side distances. The inequalities keeping the foot inside the face and the other three margins positive only improve. As in Section 5.47 the band starting at $.063$ is tested at both prices.
+
+~~~text
+13   475 390 310 180
+16   390 290 205 118
+19   315 228 157 110
+22   255 190 130  70
+25   199 149  88
+~~~
+
+   For the clear balls keep the void fraction $.0299$ of Section 5.27 since the depth is larger and the height smaller. In Section 5.22 take the lower bounds $(.095-R_j)/\rho$ and $(.190-R_j)/\rho$ rounded down to thousandths, with the second reduced to 3 if larger. The first exceeds 1 and is at most half the second. Thus **pair_boxes** suffices. Keep the height upper estimate from $.000012+R_j$. Each gross rate in thousandths for the clear balls is now **face_rate**$(j)+48$. They are nonincreasing, so use the same summation by parts over nested balls, with net rate $v/1.303-.00145$ for gross rate $v$.
+
+   Add the clear-ball payments and $g_+=1.212278$ times the saved lengths, including the new rows. This keeps the multiplier on the deletions as permitted in Section 5.28. The integral of the void remainder on the clear balls keeps its original coefficient. The minimum over all first obstructions and the all-clear case is at least $14191569/10^{12}$.
+
+2. **No such low edge and no low covering face.** Use the clipped-height mean of Section 5.24 for $C'$. Its proof works on every concentric triangle $F_d\subseteq C'$, including equality. In the whole-polygon case the common centroid still gives the same mean bound. All depths in the current 37-layer computation are at least $.095$. The earlier **flat_credit** calculation therefore gives the same lower bound of $15862050/10^{12}$.
+
+3. **A low covering face.** The projected face covers $C'$ with heights in $[0,.000008]$. Its slope is below $.000014$ since the width of $C'$ is greater than $.58$. Thus the motion bounds for the relaxed row apply. Retain the full earlier failure payment from Section 5.47, using its original test at inset $.085$ and its original coefficients. Add only the relaxed row with $q=.236$ for the matching face. This row is separate from the earlier payment by the level and body checks above. The result exceeds $14222000/10^{12}$.
+
+All branches use at most one failed-face volume payment scheme for this face. The larger inset in the first two branches retains the unique-face property used in Section 5.27. Throughout, interior disjointness, strict separation by a small dilation and the eventual limit are exactly as in Sections 5.8 and 5.10.
+
+We retain $13719360/10^{12}$ per face, giving $54877440/10^{12}$ per body in place of $40793120/10^{12}$ in Section 5.47. All other terms are unchanged. The reciprocal deficit is below $12977.325$, and the resulting bound for arbitrary rotations and translations is
+$$
+ \phi_T\le\frac{12977}{12978}.
 $$
 
 ## 6. Reproduction and rounding
