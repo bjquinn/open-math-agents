@@ -3,12 +3,14 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{14987}{14988}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{14939}{14940}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/14988$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/14940$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** The proposed minimum empty fraction increases from $1/15214$ to $1/14988$ for arbitrary orientations. See Section 5.29 for all new parameters and their effect on earlier estimates. The proof keeps more of each edge by bounding pairs of short chords together, tests nearby faces at five widths and adjusts the charges for overlapping measurements. The geometric argument and its connection to the arithmetic still need independent review.
+**Update.** The proposal rises from $1/14943$ to $1/14940$ empty for arbitrary orientations and translations. Section 5.30 now uses the three face normals at a corner together to constrain two neighboring tetrahedra. This permits a smaller allowance in five of the ten tests. Two volume bounds also use finer subdivisions. The geometry and its connection to the arithmetic still require independent review.
+
+**Earlier update.** The proposed minimum empty fraction increases from $1/15214$ to $1/14988$ for arbitrary orientations. See Section 5.29 for all new parameters and their effect on earlier estimates. The proof keeps more of each edge by bounding pairs of short chords together, tests nearby faces at five widths and adjusts the charges for overlapping measurements. The geometric argument and its connection to the arithmetic still need independent review.
 
 **Earlier update.** The proposed minimum empty fraction increases from $1/15415$ to $1/15214$ for arbitrary orientations. Section 3.3 raises the bound for four pieces to $.0224$. Section 4 uses a third pass on smaller balls along an edge. Section 4.4 measures directions in a tip in four bands. Section 5.28 uses a uniform surface bound to increase the multiplier in the overlap calculation. The geometry needs independent review.
 
@@ -2885,7 +2887,141 @@ $$
  \phi_T\le\frac{14987}{14988}.
 $$
 
+### 5.30. A second trim and joint angle tests at a corner
+
+Keep Section 5.29 through level $r=.072$ and keep the same two families of measurements. We extend the main part of each edge again at the very last levels. A more flexible criterion for wide faces bounds the extra loss at a shifted vertex.
+
+#### Two separating directions
+
+Work at the origin, the shifted vertex of a tetrahedron called the owner, with lengths in units of $r$. Write $d=359/3522$. For its three incident outward unit normals $n_1,n_2,n_3$, the pairwise inner products are $-1/3$ and the corresponding halfspaces are $n_i\cdot X\le d$. The altitude in these units is $H=\sqrt{2/3}/r>93d$. Write $h(v)=\max v\cdot X$ over the owner.
+
+For unit vectors $v,w$ set $x=h(v)/d$, $y=h(w)/d$. The center has clearance $d$, so both ratios are at least one. For $x,y\le8/5$ we claim
+$$
+ v\cdot w\ \ge\ J(x,y), \qquad J(x,y)=-xy/3+\tfrac34(x-1)(y-1). \tag{33}
+$$
+The second term uses the fact that there are just three incident faces.
+
+**Control of the coefficients.** Expand $v=\sum_i b_i n_i$ in this basis. Let $P,N$ denote the sums of positive and of absolute negative coefficients, respectively. Set $q=\max_i\max(0,-b_i)$. The four vertices have incident plane coordinates $(d,d,d)$ and the three triples obtained by lowering one entry by $H$. Hence $x=P-N+(H/d)q\ge P+30N$ since $N\le3q$. By the triangle inequality $1\le P+N$. Thus $p=\max(1,P)$ satisfies $x\ge p+29N$. Use primed symbols for $w$.
+
+If $P>1$, each positive coefficient is at most $(3+P)/4$ since $4b_i-(P-N)=3v\cdot n_i\le3$. Put $D=3(p-1)/4$. The sum of the other two positive parts is at least $D$ when we omit any one index. This also holds for $P\le1$ with $D=0$. Define $D'$ the same way. The two triples of positive parts have scalar product at least $DD'$. Indeed, order the first triple as $l\le m\le u$, keeping the second triple $(a,b,c)$ in its paired order. We have $l+m\ge D$, $b+c\ge D'$ and $P'\ge 2D'$ since $1\le p'\le8/5$ or $D'=0$. Therefore
+$$
+ la+mb+uc\ge lP'+(m-l)(b+c)\ge(l+m)D'\ge DD'.
+$$
+
+**Putting the directions together.** In the normal Gram matrix, diagonal entries are $4/3$ higher than the off-diagonal entries. Thus positive pairs contribute at least $-PP'/3+4DD'/3\ge J(p,p')$. Negative pairs contribute at least $-NN'/3$ and opposite signs at least $-PN'-P'N$. On $[1,8/5]^2$ both partial derivatives of $J$ are at most $-1/12$ since $(5y-9)/12\le-1/12$. Consequently
+$$
+ J(p,p')-J(x,y)\ge 29(N+N')/12\ \ge PN'+P'N+NN'/3,
+$$
+where $P,P'\le8/5$ and $N,N'\le1$. This proves (33).
+
+**One place per row.** Suppose a foreign tetrahedron has one signed margin $-a$, $0\le a\le A$, and all three other margins at least $B$. A unit separator $v$ directed toward it from the owner has $v\cdot X\ge h(v)$ on the foreign tetrahedron. The sphere of radius $B$ has an open cap inside the first constraint of angular radius $\arccos(a/B)\ge\gamma=\arccos(A/B)$. This cap lies in the closed cap around $v$ of angular radius $\beta(x)=\arccos(dx/B)$, by taking limits from inside the ball. The cap center is therefore within $\beta(x)-\gamma$ of $v$, and $1\le x\le A/d$.
+
+Two different neighbors meeting this row give caps with disjoint interiors. Otherwise a small inward displacement at a common interior point would belong to both solids' interiors. Their centers are at least $2\gamma$ apart. By (33) and the triangle inequality for angles this requires
+$$
+ 4\gamma\le f(x,y)=\arccos J(x,y)+\beta(x)+\beta(y),\qquad 1\le x,y\le t=A/d.
+$$
+
+To exclude this possibility, fix $y$ and write $J(x,y)=-(Lx+M)$, where $L=(9-5y)/12>0$, $M=3(y-1)/4\ge0$. Put $z=d/B$. Throughout the square the inverse cosines have arguments in $(-1,1)$ by $t\le8/5$ and $A<B$. The sign of the derivative of $f$ in $x$ is the sign of
+$$
+ \frac{L}{\sqrt{1-(Lx+M)^2}}-\frac{z}{\sqrt{1-z^2x^2}}.
+$$
+Comparing squares of the two positive terms reduces the sign to that of $L^2-z^2+z^2(2LMx+M^2)$, a nondecreasing function. Hence the maximum is at one of the endpoints in $x$. Applying the same argument in $y$ reduces the test to three possibilities up to symmetry.
+
+Write $u=A/B$ and $\beta=\beta(1)$. In **angle58**, check $1<t\le8/5$ and $u<3/5$. In particular $\pi/4<\gamma\le\beta<\pi/2$.
+
+* At $(t,t)$ require $2u^2-1<J(t,t)$, equivalent to $2\gamma>\arccos J(t,t)$.
+* At $(1,1)$ require $2\gamma>\arccos(1/\sqrt3)+\beta$, using $\arccos(-1/3)=2\arccos(1/\sqrt3)$. The cosine addition formula reduces this to a comparison verified by $b=.57735026z+1-2u^2>0$, $3b^2>2(1-z^2)$ and $3(.57735026)^2<1$.
+* At $(1,t)$ require $3\gamma-\beta>\arccos(-t/3)$. The left side is positive and less than $\pi$. Its cosine is
+$$
+ (4u^3-3u)z+(4u^2-1)\sqrt{(1-u^2)(1-z^2)}.
+$$
+Bound the square root between consecutive multiples of $10^{-10}$ by integer squaring. Use the higher endpoint when the multiplying coefficient is nonnegative and the lower otherwise. The resulting upper bound is strictly below $-t/3$.
+
+This proves $f<4\gamma$ on the whole square and allows at most one neighbor for each row. A single neighbor may qualify in several rows.
+
+#### The late price and the interval where it applies
+
+In the units of Section 5.29 put $n=4050000$, $D_*=50000000$, $r=j/D_*$ and $\rho=(435/587)n/D_*$. Set $m_2=2.28\rho$. Use exactly the preceding main trim until $i=\lfloor D_*m_2/1.90\rfloor=3601533$, which is after $r=.072$. Above $i$ use $\max(m_2,1.85r)$. The trim is nondecreasing and the main interval at any level still starts no earlier than $2.10\rho$ from each end. The earlier end band, gap measurements, second family and all level weights are unchanged. The comparison of lengths and vertex costs is unchanged on earlier levels. We separately recheck the face credits below.
+
+Apply the new tests only above $i$ in the density estimate. Use the following triples $(1000A,1000B,10000q)$ from **ten**. Each $q$ is added at most once per shifted vertex. A neighbor satisfying more than one condition can use every corresponding allowance.
+
+~~~text
+(106,191,46) (110,205,45) (115,221,66) (120,238,78) (125,255,50)
+(130,271,83) (135,288,170) (140,304,84) (145,323,32) (150,343,13)
+~~~
+
+Use **prices56** for the sphere sum $F$. Entries $(j,k)$ give radii $j/100$ with coefficients $\lceil100165k/100000\rceil/10000$.
+
+~~~text
+(13,639) (15,106) (48,4460) (55,403) (81,743)
+(95,3384) (118,1244) (132,1103) (146,4316) (162,5709)
+(177,5792) (191,8410) (201,4400) (222,38366) (240,1)
+~~~
+
+With $H_b$ the sum of the applicable allowances, check
+$$
+ F+H_b\ \ge\ w/2+2.7370V+.181 V_s
+$$
+on each other body for the auxiliary trim $M=1.85$. Use the three cases of Section 5.29. Its proof of the two-edge restriction uses $M^2>3$, which persists. The two remaining margins at a single contributing edge are above $.816M-1>.403$. In the two-edge case the margins of the faces through just one of the two edges are also at least this large, in particular larger than $a/3$. The outer coordinates are now each at most $4-M=2.15$ so the test spheres avoid the opposite face by $.081(3.15+2.40)<.816$. The same midpoint inequality and interval bisection apply. The opposite planes of the edge owner still clear its measuring ball and $M>1+359/1174$ still excludes deletion by an endpoint on the same body. Use the nonedge argument from Section 5.29 when no edge contributes. For this price alone the two owner volume bounds use 50,000 equal intervals in place of 5,000 in Section 5.5. Both use the same inner-endpoint upper bound on every shell. The verifier first computes the coarser price and subtracts the reduction in the two positive owner terms with coefficients $2.7370$ and $.181$. This lowers the price by more than $.0000656188$. Each of the last five allowances falls by $.0004$ as well. The resulting price satisfies $A_5<4.921295927$. The previous cost is bounded by $4.889879891\le A_4<4.889879892$. The vertex budget uses the same upper rates $2.985,.181$ over these levels, which cover both tests.
+
+
+#### Covering the possible overlaps
+
+In the tests at a void point, let $s$ denote distance along the edge from the nearer endpoint. The largest first-family ball still has radius at most $\rho$. The radius is also bounded by $\kappa s$ where one may take
+
+| Part of the edge | $\kappa$ |
+|:---|:---|
+| end band | $435/1174$ |
+| main interval from $2.10\rho$ through $2.28\rho$ | $43500/(587\cdot190)$ |
+| rest of main interval | $43500/108595$ |
+
+Indeed, the new levels can only use centers at distance at least $2.28\rho$ from both ends. In the main interval the physical radius is $(435/587)r$ and the trim is at least $1.90r$ in the earlier levels, $1.85r$ in the later ones. At the common boundary use the larger ratio if needed. The bounds for lengths do not depend on single endpoints. All three ratios are below $.401<1/2$. Also $(.866-.401)1.22>.51$, as required to exclude an incident edge from the short measurements. Opposite-edge distances, the cutoff at $3.8\rho$ and all the nesting arguments of Section 5.29 still apply.
+
+Here are the changes to the actual comparisons. In units of $\rho$ let $z$ be the axial projection from an endpoint, $u$ the perpendicular distance, and $b=\sqrt{1-u^2}$ when $u\le1$. If the center coordinate $s$ can contribute then
+$$
+ (s-z)^2+u^2\le\min(1,\kappa^2s^2).
+$$
+For $\kappa=k/t$ the possible interval is contained in $[z-b,z+b]$ intersected with
+$$
+ \left[\frac{t^2z-t\sqrt{\Delta}}{t^2-k^2},\frac{t^2z+t\sqrt{\Delta}}{t^2-k^2}\right],
+ \qquad \Delta=k^2z^2-(t^2-k^2)u^2 .
+$$
+A negative discriminant gives zero length. Keep the nonnegative axial coordinate on the tested domains. On an interval box use the upper endpoint of $z$ and lower bound of $u^2$ for the discriminant. The numerator outside the root uses the appropriate lower or upper endpoint of $z$. In the length estimates $b$ can be reduced for the shorter radius as before.
+
+* For **affected_edges** in test II, with no positive end-band length, use the largest ratio over the *entire* main interval in both lower bounds for the axial projection. Retain $Z\ge2.10-b+w$ in units of $\rho$. This avoids any assumption that both ends of a measured interval lie in the same part.
+* In **ends** keep the old calculation on the end band. For the main length use the middle ratio's upper endpoint up to $2.28$ and the largest ratio's upper endpoint beyond $2.28$. In either case replacing a negative discriminant by zero in an upper estimate is safe since the true interval is then empty.
+* In **second_layer**, **paired_edge_boxes**, **band_test** and **gap_test** first count the portion beyond $2.28$ with the largest ratio. Intersect with the middle restriction to count $[2.10,2.28]$. Intersect again with the narrowest restriction for the end band. These intersections are safe since the exact restrictions are nested. Keep the previous weights, including upward rounding on the end band, and the same bound by the full chord.
+* In **central_boxes** for the enlarged interval, bound the length on $[2.10,2.28]$ and the length after $2.28$ separately with the corresponding ratios, then cap the sum at $2b$. As in Section 5.29 the end band is out of range for these tests. This split is needed even for measurements that are near a face.
+
+#### Reserving enough for failed faces
+
+The earlier **late_two** and **more_faces** comparisons end at $.072$, before the new trim. The new two-edge estimate is used only for the vertex tests above this range. In particular the $.18$ bound of Section 5.29 is never applied to the $1.85$ trim.
+
+For the paired case, the first point has inset $.079$. Replace the gross rates in thousandths at indices $33,34,35,36,37$ by $64,58,51,45,38$. The old rates there were $78,75,68,62,56$. Each radius with the new rates is checked in **integrated_gain**. The second point retains the three nested clear balls and all three rates of Section 5.29. At the deeper point in the alternative with inset $.085$ keep the old first-point rates. To justify that separately, **two_points** reruns the near-side and central tests using minimum side distance $.085-R$ and minimum sum $.170-R$ for a displacement bounded by $R$. These follow by the triangle inequality and the unit norm of the sum of two inward unit side normals. Both first-point calculations retain maximum height $.000012+R$. Use the same units and outward rounding as in Section 5.29.
+
+After each change the last five rows of the paired alternative, in trillionths rounded down, are at least
+$$
+ 11776117,\quad12060460,\quad12307864,\quad12523014,\quad11709015.
+$$
+The overall minimum remains $10198873$ at index 16. For the deeper and mean alternatives the lower bounds remain $10368556$ and $15874027$. Thus the same $S_F=8152000/10^{12}$ can still be used.
+
+#### Change in the bound
+
+Let $\sigma=500/587$. For $i<j\le n$ add the following amount to $S$ before applying the multiplier.
+$$
+ \frac{\sigma^3 (j^3-(j-1)^3)}{D_*^4}
+ \left(12\min(1.90j-D_*m_2,\ .05j)-8j(A_5-A_4)\right).
+$$
+There are twelve ends of edges per tetrahedron and four vertices, each charged for twice the test radius times the price. The increased price applies at every changed level even where trimming stops at $m_2$. Use the first moment formula in Section 5.29 with the split at $\lfloor D_*m_2/1.85\rfloor=3698871$. Over 448467 levels, in trillionths, the gross improvement is at least $4072997$ and the cost is at most $1878690$. After the multiplier $g_+$ the improvement is at least $2441989/10^{12}$, using the unrounded sums. The comparison and limit of Sections 5.28 and 5.8 give
+$$
+ \phi_T\le\frac{14939}{14940}.
+$$
+
 ## 6. Reproduction and rounding
+
+**Subdivision in Section 5.30.** The last single-edge test may preferentially split one of the first two margin intervals. The two closed subboxes meet at the integer midpoint and cover the entire parent interval. The choice affects running time only. The acceptance comparisons and the initial domain remain unchanged.
+
+**Lower rounding of one margin.** In **affected_edges**, in the three ordinary tests with credit 10000, the program may replace a lower bound $q$ on the third margin by $2^k\lfloor q/2^k\rfloor$ in integer grid units before evaluating the occupied surface. The fourth face is out of range by the same argument as before. Decreasing the lower bound shrinks the part known to be occupied on every sphere, and all surface weights are nonnegative. The volume terms, wide-face tests and length terms use their original bounds. This rounding is performed only if $q<H$, so the decision to subdivide in two or three dimensions is unchanged. As boxes shrink, $k$ decreases to zero. The particular grid spacing affects how many boxes are used and how many cached two-plane values are shared. The verifier accepts a box only after testing the inequality with the rounded bound.
 
 **Implementation note.** The verifier reuses integer products and square roots in the angular estimates. In **radial**, sorting the two arguments before scaling gives the same ordered pair because both rounding functions are nondecreasing. The unrounded minimum is nonpositive at the calls in this proof and the sign check is retained. In **weighted**, the sorted margins and the common quadratic expression of **surface** are computed once for each price list. The two-plane function and the termwise integer rounding are unchanged. The bounded caches use the full arguments of pure functions, including the ordered price list for a weighted sum. In **affected_edges** the third margin can be capped at the largest priced radius. A plane at that radius or farther does not cut the interior of any priced ball. The sorted two-plane formula gives the same result if another plane is also redundant. No cases, bounds or scales have been removed.
 

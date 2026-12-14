@@ -1172,10 +1172,10 @@ def affected_edges(price,h,mt,pay,credit,extra=0,small=0,broad=0,whole=False):
         count+=1
         Z=mt-b+w
         if extra:
-            # The measured radius cannot exceed 870/2230 of the end distance.
+            # The measured radius cannot exceed 43500/108595 of the end distance.
             need2=z2//8+max(0,w-b)**2
-            Z=max(Z,w-b+2230*isqrt(need2)//870)
-            Z=max(Z,isqrt((2230**2-870**2)*(z2//8+(2230**2-870**2)*w*w//(4*2230**2)))//870)
+            Z=max(Z,w-b+108595*isqrt(need2)//43500)
+            Z=max(Z,isqrt((108595**2-43500**2)*(z2//8+(108595**2-43500**2)*w*w//(4*108595**2)))//43500)
         q=(816*Z//1000 if extra else 81649658*Z//100000000)-divup(X+Y,2)
         v=radial(X,Y,h,True)
         need=pay*v+divup(credit*W*L,2*C)
@@ -1187,6 +1187,12 @@ def affected_edges(price,h,mt,pay,credit,extra=0,small=0,broad=0,whole=False):
         need+=small*vs
         if extra and Z<=144*C//100:
             need+=extra*W
+        # Round only the lower bound for the third face toward minus
+        # infinity. This shrinks the priced region. The coarser grid
+        # allows different boxes to share their two-plane calculations.
+        if not extra and not whole and credit==10000 and q<H:
+            bits=max(0,max(X-x,Y-y).bit_length()-2)
+            q=q>>bits<<bits
         slack=occupied(price,-x,y,min(q,H))-need
         if slack>=0:
             if not whole:
@@ -1198,9 +1204,16 @@ def affected_edges(price,h,mt,pay,credit,extra=0,small=0,broad=0,whole=False):
             wide=(-x<=122*C//1000 and y>=275*C//1000)
             if 20*slack+(6250*W if wide else 0)>=divup(10000*W*L,2*C):
                 continue
-        require(count<=1650000)
+        require(count<=3200000)
         if q>=H:
             stack.extend([(l+[w],u+[L]) for l,u in halve([x,y],[X,Y])])
+        elif broad==-1 and mt==185*C//100 and max(6*(X-x),3*(Y-y))>=L-w and max(X-x,Y-y)>1:
+            if 2*(X-x)>=Y-y and X-x>1:
+                m=(x+X)//2
+                stack.extend([([x,y,w],[m,Y,L]),([m,y,w],[X,Y,L])])
+            else:
+                m=(y+Y)//2
+                stack.extend([([x,y,w],[X,m,L]),([x,m,w],[X,Y,L])])
         else:
             stack.extend(halve([x,y,w],[X,Y,L]))
     print('Edges',count,flush=True)
@@ -1237,7 +1250,9 @@ def ends(price,h,pay,credit,extra,mt,weight,end):
         count+=1
         other=MAJOR_54*MAJOR_54*U*U-(MINOR_54*MINOR_54-MAJOR_54*MAJOR_54)*z2
         high=min(U+b,divup(MINOR_54*MINOR_54*U+MINOR_54*(1+isqrt(max(0,other))),MINOR_54*MINOR_54-MAJOR_54*MAJOR_54))
-        w0=max(0,min(right,MAIN_START_54)-210*C//100)+max(0,high-MAIN_START_54)
+        loT,hiT=43500,587*190
+        midEnd=min(U+b,divup(hiT**2*U+hiT*(1+isqrt(max(0,loT**2*U*U-(hiT**2-loT**2)*z2))),hiT**2-loT**2))
+        w0=max(0,min(midEnd,MAIN_START_54)-210*C//100)+max(0,high-MAIN_START_54)
         w1=min(right,end*C//100)-left
         q=816*Z//1000-divup(X+Y,2)
         vol=radial(X,Y,h,True)
@@ -1309,10 +1324,9 @@ def expanded_edges(H,mt,credit,weight,price):
     print("Enlarged ball checks and slack payments",count,paid,flush=True)
 
 
-def owner(h):
+def owner(h,n=5000):
     # Upper bound at each inner shell, rounding D/3 upward.
     d=divup(359*C,3522)
-    n=5000
     require(h%n==0)
     volume=0
     for j in range(n):
@@ -1405,12 +1419,17 @@ def second_layer(price):
             left=max(z-b,(v*z-r)//(v-u))
             right=min(Z+b,divup(v*Z+r,v-u))
             w=4*max(0,right-max(left,MAIN_START_54))
+            old=43500**2*Z*Z-((587*190)**2-43500**2)*r2
+            if old>=0:
+                rt=(587*190)*(1+isqrt(old))
+                left=max(left,((587*190)**2*z-rt)//((587*190)**2-43500**2))
+                right=min(right,divup((587*190)**2*Z+rt,(587*190)**2-43500**2))
+                w+=4*max(0,min(right,MAIN_START_54)-max(left,210*C//100))
             old=435**2*Z*Z-(1174**2-435**2)*r2
             if old>=0:
                 rt=1174*(1+isqrt(old))
                 left=max(left,(1174**2*z-rt)//(1174**2-435**2))
                 right=min(right,divup(1174**2*Z+rt,1174**2-435**2))
-                w+=4*max(0,min(right,MAIN_START_54)-max(left,210*C//100))
             else:left=right=0
             w+=max(0,min(right,159*C//100)-max(left,122*C//100))
             w=min(w,8*b)
@@ -1459,6 +1478,17 @@ def central_boxes(price2,mn,ax,sm,ppm,enlarged=False):
                 low=max(z-b,(n*n*z-root)//(n*n-k*k),210*C//100)
                 high=min(Z+b,divup(n*n*Z+root,n*n-k*k))
                 w=max(0,min(2*b,high-low))
+                if enlarged:
+                    bound=max(0,high-max(low,SS))
+                    dd=43500
+                    tt=587*190
+                    ds0=dd*dd*Z*Z-(tt*tt-dd*dd)*r
+                    if ds0>=0:
+                        old=tt*(1+isqrt(ds0))
+                        front=max(z-b,(tt*tt*z-old)//(tt*tt-dd*dd),210*C//100)
+                        tail=min(SS,Z+b,divup(tt*tt*Z+old,tt*tt-dd*dd))
+                        bound+=max(0,tail-front)
+                    w=min(2*b,bound)
         net=F-3030*V-divup(1910*W*w,2*C)
         if net*100>=ppm*W:continue
         require(count<100000)
@@ -2177,6 +2207,12 @@ def two_points(price,more,price2,rho,L,K,eps,t,scale,after):
         extra=max([Q(0)]+[v for (u,k),v in tests.items() if u==85 and k>=j])
         deep.append(cap+saved+extra)
         radius=face_radius(j)
+        m=int(1000*(Q('.085')-radius)/rho)*C//1000
+        sm=int(1000*(Q('.170')-radius)/rho)*C//1000
+        ax=(1+int(1000*(Q('.000012')+radius)/rho))*C//1000
+        require(m>838*C//1000 and ax<=429*C//1000 and 2*sm-m<4*173205080)
+        pair_boxes(price2,max(C,m),ax,sm,face_rate(j)*1000)
+        if m<C:central_boxes(price2,m,ax,sm,face_rate(j)*1000,True)
         v=Q(face_rate(j),1000)
         cap+=L*(v/Q('1.303')-Q('.00145'))*(radius**3-old**3)*Q('.0299')/eps
         old=radius
@@ -2300,7 +2336,7 @@ def integrated_gain(price,more,price2,rho,L,K,eps,t,scale,tests):
         sm=int(1000*(2*inset-radius)/rho)*C//1000
         ax=(1+int(1000*(top+radius)/rho))*C//1000
         require(mn>838*C//1000 and ax<=429*C//1000 and 2*sm-mn<4*173205080)
-        d=face_rate(j)
+        d={33:64,34:58,35:51,36:45,37:38}.get(j,face_rate(j))
         if oldradius:require(d<=previous)
         previous=d
         pairs+=pair_boxes(price2,max(C,mn),ax,sm,1000*d)
@@ -2638,12 +2674,17 @@ def paired_edge_boxes(price,amax,boost,ep):
             left=max(z-k,s)
             right=min(Z+k,t)
             w=4*max(0,right-max(left,MAIN_START_54))
+            old=43500**2*Z*Z-((587*190)**2-43500**2)*r2
+            if old>=0:
+                rt=(587*190)*(1+isqrt(old))
+                left=max(left,((587*190)**2*z-rt)//((587*190)**2-43500**2))
+                right=min(right,divup((587*190)**2*Z+rt,(587*190)**2-43500**2))
+                w+=4*max(0,min(right,MAIN_START_54)-max(left,210*C//100))
             old=435**2*Z*Z-(1174**2-435**2)*r2
             if old>=0:
                 rt=1174*(1+isqrt(old))
                 left=max(left,(1174**2*z-rt)//(1174**2-435**2))
                 right=min(right,divup(1174**2*Z+rt,1174**2-435**2))
-                w+=4*max(0,min(right,MAIN_START_54)-max(left,210*C//100))
             else:left=right=0
             w+=divup(210*max(0,min(right,159*C//100)-max(left,122*C//100)),250)
             return min(w,8*k)
@@ -2706,12 +2747,17 @@ def band_test(price,ep,amax,rows):
             left=max(z-k,s)
             right=min(Z+k,t)
             w=4*max(0,right-max(left,MAIN_START_54))
+            old=43500**2*Z*Z-((587*190)**2-43500**2)*r2
+            if old>=0:
+                rt=(587*190)*(1+isqrt(old))
+                left=max(left,((587*190)**2*z-rt)//((587*190)**2-43500**2))
+                right=min(right,divup((587*190)**2*Z+rt,(587*190)**2-43500**2))
+                w+=4*max(0,min(right,MAIN_START_54)-max(left,210*C//100))
             old=435**2*Z*Z-(1174**2-435**2)*r2
             if old>=0:
                 rt=1174*(1+isqrt(old))
                 left=max(left,(1174**2*z-rt)//(1174**2-435**2))
                 right=min(right,divup(1174**2*Z+rt,1174**2-435**2))
-                w+=4*max(0,min(right,MAIN_START_54)-max(left,210*C//100))
             else:left=right=0
             w+=divup(210*max(0,min(right,159*C//100)-max(left,122*C//100)),250)
             return min(w,8*k)
@@ -2782,12 +2828,17 @@ def gap_test(price,ep,rows):
             left=max(z-k,s)
             right=min(Z+k,t)
             w=4*max(0,right-max(left,MAIN_START_54))
+            old=43500**2*Z*Z-((587*190)**2-43500**2)*r2
+            if old>=0:
+                rt=(587*190)*(1+isqrt(old))
+                left=max(left,((587*190)**2*z-rt)//((587*190)**2-43500**2))
+                right=min(right,divup((587*190)**2*Z+rt,(587*190)**2-43500**2))
+                w+=4*max(0,min(right,MAIN_START_54)-max(left,210*C//100))
             old=435**2*Z*Z-(1174**2-435**2)*r2
             if old>=0:
                 rt=1174*(1+isqrt(old))
                 left=max(left,(1174**2*z-rt)//(1174**2-435**2))
                 right=min(right,divup(1174**2*Z+rt,1174**2-435**2))
-                w+=4*max(0,min(right,MAIN_START_54)-max(left,210*C//100))
             else:left=right=0
             w+=max(0,min(right,159*C//100)-max(left,122*C//100))
             return min(w,8*k)
@@ -2887,8 +2938,9 @@ def opposed_chords(price,scale,t,rmax,rho,eps,L,lam2,penalty,cost,A0,A1,last,den
 
 
 
-MAJOR_54,MINOR_54=43500,587*190
-MAIN_START_54=210*C//100
+MM=185
+MAJOR_54,MINOR_54=43500,587*MM
+SS=MAIN_START_54=228*C//100
 # Five separate capacity-one tests, in thousandths. A body may pass several.
 WIDE=[(110,215,60,6231,7821),(115,235,106,6514,7587),
       (120,262,55,6797,7334),(125,295,70,7081,7061),(130,337,63,7364,6765)]
@@ -2942,13 +2994,92 @@ def multi(price,pay,small,broad,mt):
         need=pay*volume_cost(a,e,f,h,True)+small*volume_cost(a,e,f,C//4,True)+divup(10000*W*length,C)
         need-=wide_discount(d,b)*W
         if occupied(price,d,b,c)>=need:continue
-        require(count<20000)
+        require(count<60000)
         stack.extend(halve(lo,hi))
     print("Double-edge checks",count,flush=True)
 
+def angle58(a,b):
+    d=Q(359,3522)
+    t=a/d
+    r=a/b
+    w=d/b
+    require(1<t<=Q(8,5) and d<a<b and r<Q(3,5))
+    # The four endpoint tests. The two mixed corners agree by symmetry.
+    # Both at upper support. Compare the cosines of 2 alpha and theta.
+    require(2*r*r-1 < -t*t/3+Q(3,4)*(t-1)**2)
+    # Both at minimum. Compare 2 alpha and beta + theta/2.
+    left=Q('.57735026')*w+1-2*r*r
+    require(left>0 and 3*left**2>2*(1-w*w))
+    # One of each. Compare 3 alpha-beta and theta. Round cosine upward.
+    u=(1-r*r)*(1-w*w)
+    m=isqrt(u.numerator*10**20//u.denominator)
+    require(Q(m,10**10)**2<=u<Q(m+1,10**10)**2)
+    upper=(4*r**3-3*r)*w+(4*r*r-1)*Q(m+(4*r*r>=1),10**10)
+    require(upper < -t/3)
+
+
+def joint_check():
+    d=Q(359,3522)
+    require(93*d*Q('.081')<Q('.816'))
+    require(3*Q('.57735026')**2<1)
+    require(Q('.816')*Q('1.85')-1>Q('.403'))
+    for x,y,k in ten():
+        require(k>0 and y<=403)
+        angle58(Q(x,1000),Q(y,1000))
+    print('Support tests for wide faces',len(ten()),flush=True)
+
+def ten():
+    return [(106,191,46),(110,205,45),(115,221,66),(120,238,78),(125,255,50),
+            (130,271,83),(135,288,170),(140,304,84),(145,323,32),(150,343,13)]
+
+
+def prices56(rate):
+    return [(j*C//100,divup(p*(100000+rate),100000)) for j,p in
+        [(13,639),(15,106),(48,4460),(55,403),(81,743),(95,3384),(118,1244),
+        (132,1103),(146,4316),(162,5709),(177,5792),(191,8410),(201,4400),(222,38366),(240,1)]]
+def final_extension(A4,vsmall,den,last,rho,scale):
+    global CHARGES
+    require(MM==185 and Q(SS,C)==Q('2.28'))
+    require(Q('1.85')**2>3 and Q('.816')*Q('1.85')-1>Q('.403'))
+    require(Q('1.85')>1+Q(359,1174) and Q('.081')*Q('5.55')<Q('.816'))
+    require((Q('.866')-Q('.401'))*Q('1.22')>Q('.51'))
+    joint_check()
+    previous=CHARGES
+    CHARGES=[(x*C//1000,y*C//1000,k) for x,y,k in ten()]
+    pay,sm=27370,1810
+    p=prices56(165)
+    mt=185*C//100
+    require(0<pay<29850 and sm==1810 and mt==MM*C//100)
+    require(p==sorted(p) and p[-1][0]==240*C//100 and all(k>0 and r>C*Q(359,3522) for r,k in p))
+    multi(p,pay,sm,-1,mt)
+    other_bodies(p,75*C//100,pay,small=sm,broad=-1,tight=True)
+    affected_edges(p,75*C//100,mt,pay,10000,small=sm,broad=-1)
+    A5=(numerator(p,pay)-sm*(1-vsmall)+sum(k for _,_,k in CHARGES))/10000
+    # Finer upper sums for the two owner volumes in this test only.
+    fine=owner(75*C//100,50000)
+    fine_small=owner(C//4,50000)
+    correction=pay*(owner(75*C//100)-fine)+sm*(vsmall-fine_small)
+    require(correction>0)
+    A5-=correction/10000
+    print('Owner price improvement in trillionths',int(correction*10**8),flush=True)
+    CHARGES=previous
+    def moment(i):return i**4-(i*(i-1)//2)**2
+    trim=Q(SS,C)*rho
+    i=int(trim*den/Q('1.90'))
+    j=int(trim*den/Q('1.85'))
+    require(Q('.072')*den<i<j<last)
+    require(190*i<=100*trim*den<190*(i+1))
+    require(185*j<=100*trim*den<185*(j+1))
+    raw=12*(scale/den)**3/den*(Q('1.90')*(moment(j)-moment(i))-trim*den*(j**3-i**3)+Q('.05')*(moment(last)-moment(j)))
+    fee=8*(scale/den)**3/den*(A5-A4)*(moment(last)-moment(i))
+    require(A4<A5 and raw>fee)
+    print('Extra trim price upper billionths and split',int(A5*10**9)+1,i,j,flush=True)
+    print('Extra length and charge in trillionths',int(raw*10**12),int(fee*10**12)+1,flush=True)
+    return raw-fee
+
 def longer(A3,vsmall,den,last,rho,scale,trim,add):
     require(den==50000000 and last==4050000 and trim==Q('2.1')*rho)
-    require(Q(MAJOR_54,MINOR_54)==Q(435,587)/Q('1.90')<=Q(870,2230)<Q('.391'))
+    require(Q(MAJOR_54,MINOR_54)==Q(435,587)/Q('1.85')==Q(43500,108595)<Q('.401'))
     require(2*MAJOR_54<MINOR_54 and Q('.816')*Q('1.90')-1>Q('.215'))
     require(Q('.86602540')**2<Q(3,4) and Q('.94280904')**2<Q(8,9))
     require(Q('1.90')**2>3 and Q('.081')*(1+Q('1.9')+Q('.2')+Q('2.40'))<Q('.816'))
@@ -2966,12 +3097,12 @@ def longer(A3,vsmall,den,last,rho,scale,trim,add):
     a=(numerator(p,high)-sm*(1-vsmall)+sum(k for x,y,k in CHARGES))/10000
     require(Q('4.839426')<A3<a<Q('4.889880'))
     u=3150000
-    require(Q(u,den)==Q('.063') and MAIN_START_54==210*C//100)
+    require(Q(u,den)==Q('.063') and MAIN_START_54==228*C//100)
     first=int(trim*den/2)
     b=int(trim*den*10/19)
     require(u<=first<b<last and 2*first<=trim*den<2*(first+1))
     require(19*b<=10*trim*den<19*(b+1))
-    require(Q(MAIN_START_54,C)*rho==trim)
+    require(Q(MAIN_START_54,C)*rho==Q('2.28')*rho and trim==Q('2.10')*rho)
     def moment(i):
         return i**4-(i*(i-1)//2)**2
     raw=12*(scale/den)**3/den*(2*(moment(b)-moment(first))-trim*den*(b**3-first**3)+Q(1,10)*(moment(last)-moment(b)))
@@ -2980,7 +3111,7 @@ def longer(A3,vsmall,den,last,rho,scale,trim,add):
     require(raw>charge+lost)
     print('Five widths, upper billionths, levels and trim crossings',int(a*10**9)+1,last-u,first,b,flush=True)
     print('Extended edges, deletion, band discount in trillionths',int(raw*10**12),int(charge*10**12)+1,int(lost*10**12)+1,flush=True)
-    return raw-charge-lost
+    return raw-charge-lost+final_extension(a,vsmall,den,last,rho,scale)
 
 
 def second_clear(price,rho):
@@ -3400,7 +3531,7 @@ def packing():
     print("Packing deficit in units of 1e-12, rounded down:",
           int(10**12*beta/(1+beta)))
     print("Reciprocal deficit, upper thousandths",int(1000*(1+beta)/beta)+1)
-    ceiling=Q(14987,14988)
+    ceiling=Q(14939,14940)
     require(1/(1+beta)<=ceiling)
     print(json.dumps({"interval":["4000/4671",str(ceiling)]}))
 
