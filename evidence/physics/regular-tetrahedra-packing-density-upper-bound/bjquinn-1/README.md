@@ -3,12 +3,14 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{14781}{14782}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{14674}{14675}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/14782$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/14675$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Section 5.33 increases the proposed minimum empty fraction from $1/14899$ to $1/14782$ with all orientations and translations allowed. It uses the curvature of the measuring sphere to reduce an overlap allowance and gives the final rank tests, four-neighbor comparisons and density estimate. Earlier numerical tables describe intermediate results.
+**Update.** Section 5.34 raises the proposed minimum empty fraction from $1/14782$ to $1/14675$ for unrestricted rotations and translations. The proof separates two ranges of the third edge distance. It also uses the fact that an area and a volume measured at one position must come from that same position. Earlier numerical tables describe intermediate results.
+
+**Previous update.** Section 5.33 increases the proposed minimum empty fraction from $1/14899$ to $1/14782$ with all orientations and translations allowed. It uses the curvature of the measuring sphere to reduce an overlap allowance and gives the final rank tests, four-neighbor comparisons and density estimate. Earlier numerical tables describe intermediate results.
 
 **Previous update.** Section 5.32 increases the proposed minimum empty fraction from $1/14924$ to $1/14899$ for arbitrary rotations and translations. Four pieces in one of the difficult local configurations would require more than a full circle. Eliminating that configuration strengthens both the four- and five-piece estimates. The final parameters, new subdivision rules and changes to earlier calculations are in Section 5.32. Earlier numerical results are retained to explain the intermediate bounds.
 
@@ -3334,6 +3336,132 @@ $$
  \phi_T\le \frac{14781}{14782}.
 $$
 The finite-family count and limiting argument are unchanged, with all rotations and translations allowed.
+
+### 5.34. Using the same position for area and volume
+
+This section raises the right side of (3) to $\varepsilon_+=.001765$. Keep the local bounds of Section 5.32 and the curved strip of Section 5.33. We first give the revised geometric comparisons, then a way of verifying the edge rectangles faster and the new vertex estimate required to use this gain globally.
+
+#### Edge measurement
+
+In Sections 4.2 and 4.3 apply **plus_sides** in six passes with successive targets
+$$
+ .001590,\ .001710,\ .001735,\ .001738,\ .001752,\ .001765.
+$$
+Start with the central estimate alone. In every subsequent pass use the preceding fraction at each side. The comparisons independent of those passes use the highest threshold. Retain $k=1.174$, $d=.359$, $t=.870$. The four radii for Section 4.2 are
+$$
+ .125(1.007),\quad .173(1.007),\quad .244(1.0125),\quad .426 .
+$$
+In particular with $r=.24705$ the third comparison gives
+$$
+ .10817 r^3+.003504\big((.815-r)/1.685\big)^3>.001765210 .
+$$
+
+In Section 4.3 use a scale factor $z=1.016$ through the row ending at 75, and $z=1.0125$ after that. The intervals still overlap at 75. Each factor for the first three ranks is at most $z$, and the last three rows start no earlier than the new third rank radius. Use the affine upper bound of Section 5.32. The changed nominal radii and successive upper cuts for the last slot, in the notation of the cap table, are
+$$
+\begin{array}{c|r|l}
+ [i,j]&\text{radius in units of }z/1000&\text{cuts in thousandths}\\ \hline
+ [150,190]&443&275,\ 551\\
+ [225,244]&484&253,\ 507\\
+ [365,443]&533&458
+\end{array}
+$$
+For each row the final cut times its nominal radius is at least $244000$. Use the weights and bounds in **tests** in **local_shell**. All convex exclusions, coverage and exterior corrections are repeated. The 55 comparisons use 77,444 rectangles. Including the two side credits, the minimum exceeds $.00176517$.
+
+In Section 4.5 the strict upper bounds on the ordered entry distances are now
+$$
+ .089,\qquad .137,\qquad .216,\qquad .331 .
+$$
+If one fails, the corresponding lower bound for empty volume from the axial tests is at least, respectively,
+$$
+ .001786376,\qquad .001793684,\qquad .001776075,\qquad .001778603 .
+$$
+The fourth uses (A4) with $H=.702$, $m=2$, $t_0=.351$ and $D=.023$. Use the last-slot volume credit of Section 5.33 unchanged.
+
+The **LATE** tree starts with $[0,331],[0,216],[0,137]$ for entries four, three, two in thousandths. As before, only the first two pieces are reordered by line distance, and the earlier of their entries is bounded by 89. There is an additional kind of split. Tag 4 divides the range of **line distance** of the third piece in entry order at 190, initially from 0 to 540. Both children include the cut. A leaf with range $[g,h]$ may also intersect the third entry range with $[0,h]$ since distance to the wedge is at most distance to its edge line. This imposes no additional lower bound on its entry. For thresholds $x\le y$, $x\le0$, the line distance $D_3$ satisfies
+$$
+ 8D_3^2=8x^2+(x+3y)^2.
+$$
+Thus **joint_region** uses the usual lower and upper bounds on each square over a rectangle to reject only distances outside the specified range. The reference inequalities on the first two slots and the last-slot credit are unaffected. This gives 129 terminal comparisons over 1,273,063 rectangles with a minimum of at least $.001765102$.
+
+In Section 4.6 allow $.248$ in the third slot since $.24705<.248$. Keep $.126,.175,.331$ in the other slots and the fifth-slot adjustment of Section 5.32. Over 9,175 rectangles the lower bound is still at least $.001795805$. This completes (3) at the new threshold.
+
+#### One position determines both area and volume
+
+Here is a faster way of certifying some of the same rectangles in Section 5.3. It does not alter any price or hypothesis. The two incident thresholds and the length cannot simultaneously take their low values in the area term and their high values in the volume and length terms.
+
+Use physical coordinates in the current local units. For a feasible choice write
+$$
+ x\le \xi\le X,\qquad y\le\eta\le Y,\qquad w\le\lambda\le L
+$$
+for the two incident thresholds and the length, respectively. Write $F$ for the weighted area fractions with three thresholds, $V$ for the weighted two-plane volume fractions at $h$ and (when used) $.25$, and $c$ for the length coefficient before division by two. Use the same weights throughout, in the integer price units of **affected_edges**. Keep every fixed discount from the original comparison valid throughout the rectangle.
+
+Apply the refinement only when both **extra** and **whole** are false. Let $B$ be the computed upper bound on half the chord, $M$ the end trim and $H$ the largest priced radius. We have $M-B+w\ge0$ in these calls. At $\lambda=w$ the program forms a lower bound $q$ by rounding
+$$
+ .81649658(M-B+w)-(X+Y)/2
+$$
+downward, possibly also to a coarser grid. Put
+$$
+ z(\lambda)=\min\{H,\min(q,H)+.816(\lambda-w)\}.
+$$
+This threshold is valid by Section 5.3, since the true half chord is at most $B$ and $\sqrt{2/3}>.81649658>.816$. When there is no cutting end plane we may impose this threshold as well. It is sufficient to lower bound
+$$
+ F(\xi,\eta,z(\lambda))-V(\xi,\eta)-c\lambda/2
+$$
+before the fixed discounts. The earlier rectangle bound uses $F(x,y,z(w))-V(X,Y)-cL/2$ with outward rounding.
+
+**Bounds on increments.** Enlarge each of the three threshold intervals to multiples of $1/32$ by rounding outward. For the third one first bound the top by adding $.816(L-w)$ rounded upward to $\min(q,H)$ and then capping at $H$. Consider a single radius $R$ and one threshold $t$ in its enlarged interval $[i,j]$. If the interval is not strictly inside $(-R,R)$ take the lower slope zero by monotonicity. Otherwise fix the remaining thresholds at values at least $u,v$. For the first of them the allowed half angle on the boundary circle of the moving plane is at least
+$$
+ \alpha(t,u)=\arccos\!\left(\operatorname{clamp}_{[-1,1]}
+  \frac{-t-3u}{\sqrt{8(R^2-t^2)}}\right).
+$$
+This follows by projecting its inward normal perpendicular to the moving normal, using their dot product $-1/3$. Bound the numerator above by $n=-i-3u$. Take $|t|$ as large as possible for $n\ge0$ and as small as possible for $n<0$ in the denominator. The resulting upper bound on the quotient gives a lower bound $a$ for the half angle. Obtain $b$ for the other half angle in the same way.
+
+The projected unit normals have dot product $(-1/3-1/9)/(1-1/9)=-1/2$. Thus a lower bound for the angular length allowed by both constraints is
+$$
+ J=\max\{0,\ 2(a+b-\pi),\ \min(2a,2b,a+b-2\pi/3)\}.
+$$
+The second term follows by inclusion and exclusion on the circle. The third uses the intersection of two real intervals of half lengths $a,b$ whose centers are $2\pi/3$ apart. This intersection projects onto the circle without repetition except possibly at endpoints. Surface integration in parallel strips gives a lower slope $J/(4\pi R)$ for the area fraction. For the two-plane volume test the corresponding slice is a disk segment cut by just one other plane. Its angular factor $\alpha-\sin\alpha\cos\alpha$ is increasing on $[0,\pi]$. Hence a lower slope for that volume fraction is
+$$
+ \frac{3(R^2-\max(i^2,j^2))}{4\pi R^3}
+ (a-\sin a\cos a).
+$$
+These are bounds on increments by integration. No derivative at contact is required.
+
+Use the angle and segment enclosures of Section 3, subtracting 100 units in the angle scale from **angle_only** or the segment component of **parts** and bounding below by zero. The former computes the same first component as **parts**. Use **PI** plus one unit where an upper bound on $\pi$ is needed. The slopes are rounded down in units of $W$ per unit of unscaled distance, with coordinates in the program divided by $C$.
+
+Sum the respective slopes with the positive prices to get $F_1,F_2,F_3$ and $V_1,V_2$. Compare $F$ with its lower corner by increasing one threshold at a time. Compare $V$ with its upper corner the same way. For instance, the improvement in the first variable is at least
+$$
+ F_1(\xi-x)+V_1(X-\xi)\ge\min(F_1,V_1)(X-x).
+$$
+Whenever $z$ can reach $H$, every third slope vanishes by the interval rule. Otherwise its displacement is $.816(\lambda-w)$. We can therefore add the following to the earlier lower bound, rounding down throughout,
+$$
+ \min(F_1,V_1)(X-x)+\min(F_2,V_2)(Y-y)
+ +\min(.816F_3,c/2)(L-w).
+$$
+The program tries this when the old comparison failed and the widths are at most $1/8$. If the new comparison fails, it subdivides as before.
+
+#### Using the gain near vertices
+
+Use the vertex accounting of Sections 5.26 and 5.28. Increase the cutoff for the $.019$ allowance from $.112r_*$ to $.162r_*$. A void point this near a vertex is less than $.219\rho$ away. In units of $\rho$, each first-family center on an incident edge is at least $1.22$ from the vertex while the measuring radius is at most one. Thus no such center reaches the point since $.219+1<1.22$. Nonincident edges are out of range by the altitude bound. For the second family the same direction test still allows at most one incident edge, since the half angle is less than $30^\circ$. This costs at most $.0137$, and we continue to reserve the separate $.001$.
+
+Use units of $\rho$ and the cone at the vertex, which suffices since $(2.68+.219)\rho<.816$. With $h=.8$ write $x=s_h-h$ on each ray as in Section 5.28. Then $|x|\le .219$. The same ray on every larger test II sphere satisfies $s_R\ge R+x$ by the reverse triangle inequality. On the part of the cone where $l\le x\le u$, radial integration at $h$ and projection perpendicular to the ray at $R$ give the following lower bound for area payment less volume charge, per unit fraction of the cone's solid angle,
+$$
+ \omega\sum_R a_R (1+l/R)^2-.303(.043871)(1+u/h)^3 .
+$$
+Here $a_R$ are the weights of Section 5.31, and the lower and upper solid angle fractions are $\omega$ and $.043871$. Partition directions by the 438 successive intervals of width $.001$ from $-.219$ to $.219$, assigning shared endpoints to just one interval. In each interval the expression is at least $.040786433$. Multiplying each estimate by the corresponding fraction of the cone and summing therefore covers $.0137+.019+.001=.0337$.
+
+Finally take
+$$
+ \varepsilon=.001559,\quad\gamma=.001765/.001559,\quad
+ \kappa=1.104,\quad g_+=1.131958 .
+$$
+As before $1<g_+\le\gamma$ and $(g_++\kappa)^2\le4\kappa\gamma$. Include the new cutoff in the list of breakpoints. The three first-family vertex costs in billionths are at most $8236126,6881459,1632611$, respectively, against allowances of at least $9160404,7472961,2410632$. The second-family check uses $1.131958(403962)<482126$. The integrated charge stays the same because $\kappa$ stays the same.
+
+In trillionths the lifted sum before face terms is at least $767215599$ and the face term remains $8152000$. With the remaining terms as in Section 5.33, the reciprocal deficit is less than $14674.837$. The same finite-family count and limit give
+$$
+ \phi_T\le\frac{14674}{14675}
+$$
+for arbitrary rotations and translations.
 
 ## 6. Reproduction and rounding
 
