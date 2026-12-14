@@ -3,12 +3,14 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{15765}{15766}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{15675}{15676}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/15766$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/15676$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** The proposed empty fraction is $1/15766$, previously $1/15949$. Section 4.3 tests a larger sphere even when a face ends just outside the smaller ball. It uses a single area allowance for all selected pieces that can pass around that face. Sections 4.5 and 4.6 adjust the fourth and fifth neighbor thresholds. Section 5.28 extends the close-vertex estimate. Independent review of the geometric argument is needed.
+**Update.** The proposed minimum empty fraction rises from $1/15766$ to $1/15676$ for arbitrary orientations. Section 4.5 uses two different edge-line distances to bound the two closest neighbors jointly while still checking one neighbor at a time. Sections 4.2 to 4.6 adjust the entry distances, one cap test and the local coefficients. Section 5.28 changes the close-vertex cutoff and the allowance there. These geometric steps still require independent review.
+
+**Earlier update.** The proposed empty fraction is $1/15766$, previously $1/15949$. Section 4.3 tests a larger sphere even when a face ends just outside the smaller ball. It uses a single area allowance for all selected pieces that can pass around that face. Sections 4.5 and 4.6 adjust the fourth and fifth neighbor thresholds. Section 5.28 extends the close-vertex estimate. Independent review of the geometric argument is needed.
 
 **Earlier update.** The proposed empty fraction was $1/15949$, previously $1/16855$. Sections 4.2–4.6 test additional balls along a single edge. In particular the fourth and fifth neighbors can no longer take their respective worst positions independently. Section 5.28 carries the increased local estimate through the overlap calculation. The geometry remains subject to independent review.
 
@@ -427,7 +429,7 @@ For the $x$ partial intersect the $x$ interval with $[-r,r]$. The function $B$ i
 - For an unclipped cosine $n/\sqrt m$ put $k=m-n^2>0$. The arctangent argument is the smaller of $\sqrt k/|n|$ and its reciprocal. Treat the zero numerator directly. Set $R=\lfloor S\sqrt k\rfloor$. For $k\le n^2$, use $\lfloor R/|n|\rfloor$, which rounds the scaled argument down within one unit. For $k>n^2$, use $\lfloor |n|S^2/R\rfloor$. Before the division is rounded, its excess over $|n|S/\sqrt k$ is $(|n|S/\sqrt k)(S\sqrt k-R)/R<1$, since $R\ge S$. Rounding down therefore leaves absolute error below one unit. In this branch $R\ge |n|S$, so the table argument never exceeds $S$. The clipped cosines are handled directly.
 - Tabulate $\arctan(j/1024)$ with 24 terms, first subtracting $\pi/4$ by the addition formula if $j/1024>1/2$. The omitted term is below one unit. Including rounding and the possible $\pi/4$ correction gives error below 3 units. For the approximated argument, subtract the angle at the nearest lower grid point. The residual tangent $v$ lies in $[0,1/1024]$ by the subtraction formula. Round $Sv$ down within one unit. The cubic $v-v^3/3$ has derivative in $[0,1]$ here and its truncation error in scaled units is at most $S/(5\cdot1024^5)<1$. A single integer division rounds the cubic term within one unit. The arctangent is 1-Lipschitz, and the quadrant changes use only the rounded $\pi$ or its half. Thus the same 20-unit allowance covers the total angular error.
 - For an unclipped argument, $\sin b\cos b=n\sqrt{m-n^2}/m$. The rounded radical and signed integer division together cost at most two units since $|n|/m\le1$. Thus 25 units cover the angle or segment factor. Derivative endpoints are padded by 100 units before scaling by the remaining nonnegative factors. All subsequent divisions for bounds round outwards, including when a signed term is subtracted.
-- Each surface value costs less than 80 units from the formula since $|x|/r,|y|/r\le1$. Each solid value costs less than 110 since $r\le1$ and the coefficients of the two segment factors have absolute value at most $1/2$ each. The leading volume term and at most 100 additional terms with sum of absolute weights at most 96 after expanding the direction tests, plus integer divisions, are covered by the added 40,000 units. When subtracting core credit the program uses PI minus one and rounds the credit down. For a signed integer table entry $b$ it uses $\mathrm{PI}\, b-|b|$ as a lower bound for $\pi S b$ before dividing by $10^7$.
+- Each surface value costs less than 80 units from the formula since $|x|/r,|y|/r\le1$. Each solid value costs less than 110 since $r\le1$ and the coefficients of the two segment factors have absolute value at most $1/2$ each. The leading volume term and at most 100 additional terms with sum of absolute weights at most 96 after expanding the direction tests, plus integer divisions, are covered by the added 40,000 units. There is one exception to this uniform padding. For the Section 4.5 tests there are no direction terms. With nonnegative weights $p_i$ in actual units the checker adds $200+\lceil 200\sum p_i\rceil$ instead. This exceeds the accumulated formula error $110(1+\sum p_i)$. The divisions in the sum round each deducted quantity down separately, so no further rounding can lower this upper bound. When subtracting core credit the program uses PI minus one and rounds the credit down. For a signed integer table entry $b$ it uses $\mathrm{PI}\, b-|b|$ as a lower bound for $\pi S b$ before dividing by $10^7$.
 
 ## 4. A larger sphere bounding void in a smaller ball
 
@@ -436,9 +438,9 @@ Here there is no restriction on the number of neighboring tetrahedra. Take a mea
 Set the center to zero and work in units of $R$. Let $U(l)$ be uncovered volume up to radius $l$, divided by the volume of the **unit** ball. The claim is
 $$
  U(t)\ \ge\ \varepsilon_+,\qquad
- t=0.870,\quad \varepsilon_+=0.001670 . \tag{3}
+ t=0.870,\quad \varepsilon_+=0.001680 . \tag{3}
 $$
-For clarity $\varepsilon=.001559$ remains the original, weaker normalization throughout Section 5. The larger constant $\varepsilon_+$ will be used through a multiplier in Section 5.28. In the rest of Section 4, prove the result twice with threshold $e$, first $.001590$, then $.001670$.
+For clarity $\varepsilon=.001559$ remains the original, weaker normalization throughout Section 5. The larger constant $\varepsilon_+$ will be used through a multiplier in Section 5.28. In the rest of Section 4, prove the result twice with threshold $e$, first $.001590$, then $.001680$.
 
 ### 4.1. Geometry of an additional face
 
@@ -486,7 +488,7 @@ As in Section 3.2 we may initially enlarge distant two-plane wedges in the **uni
 
 Assume $U(t)<e$. Use $z_0=1.007$. We claim that at least $j$ neighbors enter before $r_j$ for $1\le j\le4$, where
 $$
- (r_1,r_2,r_3,r_4)=(.125z_0,.173z_0,.244z_0,.430).
+ (r_1,r_2,r_3,r_4)=(.125z_0,.173z_0,.244z_0,.431).
 $$
 **Extra void outside a smaller ball.** Suppose $U(r)\ge B$, where $0<r<k-d=.815$. In the first pass require $B>.001590$. In the second, take
 $$
@@ -496,7 +498,7 @@ Place centers at the two positions at signed distances $\pm p$ along the owner's
 $$
  k-p-d(1-a)=ka .
 $$
-The strict inequality in the original test supplies strictness, and the physical radius decreases. The first pass thus gives at least $.001590 a^3$ in each ball of radius $ta$. These two smaller balls are disjoint in their interiors from each other and the central ball of radius $r$, and $p+ta\le t$. Thus it suffices to verify $B+2(.001590)a^3>.001670$. The routine **plus_sides** checks both passes at once.
+The strict inequality in the original test supplies strictness, and the physical radius decreases. The first pass thus gives at least $.001590 a^3$ in each ball of radius $ta$. These two smaller balls are disjoint in their interiors from each other and the central ball of radius $r$, and $p+ta\le t$. Thus it suffices to verify $B+2(.001590)a^3>.001680$. The routine **plus_sides** checks both passes at once.
 
 All these side measurements apply to the original packing. Enlarging a piece to a cap and deleting only swallowed pieces increases coverage pointwise in the ball where that replacement is made. A central lower bound obtained after such a change is therefore valid for the original central ball. Equivalently, in a contradiction the upper bound on void inside each smaller concentric ball still holds after the change. We never apply the shifted vertex assumption to an artificial cap.
 
@@ -543,7 +545,7 @@ Suppose there is an exception. Choose a radius $r_0$ according to the first plan
 | 125–150 | 430 | 2 | 2311191 |
 | 150–190 | 444 | 2 | 1980266 |
 | 190–225 | 465 | 2 | 1781041 |
-| 225–244 | 486 | 1 | 1652056 |
+| 225–244 | 486 | 1 | 1662078 |
 | 244–300 | 490 | 1 | 1692146 |
 | 300–365 | 513 | 1 | 1711313 |
 | 365–443 | 534 | 1 | 1730331 |
@@ -630,7 +632,7 @@ checks the defining inequality by squaring, and bounds $E$ upward using the lowe
 
 Use (5) with all the listed atoms for the selected pieces. Subtract the sum of $p_iE_i$ for exterior atoms, and omit these atoms entirely when bounding extra pieces. Indeed the sum of the included exterior fractions besides the owner is at most $1-\alpha+E_i$, giving exactly this correction.
 
-All extra pieces with entry distance at most $.9$ are checked for $J\le0$ with the same threshold truncation and with exterior atoms omitted. Their entry distances are at least the lower endpoint of the final selected slot by the ordering. For more distant wedges project along the edge line, and for caps along any direction parallel to the plane. On an occupied fiber at projected radius $z$ the entire chord is occupied and $z\ge s>.9$ in subball units. The volume and surface contributions per projected area are $3(2\sqrt{1-z^2})/(4\pi)$ and $2/(4\pi\sqrt{1-z^2})$ respectively. Their ratio $3(1-z^2)$ is below the weight on $F_1$ in each test. This proves nonpositivity of all extra terms. The 54 tests use 74,066 rectangles. All bounds in the table in the program are used directly. Multiply the resulting central lower bound after exterior charges by $r_0^3$ to obtain $B$ in Section 4.2 and apply **plus_sides**. The minimum after this step exceeds $.001675$. Each row excludes its exception in both passes.
+All extra pieces with entry distance at most $.9$ are checked for $J\le0$ with the same threshold truncation and with exterior atoms omitted. Their entry distances are at least the lower endpoint of the final selected slot by the ordering. For more distant wedges project along the edge line, and for caps along any direction parallel to the plane. On an occupied fiber at projected radius $z$ the entire chord is occupied and $z\ge s>.9$ in subball units. The volume and surface contributions per projected area are $3(2\sqrt{1-z^2})/(4\pi)$ and $2/(4\pi\sqrt{1-z^2})$ respectively. Their ratio $3(1-z^2)$ is below the weight on $F_1$ in each test. This proves nonpositivity of all extra terms. The 54 tests use 74,106 rectangles. All bounds in the table in the program are used directly. Multiply the resulting central lower bound after exterior charges by $r_0^3$ to obtain $B$ in Section 4.2 and apply **plus_sides**. The minimum after this step exceeds $.001685$. Each row excludes its exception in both passes.
 
 ### 4.4. Tips entering near the outer sphere
 
@@ -665,7 +667,7 @@ Return to the unit ball, undoing changes made only for Section 4.3. Under the sm
 
 For $j=1,2,3,4$ the required strict upper bounds on $s_j$ are
 $$
-(c_1,c_2,c_3,c_4)=(.087,.134,.214,.337).
+(c_1,c_2,c_3,c_4)=(.087,.135,.215,.338).
 $$
 We prove them in the ball of radius $.815$ where no tip enters. This will also give a better lower bound on the inner volume terms of (5).
 
@@ -719,7 +721,7 @@ The coefficients in the last sum add to zero and all positive coefficients prece
 
 The neighbor can occupy at most a cap of height $e=(t-s)_+$ in each ball. In our volume units this costs $e^2(3r_i-e)/4$ up to $e=2r_i$, and at most the entire $r_i^3$ beyond that. Both are at most $3r_i e^2/4$. Subtract these allowances from the void after deleting $T$, use $\sum r_i\le H$, and add the disjoint volumes to obtain (A4).
 
-For the fourth rank, take $H=.702$, $m=2$, $t_0=.351$, $s=.337$. The resulting lower bound is $.0016784403012>e$. This rules out $s_4\ge.337$.
+For the fourth rank, take $H=.702$, $m=2$, $t_0=.351$, $s=.338$. The resulting lower bound is $.0016926558012>e$. This rules out $s_4\ge.338$.
 
 ##### Earlier ranks by testing both ends
 
@@ -738,25 +740,51 @@ $$
 $$
 
 
-Use $n=5$, $H=.815$ and $s=c_j$ for each of the first three ranks. The respective lower bounds from (B) exceed $.001697,.001675,.001680$, proving all three restrictions.
+Use $n=5$, $H=.815$ and $s=c_j$ for each of the first three ranks. The respective lower bounds from (B) exceed $.001697,.001709,.001703$, proving all three restrictions.
 
 **Improved volume allowances in (5).** For a volume atom with radius $l\le.815$, let $z$ be a lower bound on $s_4$, rounded down on the $1/C$ grid. For each $m=1,2,3,4$ take $t_0$ to be the grid floor of $\min(l/m,1.042z)$ and set $H=mt_0$. Apply (A4) with $s=z$, using zero if $z$ or $t_0$ is zero. Since $U(l)\ge U(H)$, replace the single-ball allowance $\delta_4\min(l,s_4)^3$ by the largest of these four bounds and zero. The function **bonus_value** works in units of $1/(4\cdot10^6 C^3)$ and **joint_region** subtracts the weighted allowance rounded down. This uses a constant bound on the whole threshold rectangle, so no derivative of this allowance is needed.
 
+Use (5) with $T=.870$ and this new allowance for slot four. Every test has weight at least $.0056$ on $F_1$, so (T) bounds the contribution of each remaining tip by zero.
 
+#### Comparing two edge lines at different radii
 
-
-
-
-
-
-
-Use (5) with $T=.870$ and this new allowance for slot four. Every test has weight at least $.0056$ on $F_1$, so all other pieces contribute nonpositively. Put the first two arrivals in slots one and two in increasing order of **line** distance. By (1) and $x_2\le0$ their thresholds satisfy
+Put the first two arrivals in slots one and two in increasing order of **line** distance, denoted $d_1\le d_2$. Both distances are below $.54$. Their entry order may be different. The thresholds are $x_i=-a_i\le0$ and $y_i$. If $d_1>0$ and $y_1\ge a_1/3$, use (A) in Section 1.3 at $D=d_2$ to get
 $$
- \max(0,y_1+1.667x_1)+1.633x_2\le0 .
+ A_{d_2}(d_1)\le a_1+a_2,\qquad
+ f(z)=\frac{\sqrt8}{\sqrt{9+6z+9z^2}},\quad A_D(d)=d f(d/D).
 $$
-Subtract a nonnegative multiple of this expression when bounding the sum as in Section 3.3.
+In particular the constant in the bound grows as the second line moves away. To use it while maximizing over the slots separately, fix any reference distance $R>0$ and define
+$$
+ G_R(d)=d f(\min(1,d/R)),\qquad P_R(d)=G_R(d)-d/\sqrt3.
+$$
+Then $P_R\ge0$ since $f$ is decreasing on $[0,1]$ and $f(1)=1/\sqrt3$. Define $E_R$ for slot one to be $\max(0,G_R(d_1)-a_1)$ if $y_1\ge a_1/3$, and zero otherwise. We claim
+$$
+ E_R+x_2-P_R(d_2)\le0. \tag{L}
+$$
+If $E_R=0$ this follows immediately. Otherwise $d_2\ge d_1>0$ and (A) applies. If $R\le d_2$ then $G_R(d_1)\le A_{d_2}(d_1)$, which suffices. For $R>d_2$ it suffices to show
+$$
+ G_R(d_1)-A_{d_2}(d_1)\le G_R(d_2)-d_2/\sqrt3.
+$$
 
-The tree `LATE` uses coordinates $s_4\in[l,h]$, $s_3\in[u,v]$, $s_2\in[w,b]$ in the original order of entry, starting with $[0,c_4],[0,c_3],[0,c_2]$. Axis 0, 1 or 2 subdivides the corresponding interval in two closed halves. Axis 3 considers the two possible slots for the first arrival. Skips for $u\ge h$, $w\ge v$ or $w\ge h$ are valid by closure from strict orders of the scalar coordinates, as in Section 3.3. Put $r=\min(b,v,h)$. Before splitting on the order of the first pair, both slots use $[0,r]$. After splitting, use $[0,\min(c_1,r)]$ for the earlier and $[w,r]$ for the later slot. Use $[u,\min(v,h)]$ and $[l,h]$ for the final two slots. The 84 leaves give the measures, coupling coefficient and four upper bounds with the same scaling as in Section 3.3. Over 503,048 rectangles the minimum certified void is at least $.001670137>e$.
+Put $a=d_2/R$ and $v=d_1/d_2$. Both are in $(0,1]$. Write $D(z)=9+6z+9z^2$ and let $p,q,r,s$ be the positive square roots of $D(av),D(v),D(a),D(1)$ respectively. After division by $\sqrt8\,d_2$, the required inequality is
+$$
+ v(1/p-1/q)\le 1/r-1/s .
+$$
+For $0\le z\le1$, the identity $D(zv)-vD(z)=9(1-v)(1-z^2v)\ge0$ gives $p^2\ge vr^2$ and $q^2\ge vs^2$. Thus $pq\ge vrs$ and $p+q\ge v(r+s)$. Also
+$$
+ v(q^2-p^2)=6v^2(1-a)+9v^3(1-a^2)\le v^2(s^2-r^2).
+$$
+Rationalizing the left difference of reciprocals gives numerator $v(q^2-p^2)$ and denominator $pq(p+q)\ge v^2rs(r+s)$. This proves (L). We may subtract any nonnegative combination of (L) from the sum to be bounded above. Each term now involves only one neighbor.
+
+**Enclosing the correction.** For a threshold rectangle $x\in[A,B]$, $y\in[C_0,D_0]$ with $B\le0$, put $u=A+3C_0$, $v=B+3D_0$. The function $G_R$ is increasing. Below $R$ the derivative is $\sqrt8(9+3z)/(9+6z+9z^2)^{3/2}$ at $z=d/R$. Above $R$ the function is linear and it is continuous at $R$.
+
+* For slot one, use $\sqrt{x^2+\max(0,x+3y)^2/8}$ in place of $d_1$ inside the positive part. When $y<a_1/3$ this gives $a_1$ and the result is zero since $f(0)<1$. Everywhere else the distance is unchanged. A lower bound for $E_R$ is therefore $\max(0,G_R(\sqrt{B^2+\max(0,u)^2/8})+A)$.
+* For slot two, enclose $d_2$ in $[l,h]$ by rounding the square roots of $B^2+\max(0,u,-v)^2/8$ down and $A^2+\max(u^2,v^2)/8$ up. If $l\ge R$, $P_R$ vanishes. Otherwise use $P_R(d_2)\le G_R(\min(R,h))-l/\sqrt3$. Only the linear term $x_2$ needs to enter the derivative calculation.
+
+Use the $1/C$ grid, $C=10^8$. The routine **reference_value** rounds $CG_R(d)$ down by integer division and integer square root. For integers $X=Cd$ and $Y=CR$, it takes the square root of $X^2/3$ when $X\ge Y$, and of $8X^2Y^2/(9Y^2+6XY+9X^2)$ otherwise. Add one unit when an upper value is needed. The multiplier of a signed correction is rounded with the same sign adjustment for $\pi$ as in Section 3.5. These bounds are constant over the rectangle apart from the explicit linear term.
+
+
+The tree `LATE` uses coordinates $s_4\in[l,h]$, $s_3\in[u,v]$, $s_2\in[w,b]$ in the original order of entry, starting with $[0,c_4],[0,c_3],[0,c_2]$. Axis 0, 1 or 2 subdivides the corresponding interval in two closed subintervals. Axis 3 considers the two possible slots for the first arrival. Skips for $u\ge h$, $w\ge v$ or $w\ge h$ are valid by closure from strict orders of the scalar coordinates, as in Section 3.3. Put $r=\min(b,v,h)$. Before splitting on the order of the first pair, both slots use $[0,r]$. After splitting, use $[0,\min(c_1,r)]$ for the earlier and $[w,r]$ for the later slot. Use $[u,\min(v,h)]$ and $[l,h]$ for the final two slots. The 87 leaves give the measures, the reference distances and their coefficients, and the four upper bounds. The reference distances are in ten-thousandths. Weights, coefficients and bounds are in ten-millionths. Over 666,234 rectangles the minimum certified void is at least $.001680186>e$.
 
 ### 4.6. Five selected neighbors and arbitrary extra pieces
 
@@ -764,8 +792,8 @@ It remains to consider at least five neighbors other than tips entering the open
 
 Use $T=.870$. For the first three entries take outward bounds $.126,.175,.246$ by Section 4.2. Split on the fifth non-tip entry $s_5$.
 
-* If $s_5<.702$, take $s_4<.430$ by Section 4.2. A fifth arrival by $.443$ must be a wedge with line distance below $.54$ by Section 4.3, which applies to every such neighbor. For later arrivals allow caps, wedges out to line distance one, and the three-plane corrections below.
-* If $s_5\ge.702$, the open ball of radius $.702$ contains no other neighbor than the four early wedges. Applying (A4) with the same parameters as in Section 4.5 forces $s_4<.337$. For the fifth slot we may now use the weaker bound for the entire entry range through $.870$.
+* If $s_5<.702$, take $s_4<.431$ by Section 4.2. A fifth arrival by $.443$ must be a wedge with line distance below $.54$ by Section 4.3, which applies to every such neighbor. For later arrivals allow caps, wedges out to line distance one, and the three-plane corrections below.
+* If $s_5\ge.702$, the open ball of radius $.702$ contains no other neighbor than the four early wedges. Applying (A4) with the same parameters as in Section 4.5 forces $s_4<.338$. For the fifth slot we may now use the weaker bound for the entire entry range through $.870$.
 
 The two lists of upper bounds in units of $10^{-7}$, in this order, are
 $$
@@ -796,7 +824,7 @@ Here $V_t$ is the two-plane volume divided by the volume of the unit ball, with 
 
 For each strip the checker rounds the surface allowance up after multiplying by the weight of $F_1$, then subtracts the lower bound on removed volume. It tightens the fifth bound by the **maximum** of these corrections before checking the two-plane objective for this $a$ interval and all $b$ from $b_0$ to one, without a line-distance restriction.
 
-The fifth estimate applies individually to every further non-tip piece entering by $t$, since only that piece's parameter ranges entered its verification. Adding back at most $.002370\sum_j q_j l_j^3$ still leaves the bound negative. Only the actual fifth slot receives the credit in (5). Pieces farther away have $V_T=0$ and hence $J\le0$. The final 9,328 rectangles give a lower bound in (5) of at least $.001735262>e$, proving (3).
+The fifth estimate applies individually to every further non-tip piece entering by $t$, since only that piece's parameter ranges entered its verification. Adding back at most $.002370\sum_j q_j l_j^3$ still leaves the bound negative. Only the actual fifth slot receives the credit in (5). Pieces farther away have $V_T=0$ and hence $J\le0$. The final 9,394 rectangles give a lower bound in (5) of at least $.001735262>e$, proving (3).
 
 ## 5. Global charge to edge length
 
@@ -2584,25 +2612,25 @@ The three lower bounds per failed face in trillionths are now 10,368,556 for one
 
 ### 5.28. Carrying the stronger edge estimate through overlapping measurements
 
-Write $\varepsilon=.001559$ as before and $\varepsilon_+=.001670$ as in (3). Keep the normalization $P=(4\pi/3)\varepsilon$ for all volume and face terms in (15). Set
+Write $\varepsilon=.001559$ as before and $\varepsilon_+=.001680$ as in (3). Keep the normalization $P=(4\pi/3)\varepsilon$ for all volume and face terms in (15). Set
 $$
- \gamma=\varepsilon_+/\varepsilon,\qquad q_0=1.034987,\qquad
- g_+=2q_0-1=1.069974.
+ \gamma=\varepsilon_+/\varepsilon,\qquad q_0=1.038081,\qquad
+ g_+=2q_0-1=1.076162.
 $$
 The check gives $1<g_+\le q_0^2\le\gamma$.
 
 **Pointwise edge terms.** Let $C$ include all final first-family contributions with the original normalization, including the modifications of Sections 5.13, 5.17 and 5.18. Let $C_2$ be the second-family contribution with the same normalization. In the pointwise bound following (11) both $C$ and $C_2$ can be multiplied by $\gamma$. Indeed, for every surviving center the *unmodified* fraction $c_x$ in Section 5.6 satisfies $\gamma c_x\le1$ by (3). This holds at each radius used, including the extra copies. The short-radius factor $T_j/R_j^3$, the lengths and the other weights are applied after this bound, exactly as in the earlier chord comparisons. We still integrate $C$ itself in the convolution estimate.
 
-**An additional allowance near a vertex.** In Section 5.26 write $x=|y-v|/r_*$ for a true vertex $v$ and void point $y$. If it is active and $x\le .083$, increase the total first-family vertex bonus from $.0155$ to $.0165$. Keep the possible $.001$ for the second family separately. To verify the increase, work in units of $\rho$. The distance to $v$ is below $.113$. No first-family length can occur. A center on an incident edge must be at least $1.22$ away from the vertex and has radius at most one. Nonincident edges are out of reach by the altitude bound. For the second family at most one incident edge contributes, since the eligible directions from $v$ are within $\arcsin\kappa_2<30^\circ$ of that edge. Its chord is at most $2p$ in physical units. On dividing by $2p$ the second-family weighted length thus costs at most $.0137$.
+**An additional allowance near a vertex.** In Section 5.26 write $x=|y-v|/r_*$ for a true vertex $v$ and void point $y$. If it is active and $x\le .086$, increase the total first-family vertex bonus from $.0155$ to $.0163$. Keep the possible $.001$ for the second family separately. To verify the increase, work in units of $\rho$. The distance to $v$ is below $.11625$. No first-family length can occur. A center on an incident edge must be at least $1.22$ away from the vertex and has radius at most one. Nonincident edges are out of reach by the altitude bound. For the second family at most one incident edge contributes, since the eligible directions from $v$ are within $\arcsin\kappa_2<30^\circ$ of that edge. Its chord is at most $2p$ in physical units. On dividing by $2p$ the second-family weighted length thus costs at most $.0137$.
 
-On each test sphere the cone estimate of Section 5.6 applies since $(2.68+.113)\rho<.816$. For the ball, include its intersection with this tetrahedron in the vertex cone of radius $.8+.113$ about $v$. Hence, with the test II weights $(R,a)$ and $\omega$ from Section 5,
+On each test sphere the cone estimate of Section 5.6 applies since $(2.68+.11625)\rho<.816$. For the ball, include its intersection with this tetrahedron in the vertex cone of radius $.8+.11625$ about $v$. Hence, with the test II weights $(R,a)$ and $\omega$ from Section 5,
 $$
- F\ge\omega\sum a(1-.113/R)^2,\qquad
- V\le .043871 (1+.113/.8)^3 .
+ F\ge\omega\sum a(1-.11625/R)^2,\qquad
+ V\le .043871 (1+.11625/.8)^3 .
 $$
-The checker verifies $F-.303V>.0137+.0165+.001$ with these bounds. Use the correspondingly reduced nonnegative remainder $D_i$ there. The second option of Section 5.7 only uses margins forcing every vertex distance to be at least $1.44\rho$, so the test III alternatives still hold. Face payments from $Z_i$ require points over a face interior with projected depth at least $.821\rho$ from its sides. No such point in the payment regions can have distance below $.113\rho$ to a vertex of that body, including its opposite vertex by the altitude bound. Shifted-vertex savings use separate tests I and IA or their stated replacements.
+The checker verifies $F-.303V>.0137+.0163+.001$ with these bounds. Use the correspondingly reduced nonnegative remainder $D_i$ there. The second option of Section 5.7 only uses margins forcing every vertex distance to be at least $1.44\rho$, so the test III alternatives still hold. Face payments from $Z_i$ require points over a face interior with projected depth at least $.821\rho$ from its sides. No such point in the payment regions can have distance below $.11625\rho$ to a vertex of that body, including its opposite vertex by the altitude bound. Shifted-vertex savings use separate tests I and IA or their stated replacements.
 
-**Cost of the larger coefficient.** Let $B(y)$ be the sum of the actual first-family vertex costs of Section 5.26 with factor $\varepsilon$, and let $B_2(y)=\xi_{\max}(P_0+P_s)k_2(y)/4$. A bonus $f$ can cover a cost up to $Lf/(1+\lambda_2)$ after division by $1+\lambda_2 U$. The same piecewise affine check as in Section 5.26, including $.083$ in the breakpoints, now covers $g_+ B$ with bonuses $.0165,.0155,.005$ on $[0,.083], [.083,b], [b,a]$ respectively. At a shared endpoint the verifier checks the relevant one-sided formulas. At $b$ itself use the close formula, and above $b$ omit the inner term. The checker also tests $g_+J B_2$ against the $.001$ bonus per second-family vertex.
+**Cost of the larger coefficient.** Let $B(y)$ be the sum of the actual first-family vertex costs of Section 5.26 with factor $\varepsilon$, and let $B_2(y)=\xi_{\max}(P_0+P_s)k_2(y)/4$. A bonus $f$ can cover a cost up to $Lf/(1+\lambda_2)$ after division by $1+\lambda_2 U$. The same piecewise affine check as in Section 5.26, including $.086$ in the breakpoints, now covers $g_+ B$ with bonuses $.0163,.0155,.005$ on $[0,.086], [.086,b], [b,a]$ respectively. At a shared endpoint the verifier checks the relevant one-sided formulas. At $b$ itself use the close formula, and above $b$ omit the inner term. The checker also tests $g_+J B_2$ against the $.001$ bonus per second-family vertex.
 
 **Division and integrated error.** With $X=\lambda_2 U(y)$ we have
 $$
@@ -2620,7 +2648,7 @@ Let $S$ be the final per-body sum from (15) including both families and every la
 $$
  N P (g_+ S+S_F) \le (L+E)|\Omega| .
 $$
-The finite-family argument and limit of Section 5.8 give $\phi_T\le15765/15766$. The gain in the local inequality is about 1.21% over the previous $.001650$ and the gain in the proposed guaranteed empty fraction after rounding is about 1.16% over $1/15949$.
+The finite-family argument and limit of Section 5.8 give $\phi_T\le15675/15676$. The local inequality increases by about 0.60% over $.001670$. The proposed minimum empty fraction increases by about 0.574% over $1/15766$ after rounding.
 
 ## 6. Reproduction and rounding
 
