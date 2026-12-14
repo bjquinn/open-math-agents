@@ -2387,100 +2387,6 @@ def projected_fan():
   print("Projected fan, return and failure-count tests passed")
 
 
-def tracked_boxes(price,more,left,h,blocked,gain):
-  # Shifted center from the first obstruction at scale blocked/1000.
-  # An outward bound on the displacement at scales (left,h] in thousandths.
-  p=75*C//h
-  shift=(C*306*left+C*694*blocked+1000*left-1)//(1000*left)
-  low=101*C//1000
-  high=shift+2*C//1000
-  # Variables height and nearest side distance.
-  stack=[([low,min(3*C,p-shift)],[high,3*C])]
-  count=0
-  while stack:
-    (a,m),(A,M)=stack.pop()
-    count+=1
-    b=94280904*m//C+a//3
-    B=divup(94280905*M,C)+divup(A,3)
-    # Projected second distance, from weighted sums.
-    m2=m
-    for i in range(1,12):
-      m2=max(m2,(i+1)*p-i*M-isqrt((i*i-i+1)*shift*shift)-1)
-    c=94280904*m2//C+a//3
-    b=min(b,260*C//100)
-    c=min(c,260*C//100)
-    chord=1+isqrt(max(0,C*C-a*a-m*m)) if a*a+m*m<C*C else 0
-    v=radial(-a,B,75*C//100,True) if a<75*C//100 else 0
-    vs=radial(-a,B,C//4,True) if a<C//4 else 0
-    if all(occupied(pr,A,b,c)-pay*v-small*vs-divup(W*10000*chord,C)>=gain*10*W
-         for pr,pay,small in [(price,20060,1186),(more,21600,1650)]):
-      continue
-    require(count<7200)
-    stack.extend(halve([a,m],[A,M]))
-  return count
-
-
-def tracked_gain(price,more,price2,rho,L,K,eps,t,scale):
-  # Retain the geometry and rounding tests for the earlier two radii.
-  require(central_gain(price,more,price2,rho,L,K,eps,t,scale)==Q(1140400,10**12))
-  inset=Q('.075')
-  height=Q('.000001')
-  top=height+Q('.000020')
-  D=Q(359,1174)
-  require(D<Q('.306') and D/3>Q('.101') and C%1000==0)
-  require(top/Q('.013')<Q('.002') and 371*top<Q('.6')*Q('.013'))
-  require((1+D)*Q('.038')<inset and Q('.9428')*inset>Q('.038'))
-  require(4*Q('.0198')<Q('.816') and 3*K/L<Q('.00145'))
-  require(50000000%1000==0)
-  def net(v):
-    return v/Q('1.303')-Q('.00145')
-  require(flat_credit(price2,942,0,331,[(3030,80)])>Q('.049'))
-  require((inset+Q('.05'))*Q('.9428')>Q('1.819')*rho and height<rho/1000)
-  area=Q('.433')*(1-2*Q('1.733')*(inset+Q('.05')))**2
-  require(1-2*Q('1.733')*(inset+Q('.05'))>0)
-  prism=L*net(Q('.32'))*height*area/(Q(88,21)*eps)
-  # The largest clear ball covers all smaller parameter ranges.
-  radius=Q('.0198')
-  require(inset-radius>Q('.919')*rho and top+radius<Q('.331')*rho)
-  require(2*inset-radius>Q('2.169')*rho)
-  require(2*Q('2.169')-Q('.919')<4*Q('1.732'))
-  central_boxes(price2,919*C//1000,331*C//1000,2169*C//1000,49000)
-  table={
-    13:[1698,1875,1992,2109,2187,2255,2206,2070,1875,1669,1464,1289,1210],
-    14:[1698,1855,1982,2089,2167,2187,2109,1972,1747,1542,1357,1190],
-    16:[1698,1845,1953,2050,2089,2070,1933,1718,1503,1328,1151],
-    18:[1698,1825,1933,1982,1992,1904,1679,1474,1289,1122],
-    20:[1698,1815,1865,1875,1865,1640,1435,1250,1093],
-    22:[1679,1757,1786,1786,1601,1396,1220,1054],
-    24:[1640,1679,1698,1562,1367,1190,1015],
-    26:[1581,1601,1523,1328,1151,995],
-    28:[1503,1484,1289,1112,956],
-    30:[1435,1250,1083,927],
-    32:[1220,1044,898],
-    33:[1112,956,898],
-  }
-  cases=[prism]
-  cap=Q(0)
-  count=0
-  for j in sorted(table):
-    require(13<=j<=33)
-    left=j
-    saved=Q(0)
-    for gain in table[j]:
-      h=min(left+2,38)
-      require(j<=left<h<=38 and gain>0)
-      count+=tracked_boxes(price,more,left,h,j,gain)
-      saved+=Q(3,2)*scale**3*Q(gain,1000)*(Q(h,1000)**4-Q(left,1000)**4)
-      left=h
-    require(left==38)
-    cases.append(cap+saved)
-    cap=L*net(Q('.049'))*Q(3*j,5000)**3*Q('.0299')/eps
-  cases.append(cap)
-  print("Tracked corner boxes",count)
-  print("Prism, first obstruction and all clear, lower trillionths",
-      *[int(x*10**12) for x in cases])
-  require(min(cases)>Q(3203800,10**12))
-  return Q(4,5)*Q(3203800,10**12)
 
 
 def pair_boxes(price2,mn,ax,sm,ppm):
@@ -2805,7 +2711,7 @@ def two_points(price,more,price2,rho,L,K,eps,t,scale,after,lift):
   second_clear(price2,rho)
   disk_clearance()
   tests=more_faces(after,scale)
-  paired=integrated_gain(price,more,price2,rho,L,K,eps,t,scale,tests)
+  paired=integrated_gain(price,more,price2,rho,L,K,eps,t,scale,tests,lift)
   # Alternative 1. A point over the deeper triangle.
   rows={
     11:[1704,1811,1901,1979,2046,2105,2156,2202,2240,2271,2299,2322,2342,2360,2375,2389,2347,2338,2307,2267,2199,2096,2013,1916,1819,1736,1648,1565,1483,1403,1251,1166,1102,1041,979,921,866,813,763,718,677,639],
@@ -2840,8 +2746,7 @@ def two_points(price,more,price2,rho,L,K,eps,t,scale,after,lift):
   old=Q(0)
   corners=0
   deep=[]
-  extra95=[]
-  cap95=Q(0)
+  edges=edge_terms(price,more,price2,rho,L,eps,scale,lift,tests)
   for j in sorted(rows):
     saved=Q(0)
     left=j
@@ -2854,9 +2759,7 @@ def two_points(price,more,price2,rho,L,K,eps,t,scale,after,lift):
       saved+=Q(3,2)*scale**3*residual*(Q(h,1000)**4-Q(left,1000)**4)
       left=h
     extra=max([Q(0)]+[v for (u,k),v in tests.items() if u==85 and k>=j])
-    deep.append(cap+saved+extra)
-    z=max([Q(0)]+[v for (u,k),v in tests.items() if u==95 and k>=j])
-    extra95.append(cap95+lift*(saved+z))
+    deep.append(cap+lift*(saved+extra))
     radius=face_radius(j)
     m=int(1000*(Q('.085')-radius)/rho)*C//1000
     sm=int(1000*(Q('.170')-radius)/rho)*C//1000
@@ -2864,20 +2767,10 @@ def two_points(price,more,price2,rho,L,K,eps,t,scale,after,lift):
     require(m>838*C//1000 and ax<=429*C//1000 and 2*sm-m<4*173205080)
     pair_boxes(price2,max(C,m),ax,sm,face_rate(j)*1000)
     if m<C:central_boxes(price2,m,ax,sm,face_rate(j)*1000,True)
-    m=int(1000*(Q('.095')-radius)/rho)*C//1000
-    sm=min(3*C,int(1000*(Q('.190')-radius)/rho)*C//1000)
-    require(C<=m<=sm//2 and 2*sm-m<4*173205080)
-    rate=face_rate(j)+48
-    require(not old or rate<=last_rate)
-    last_rate=rate
-    pair_boxes(price2,m,ax,sm,rate*1000)
-    cap95+=L*(Q(rate,1303)-Q('.00145'))*(radius**3-old**3)*Q('.0299')/eps
     v=Q(face_rate(j),1000)
     cap+=L*(v/Q('1.303')-Q('.00145'))*(radius**3-old**3)*Q('.0299')/eps
     old=radius
   deep.append(cap)
-  extra95.append(cap95)
-  print("Inner failure minimum trillionths",int(min(extra95)*10**12))
   print("Deeper boxes and minimum trillionths",corners,int(min(deep)*10**12))
   # Alternative 2. Mean of a height clipped at top.
   top=Q('.000008')
@@ -2908,11 +2801,11 @@ def two_points(price,more,price2,rho,L,K,eps,t,scale,after,lift):
   require(sep==Q('.048'))
   vals=[min(deep),mean,paired]
   print("Three improved alternatives, lower trillionths",*[int(v*10**12) for v in vals])
-  return min(vals),min(mean,min(extra95))
+  return min(vals),edges,mean*Q(9,8)
 
 
-def integrated_gain(price,more,price2,rho,L,K,eps,t,scale,tests):
-  require(layered_gain(price,more,price2,rho,L,K,eps,t,scale)==Q(4692000,10**12))
+def integrated_gain(price,more,price2,rho,L,K,eps,t,scale,tests,lift):
+  require(central_gain(price,more,price2,rho,L,K,eps,t,scale)==Q(1140400,10**12))
   integrated_fan()
   def net(v):
     return v/Q('1.303')-Q('.00145')
@@ -2990,7 +2883,7 @@ def integrated_gain(price,more,price2,rho,L,K,eps,t,scale,tests):
       saved+=Q(3,2)*scale**3*residual*(Q(h,1000)**4-Q(left,1000)**4)
       left=h
     extra=max([Q(0)]+[v for (u,k),v in tests.items() if u==79 and k>=j])
-    cases.append(cap+saved+extra+second_point(j,L,eps,scale))
+    cases.append(cap+lift*(saved+extra)+second_point(j,L,eps,scale))
     radius=face_radius(j)
     mn=int(1000*(inset-radius)/rho)*C//1000
     sm=int(1000*(2*inset-radius)/rho)*C//1000
@@ -3011,209 +2904,6 @@ def integrated_gain(price,more,price2,rho,L,K,eps,t,scale,tests):
   print("Revised paired rows, lower trillionths",*[int(x*10**12) for x in cases])
   return min(cases)
 
-
-def layered_gain(price,more,price2,rho,L,K,eps,t,scale):
-  require(reserved_gain(price,more,price2,rho,L,K,eps,t,scale)==Q(3685600,10**12))
-  def net(v):
-    return v/Q('1.303')-Q('.00145')
-  inset=Q('.075')
-  top=Q('.000012')
-  # The altitude of the inset is sqrt(3)/2 - 3*inset.
-  require(Q('.866')**2<Q(3,4)<Q('.8661')**2)
-  require(Q('.866')-3*inset>Q('.64'))
-  require(Q('.8661')-3*inset<Q('.642'))
-  slope=Q('.000018')
-  require(slope*Q('.642')<top<Q('.000020')*Q('.64'))
-  require(top<rho/1000 and 3*K/L<Q('.00145'))
-  # Fifteen disjoint height layers on shrinking central triangles.
-  layers=Q(0)
-  prev=inset
-  for i in range(105,246,10):
-    depth=Q(i,1000)
-    y=int(1000*depth*Q('.9428')/rho)
-    require(y>1000 and depth>rho and 1>Q('3.466')*depth)
-    v=flat_credit(price2,y,0,1,[(3030,80)])
-    require(net(v)>0)
-    area=Q('.433')*(1-Q('3.466')*depth)**2
-    layers+=L*net(v)*area*slope*(depth-prev)/(Q(88,21)*eps)
-    prev=depth
-  # Lower bounds for 1000*v, one entry per .001 interval,
-  # omitting (.041,.042] in each row.
-  table={
-    13:[1704,1795,1875,1944,2006,2060,2109,2153,2192,2226,2255,2273,2285,2230,2159,2091,1972,1865,1756,1657,1559,1465,1376,1290,1204,1123,1049,978,848,790,736,688,644,603,565,530,497,392,267,167],
-    14:[1704,1789,1864,1930,1989,2041,2089,2131,2170,2205,2232,2250,2207,2138,2070,1952,1844,1736,1637,1541,1447,1359,1272,1187,1107,1033,963,832,776,724,676,633,593,555,521,476,330,220,129],
-    15:[1704,1784,1855,1918,1974,2024,2070,2112,2150,2184,2211,2184,2118,2050,1933,1824,1717,1616,1521,1429,1342,1255,1170,1091,1017,948,823,762,712,665,622,583,546,512,403,278,177,94],
-    16:[1704,1779,1846,1906,1960,2009,2054,2094,2131,2165,2166,2102,2043,1938,1827,1717,1615,1517,1423,1335,1247,1163,1085,1011,942,817,760,708,662,620,581,544,492,344,234,142,63],
-    17:[1704,1775,1839,1896,1948,1995,2038,2078,2114,2145,2082,2024,1927,1807,1699,1597,1499,1405,1318,1230,1147,1069,996,928,803,748,697,651,610,571,535,418,293,192,107],
-    18:[1704,1771,1832,1887,1937,1983,2024,2063,2098,2062,2005,1908,1788,1680,1579,1480,1388,1301,1213,1130,1053,981,913,790,735,687,641,600,561,505,359,247,154,73],
-    19:[1704,1768,1826,1879,1927,1971,2012,2049,2043,1983,1890,1769,1662,1561,1462,1371,1283,1196,1114,1037,966,899,776,723,675,632,590,552,434,308,206,118],
-    20:[1704,1765,1820,1871,1918,1960,2000,2024,1960,1870,1748,1643,1542,1444,1353,1266,1179,1098,1022,951,884,763,711,664,621,581,522,375,262,167,85],
-    21:[1704,1762,1815,1864,1909,1950,1989,1936,1850,1738,1623,1523,1426,1336,1248,1162,1082,1006,936,870,751,700,654,611,571,452,324,220,132,53],
-    22:[1704,1760,1811,1858,1901,1941,1914,1830,1719,1605,1505,1408,1318,1231,1145,1065,991,921,856,738,688,642,600,542,394,279,182,98],
-    23:[1704,1757,1806,1852,1894,1892,1809,1700,1587,1486,1390,1301,1213,1128,1049,975,906,842,726,676,632,590,475,343,237,146,66],
-    24:[1704,1755,1802,1846,1871,1790,1681,1569,1467,1372,1284,1195,1112,1033,960,891,827,714,665,621,562,417,298,198,112],
-    25:[1704,1753,1799,1841,1770,1663,1555,1448,1355,1266,1178,1095,1017,944,877,813,702,654,610,497,366,256,162,80],
-    26:[1704,1751,1795,1750,1644,1535,1430,1337,1248,1161,1078,1001,929,862,799,690,643,581,440,319,217,128],
-    27:[1704,1750,1731,1624,1515,1411,1318,1230,1144,1062,985,914,848,785,678,631,518,389,277,180,96],
-    28:[1704,1680,1584,1480,1366,1283,1195,1113,1032,957,887,821,760,655,590,455,337,232,140,59],
-    29:[1659,1564,1459,1361,1259,1177,1094,1016,941,872,807,746,643,534,405,294,194,107],
-    30:[1544,1438,1344,1242,1160,1076,999,925,856,792,733,612,477,359,254,159,76],
-    31:[1420,1324,1226,1141,1060,983,909,841,777,719,557,428,316,216,125],
-    32:[1306,1209,1123,1041,966,894,826,763,706,502,381,276,179,93],
-    33:[1197,1105,1024,949,878,811,748,690,452,338,236,145,62],
-    34:[1087,1009,933,862,796,734,661,406,297,200,112],
-    35:[990,915,847,781,717,609,362,259,166,81],
-  }
-  require(sorted(table)==list(range(13,36)))
-  require(C%1000==0 and 50000000%1000==0)
-  require(top/Q('.013')<Q('.002') and 371*top<Q('.6')*Q('.013'))
-  require(Q('.9428')**2<Q(8,9))
-  cases=[layers]
-  cap=Q(0)
-  oldradius=Q(0)
-  corners=pairs=0
-  for j in sorted(table):
-    saved=Q(0)
-    left=j
-    for gain in table[j]:
-      if left==41:left=42
-      h=left+1
-      require((j<=left<h<=41 or 42<=left<h<=54) and gain>51)
-      corners+=arc_boxes(price,more,left,h,j,gain,75)
-      residual=Q(gain,1000) if h<=38 else Q('.95')*Q(gain-51,1000)
-      saved+=Q(3,2)*scale**3*residual*(Q(h,1000)**4-Q(left,1000)**4)
-      left=h
-    cases.append(cap+saved)
-    # First compute the lower credit throughout this ball.
-    radius=Q(3*j,5000)
-    mn=int(1000*(inset-radius)/rho)*C//1000
-    sm=int(1000*(2*inset-radius)/rho)*C//1000
-    ax=(1+int(1000*(top+radius)/rho))*C//1000
-    require(mn>838*C//1000 and ax<371*C//1000 and 2*sm-mn<4*173205080)
-    d=102-j-int(j==35)
-    pairs+=pair_boxes(price2,max(C,mn),ax,sm,1000*d)
-    if mn<C:
-      pairs+=central_boxes(price2,mn,ax,sm,1000*d)
-    # Summation by parts for nested lower bounds on void volumes.
-    require(net(Q(d,1000))>0)
-    cap+=L*net(Q(d,1000))*(radius**3-oldradius**3)*Q('.0299')/eps
-    oldradius=radius
-  cases.append(cap)
-  print("Layered checks, shifted and clear boxes",corners,pairs)
-  print("Layers, first obstruction and all clear, lower trillionths",*[int(x*10**12) for x in cases])
-  require(min(cases)>Q(5865000,10**12))
-  return Q(4,5)*Q(5865000,10**12)
-
-
-def reserved_gain(price,more,price2,rho,L,K,eps,t,scale):
-  require(tracked_gain(price,more,price2,rho,L,K,eps,t,scale)==Q(2563040,10**12))
-  # Preserve the two alternatives for IA using .05 of a large remainder.
-  require(Q('.001')>=max(Q('1.001'),Q('1.0008'))-1)
-  require(20*Q('.05')==1 and Q('1.001')*20>1)
-  require(1/Q('1.0008')>Q('.95') and 20/(20*Q('1.001')+1)>Q('.95'))
-  require(41*50000<2055780<2065500<42*50000 and 54*50000<4050000)
-  require(3*Q('2.6')*Q('.054')<Q('.816'))
-  inset=Q('.075')
-  height=Q('.00000164')
-  slope=Q('.00001936')
-  top=height+slope
-  require(height<slope*Q('.085') and top==Q('.000021') and slope<Q('.000020'))
-  D=Q(359,1174)
-  require(D<Q('.306') and D/3>Q('.101') and C%1000==0)
-  require(top/Q('.013')<Q('.002') and 371*top<Q('.6')*Q('.013'))
-  require((1+D)*Q('.054')<inset and Q('.9428')*inset>Q('.054'))
-  require(4*Q('.0222')<Q('.816') and 3*K/L<Q('.00145'))
-  require(50000000%1000==0)
-  def net(v):
-    return v/Q('1.303')-Q('.00145')
-  require(flat_credit(price2,942,0,371,[(3030,80)])>Q('.0495'))
-  require((inset+Q('.085'))*Q('.9428')>Q('2.510')*rho and height<rho/1000)
-  require(flat_credit(price2,2510,0,1,[(3030,80)])>Q('.49'))
-  area=Q('.433')*(1-2*Q('1.733')*(inset+Q('.085')))**2
-  require(1-2*Q('1.733')*(inset+Q('.085'))>0)
-  prism=L*net(Q('.49'))*height*area/(Q(88,21)*eps)
-  # The largest clear ball covers all smaller parameter ranges.
-  radius=Q('.0222')
-  require(inset-radius>Q('.879')*rho and top+radius<Q('.371')*rho)
-  require(2*inset-radius>Q('2.129')*rho)
-  require(2*Q('2.129')-Q('.879')<4*Q('1.732'))
-  central_boxes(price2,879*C//1000,371*C//1000,2129*C//1000,49500)
-  table={
-    13:[1698,1875,1992,2109,2187,2255,2206,2070,1875,1669,1464,1289,1210],
-    16:[1698,1845,1953,2050,2089,2070,1933,1718,1503,1328,1151],
-    18:[1698,1825,1933,1982,1992,1904,1679,1474,1289,1122],
-    20:[1698,1815,1865,1875,1865,1640,1435,1250,1093],
-    22:[1679,1757,1786,1786,1601,1396,1220,1054],
-    23:[1659,1718,1737,1679,1464,1289,1112,1054],
-    24:[1640,1679,1698,1562,1367,1190,1015],
-    25:[1601,1640,1640,1425,1250,1073,1015],
-    26:[1581,1601,1523,1328,1151,995],
-    27:[1542,1562,1406,1210,1054,976],
-    28:[1503,1484,1289,1112,956],
-    29:[1464,1367,1171,1015,956],
-    30:[1435,1250,1083,927],
-    31:[1328,1151,976,917],
-    32:[1220,1044,898],
-    33:[1112,956,898],
-    34:[1015,859],
-    35:[917,859],
-    36:[839],
-    37:[839],
-  }
-  tails={
-    13:[1015,976,781,664,585,507,312,117],
-    16:[976,937,742,625,546,390,156],
-    18:[976,898,703,625,546,273,117],
-    20:[937,859,703,585,429,195],
-    22:[993,918,843,731,675,637,600,506,356,243,150,75],
-    23:[975,900,843,712,675,618,581,431,318,206,112],
-    24:[956,881,825,712,656,618,525,393,262,168,93],
-    25:[937,881,806,693,656,600,468,337,225,131,56],
-    26:[918,862,787,693,637,543,412,300,187,112],
-    27:[918,843,787,675,637,487,356,243,150,75],
-    28:[900,825,768,656,562,431,318,206,131],
-    29:[881,825,750,656,506,393,281,187,93],
-    30:[862,806,750,600,450,337,243,150,56],
-    31:[862,787,731,543,412,300,206,112],
-    32:[843,768,712,487,375,262,168,75],
-    33:[825,768,712,431,318,225,131,56],
-    34:[806,750,656,393,281,187,112],
-    35:[703,585,195],
-    36:[625,546,156],
-    37:[585,468,156],
-  }
-  require(table.keys()==tails.keys())
-  cases=[prism]
-  cap=Q(0)
-  count=0
-  for j in sorted(table):
-    require(13<=j<=37)
-    left=j
-    saved=Q(0)
-    for gain in table[j]:
-      h=min(left+2,38)
-      require(j<=left<h<=38 and gain>0)
-      count+=tracked_boxes(price,more,left,h,j,gain)
-      saved+=Q(3,2)*scale**3*Q(gain,1000)*(Q(h,1000)**4-Q(left,1000)**4)
-      left=h
-    require(left==38)
-    width=1 if 22<=j<=34 else 2
-    for gain in tails[j]:
-      if left==41:
-        left=42
-      h=41 if left==40 else left+width
-      require((38<=left<h<=41 or 42<=left<h<=54) and gain>51)
-      count+=tracked_boxes(price,more,left,h,j,gain)
-      residual=Q('.95')*Q(gain-51,1000)
-      saved+=Q(3,2)*scale**3*residual*(Q(h,1000)**4-Q(left,1000)**4)
-      left=h
-    cases.append(cap+saved)
-    cap=L*net(Q('.0495'))*Q(3*j,5000)**3*Q('.0299')/eps
-  cases.append(cap)
-  print("Reserved corner boxes",count)
-  print("Wider range, lower trillionths",*[int(x*10**12) for x in cases])
-  require(min(cases)>Q(4607000,10**12))
-  return Q(4,5)*Q(4607000,10**12)
 
 
 def fan_check():
@@ -3898,13 +3588,140 @@ def triple_ball(x,y,z,h):
   require(v>=-7000)
   return divup((v+7000)*W*C**3,8*(PI-1)*h**3)
 
+def price_motion(more,after,scale,lift,den,last,moment):
+  # Motion bounds in thousandths. Prices in ten-thousandths.
+  bounds=[
+    [(66,1384,42,51,644,2138,2980,2830,473),
+     (72,1509,42,51,621,2416,2680,2220,473),
+     (79,1656,42,51,580,2765,2400,1500,473)],
+    [(66,1179,49,58,647,1814,3500,3500,0),
+     (72,1286,49,58,624,2049,3020,2860,401),
+     (79,1411,49,59,587,2765,2700,2500,402)],
+    [(66,1030,57,66,650,1579,4000,4080,306),
+     (72,1124,57,66,626,1784,3630,3710,306),
+     (79,1233,57,67,587,2765,3330,3450,305),
+     (95,1483,57,67,535,2727,1200,1200,0)],
+    [(66,909,65,74,652,1387,4375,4375,0),
+     (72,991,65,74,629,1567,4040,4130,273),
+     (79,1088,65,75,587,2765,3700,3950,273),
+     (95,1308,65,76,537,2395,2500,2500,0)]
+  ]
+  require(den==50000000 and last==4050000)
+  results={e:[Q(0),Q(0)] for e in (66,72,79,95)}
+  a=2386015
+  for rows,(b,p,w,m) in zip(bounds,[
+    (2801192,more,21600,225),(3205000,after,29850,200),
+    (3633000,new_price(),26671,190),(last,prices59(),29716,185)]):
+    require([r[0] for r in rows]==([66,72,79] if m>=200 else [66,72,79,95]))
+    factor=2*lift*scale**3*(moment(b)-moment(a))/(10000*den**4)
+    if m==225:factor*=Q('.95')
+    for e,u,l,h,c,cap,x,z,k in rows:
+      g=Q({66:182,72:206,79:236,95:318}[e],1000)
+      depth=Q(e,1000)
+      d=Q('.288675')-depth
+      slope=d*(Q('1.732')*(1-g*g/6)-g/2)
+      require(d+g*slope>Q('.28867601') and slope>Q('.29'))
+      high=Q('.577351')*den/a-Q('.2883')
+      low=Q('.577350')*den/b-Q('.2884')
+      require((depth+Q('.00000001'))*den/a<Q(u,1000)<Q('1.732'))
+      require(Q(c,1000)*high*a/den<slope)
+      require(2*l*high<1000 and h*low*(2-g*g/2)>1000)
+      require(high*(g-g**3/6+g**5/120)*1000<cap<3000)
+      cut=Q('.04')
+      if x>z:require(1000*cut*high<k)
+      if x<z:require(1000*(cut-cut**3/6)*low>k)
+      results[e][0]+=factor*x
+      results[e][1]+=factor*z
+    partners(p,w,m,rows)
+    a=b
+  return results
+
+
+def edge_terms(price,more,price2,rho,L,eps,scale,lift,tests):
+  # The clear radii are tested from the outside in, at most one
+  # shifted vertex supplies the whole set of blocked gains.
+  tables={
+    66:{25:[1550,1310,1110,930,790,670,620,190]},
+    72:{25:[1640,1640,1430,1230,1060,910,850,660,400,180]},
+    95:{
+      13:[1643,1808,1937,2042,2125,2184,2231,2266,2290,2278,2172,2067,1996,1725,1503,1361,1221,1102,985,879,786],
+      16:[1643,1784,1890,1984,2067,2125,2172,2219,2172,2067,1937,1678,1455,1315,1185,1067,950,856,763],
+      19:[1643,1760,1866,1948,2019,2078,2125,2067,1972,1902,1631,1421,1279,1150,1033,914,821,727],
+      22:[1643,1748,1843,1913,1984,2031,1972,1854,1596,1373,1244,1114,997,891,786,704],
+      25:[1643,1737,1819,1890,1948,1878,1819,1550,1338,1196,1067,950,856,763,680],
+      27:[1643,1737,1808,1878,1843,1796,1515,1302,1173,1044,926,833,739,657],
+      30:[1643,1725,1796,1737,1467,1267,1127,1008,903,798,704,633],
+      35:[1643,1678,1396,1196,1067,950,844,739,657,550],
+    }
+  }
+  rates={
+    66:{11:56,14:52,17:48,19:46,20:44,21:38,22:32,23:27,24:22,25:19},
+    72:{19:69,25:60},
+    95:{k:face_rate(k)+48 for k in [11]+list(range(13,36))}
+  }
+  require(Q('.000009')<Q('.000016')*(Q('.866')-Q('.285')))
+  require(Q('.000009')+2*Q('.029')*Q('.000016')<Q('.0000105'))
+  require(Q('.000012')*371<face_radius(11))
+  require(Q('.9428')*Q('.066')>Q('.056'))
+  require(3*Q('2.6')*Q('.056')<Q('.816'))
+  require(50000*56<2801192)
+  require(Q(359,3522)>Q('.101'))
+  require(Q('.000012')/Q('.011')<Q('.002'))
+  out={}
+  for u,table in tables.items():
+    inset=Q(u,1000)
+    jmax=max(table)
+    require(Q(1306*jmax,10**6)<inset)
+    require(Q('.09500001')+Q(1306*jmax,10**6)+Q('.00005')<2*inset)
+    require(Q('.9428')*inset-Q('.000012')-Q('.00005')>Q(1306*jmax,10**6))
+    clear={0:Q(0)}
+    cap=old=Q(0)
+    boxes=0
+    for j,d in rates[u].items():
+      radius=face_radius(j)
+      require(0<=old<radius and (not old or d<=last) and d>2)
+      last=d
+      m=int(1000*(inset-radius)/rho)*C//1000
+      sm=min(3*C,int(1000*(2*inset-radius)/rho)*C//1000)
+      ax=(1+int(1000*(Q('.000012')+radius)/rho))*C//1000
+      require(m>=810*C//1000 and 191*C//100<=sm and ax<=429*C//1000)
+      require(2*sm-m<4*173205080)
+      boxes+=pair_boxes(price2,max(C,m),ax,max(2*C,sm),d*1000)
+      if m<C:boxes+=central_boxes(price2,m,ax,sm,d*1000,True)
+      cap+=L*(Q(d,1303)-Q('.00145'))*(radius**3-old**3)*Q('.0299')/eps
+      old=radius
+      clear[j]=cap
+    require(max(clear)==jmax and all(k in clear for k in table))
+    results=[]
+    prev=0
+    for j,values in table.items():
+      require(prev<j and 11<=j<=35)
+      saved=Q(0)
+      ends=list(range(j+2,38,2))+[38,41,44,46,48,50,52,54,56]
+      require(len(values)<=len(ends))
+      x=j
+      for v,h in zip(values,ends):
+        if x==41:x=42
+        require((j<=x<h<=41 or 42<=x<h<=56) and v>51)
+        boxes+=arc_boxes(price,more,x,h,j,v,u)
+        z=Q(v,1000) if h<=38 else Q('.95')*Q(v-51,1000)
+        saved+=Q(3,2)*scale**3*z*(Q(h,1000)**4-Q(x,1000)**4)
+        x=h
+      results.append(clear[prev]+lift*(saved+tests.get((u,j),Q(0))))
+      prev=j
+    results.append(clear[jmax])
+    print("Edge cases",u,boxes,*[int(x*10**12) for x in results],flush=True)
+    out[u]=min(results)
+  return out
+
+
 def corner_splits():
-  data=lzma.decompress(base64.b85decode(b'{Wp48S^xk9=GL@E0stWa761SMbT8$j;oN8?7hM1V?EGE_x8OW`w1X(DC+GwoqW=#$&W?=N+WpR*j2-`kbCcT6)+nbJI5&xpxWf-j6PVEzC=o9D;e^NOR3ol`&S8z8N@XCeNJQ`qw~d`U?}V#!ngAp;Zy8tkW@A94*6&mui8$QpsGa6hAWnmiiK|px!rlgSY`Uq&*I)<+%p+y1c?Ncp&TGyD@{#xlQpop)n<5NnMJ$khY<8>E_$E22318)piG<x|zxC>rkzG4Fxqy89gI_lpFUnS=(on!p>!>N&Fk51AwGn4Ig-HFPehEP!E9b5qbN-NfHx}p{=!F3qYa@G|6U~uI^(B{Ee80Es88_{EB$UqS-mS<<rkF4AWrZyV1*D3Q?l;#LU=zZE>b*258KJ+|!c_G}-)Z2mUw$C#ju(&>G*=Xi>Jr_6v{!5Z7`PXyDT4Ma8RBg1g8!z|Mxp>ziuDKWLl`3D1GTQk-+}~=%N$x|FuFa!EA{P#uE0^lN>mcH?ca$Jz_xYgr5OC1wexqA21Z92WkS7fhAr@5%nwmUT?*f3*Z+MfK&h6c>rZ8g!ohhmOU1k8HLQPt>{{}clOH}S0CGc-kY}~{Zn_*NzD{YM%RmunE;Q1IXa#G!UCue5?`0*$8P`ICP2oe-x7!+S*5=zY@xDQzXQh#UD0s2AUb7>#6L2d9@*h~@4uMR{Mm1a)k4tr!mE<GAzC#E~fV4T8`CcHTMd(<M4wGzU4>k^HI41wsvvd%=^7kzMGFQbe2NA0^FatJ*h;3IW2zHyOOnkyTV0x+F#pvge@>QIN*s9Bo&yl@;#>@KP@T|(!@960qslH|%1Cha0uEnSIE01&W-hGVAt6O*P9v$aQyY&*zemIb(7yqi!&ko7@)uAn-xU>~|zqs#RnnyTk((sDX?MD?8qew-MtCeC<+tuZSJ6y~|^t^LRsT96P{xy@GTj)A}c9SgysIi%z{<L|1e^%5xo#+WlmYY8u-mpJPksrSP1MvP-%{uy<K1x;P=l&V}9VNEU7RSQG=+25&@UR7yzgS%_vzz3EslZqBE-BS2^@R9!2w{)Dim|!A5b5Exxj{U!*DeB$EQ-L!!ls)xkai(RF)-@OuNfDl7G4yX^Ss%RsQ<0QRX-hmjv6lcRs>J7na|0mdb$M4XQD3-j13jcg{CA~G^93n;M^rQB9=0a#zzLFYHH<rk6|BeD;7XOYt$_xKxV}0T1R|->fC4tbfEz>xe>-!6AkL46>^jW2T7@)KRd_j6t^m#`jelN0W_xWN{KyFO?OwMC<3O(uo-s~!AerL`LlX#c=NbW+uGR&ZYQn3hEZ{;bzaEA@c}CMaj36>=JcPz3T+i0Va-*Q$LmLYO=Rf|9>01JTA!$6(@PTyJ9Sq%#dsl-Yd?+hV3A!%4dnraE0bMP<Vobf?8(HrV3BP!)#j6`v1Ta7B?0`+m4DKlCZV4#50H_`L+6^=8ay2)C?PzDvsfLCRDZL@#?vSD;RISI@^7;@s7p@q?1>(9s%avGV<np8>cJu6d}-#0&nUN!i&3sh<6MZ^+)(W&yTXvF%<O(E|5GGx^yQmD&l^f^W!Y!ivkRpX`AcsLP$c#0f?rPZGJnpft^!ce56&(N)UGCpY%sj*^>E$l>;i?IP?CSV$Rw@ot1`X4YH>D^*!4N4dL~49Bz2pS&`*PdgWuuYK#w8y3_}b3wbzWy=!_3#%RR$FF(2Y|{Wv_-1e#eBt~YR#%g*i0lKMVPPEk+Wbn<_iAaJOa><K3d*RZ^jksOo<V55MBTXa#USyRoQBX(o3)0*3%@qZ>9+d4ZRo@R;*F$SwkbeM5Lu7^@39PT3tzxMB@*dTkYj;l&nlFe>vCEr<-kB5GqWOq5x8*PaF90A|)oR0NM{8ELzXjAM0UbQZl$W)c4w>Z~Cy~;_zG~ApjoeX}8hF;$-%llpTD{U|OKVuhyZ35pxq-HDz%+szND6eMBz##&$rCE||*4BEa^PZ4)pg8`~Zf~_MGne+@Yo%a=n3)sC0S3(v&a|kp`F~*n`}Ws6f?TVw=D)@U=~v0+i~>Z+tYYLUx|>q(nHB??|M+B3pcJm$la7nKZZQ&_XhTZKdaEtm2%$ndVU8iq!!U!C#gzZZZ}nm(yz>#?QfcS)+U#v1ivnav(7ewrpFmZv{17f>G#cN3?5s{dqEU+S{szy;Zo#>9(*NUoKsUMX+@Jz5uh7Bt$c)te2iRc645ErY*eRV!lU#VC30Yrx#Z1Cf!>r`^oo_~mm~z(ESK#bmF);%F3)rL7l+Q*0o3qc2rNy`PR{Lykl8a%JwD5=+T~m~x!p`0k?V~g%DQ8_i#hU2k6>x)d4{>jpOaSuuC5IT@qjqGRfSvNjzv~y4CS0&c^tOPk;0!uk!(*nWP=DWuHt|(H`2w)|{r6LEs~_p>@~1R&9zi-*SDa^Xap4*l`b8?50<5X#vwvbMOhuJqV1^GaxL+xt`yh$=HFxbY1I7z|Z3|{`Yqh-)0(l4XS}2h7l5B+I=6CQ0?plY$|H6yQJmFjx(DW_T;KzqGFvQ=2m8v@$oeebK(xI<QLB7&6X$;6XgV^e`%23qiXlUIR%1@$O4rhRJzG1y(#G?aJ@?Xp1N*XnW_IO#d;F?a6#%H83Yn?MgDZ=;9IxF_xTqzwXmt>WKQQJQu94hc|^VkWDHsU*iDl<2+H%8e+&m6<Jbye+rD2Mek_Lzx(KQsLclXWmdhWsRax;c^$5bIf?0k+yJ21vGbc%elIXp1eql)t;qfliBJbUk(Nbx;3+L`^UfVhW<$)s2rc8{E7*8I9p26^z{0kv(zk*?#Woj!rUa#`%}AQ_mp57uR?y7Kns+xQ3S3B9tn3WdPK=F_ry%Qo9yE6fvWK)Qa;7vzV{bm6{qYchWg8lH`K?YD0_zejj)oPLiu~xNZ*z4jE;ud9id28R2tpF!}*aNA9q_B5YLmGJBFChk_k&%b(4icmkCHzllH4=FP2upIB%w?`s1UMgAMYB&w6T=OpTb2#`^0PG}k&0K8gA?R3na7WdvcdZb}xOzo?((c?PxPFUywC1&w7t2^YIQ2`v-kGyIU!M=oZ3&~kjy)*-q!=DP4Aoaq1XDYilyx7+e0M)&`kww^-(RTZ3R_1d<vFNqgKxC(gX;uMd1^I|XP@0N<?$(h=v1=w*$Fvowu)g}6p+Dl$=2Q4+IUsOjM_A+(w3+f+MJN$xR=paBWv%=lw}@@3ajo|Z-2%=+gDow;Ac<T!s-VsVglRtC>V^S3cZA98>Z$}k-2rZCrZNcMUVP;Srz$)b)h=9&3KGi6e4b&~5BF^{;xcC+chTA0{iw9lK7Ft0h-lg^%$-{8>}4GVU&U*s9ACQCk0kqlBw4UIx6@+q+MTXp<X?S`iT4v*&M_%9ve7%yl)B=bb~oH|a9X{UcsiQ6x75MR_zuiiM#{mg4djo-p%Wz2GJv3nkk`00*UI{x*4(2slLZM{tR=X))>>3@)+-BaC11|ld_LSsxb=tk1Gh+A3&0}$*I~jp)*~a?F@MqO$4F0#5impU&OMeuJh?3|513cOX(eHA{uZz<JzfLKBjQ0Q=3wuyPR{(g>o>H=TFQ+=UNBuWkFi>L70szP?|)B&8&(iu@-G`S#fX5hQ;KsMGgiBy8dc?V&C0-0*;FC0FVLJBU;TK(a79=CZPWTLLa#qL&&wBt&}c_rO;~{yqY?=c+n>*>MoI4(^`wPzu+H8U8_-?_6A<H>cqUPOzC`DPE$?|V!919ba}DyEsR#M2;`-JX^e|19kP4}GB9%4T!@op+9(q4Jy}l+Q_<A8^JSDkm#vHv372mv2-7hSk+PYKMbRxDaL||o(i&)q)O6m-jqcNV~ni8a?RmzY7-!=A$fh`&ylS>~|aJ2rt!rqla(3kpg!Tu~y)_R7Ma5a3*AyE+Y$Ene@BIK#%gb%pZ<nY|5y%qkWM1v|pnSTj&Di8pA!+ZT3yL)D1+=*c)ab_MtO+tOV8+Y|u=7*{pY*m&nF<X-Wme=>VDAgY@i6d6qm@`k#R-xM!BpE|1>N~5%gv{<&B7Jor!4LdmpKF^*@9PI11_83m!^9S9L*;X;iKF?(q_80KhurX-aUXBHAxu=RgW1jFO>ZD&1TXpiF1#St;8uL^oI#RW*goK37xYpgWJP?(e)OhN7NX-Fz+h~3(Qv31o9&0mj|~w`=f5x;H6du7gDTi0`#n;pv`#R@%!xg_H1M|X+udxDm&G#NN+LaiXig>R>24`0R0E5&c**^sk$^A2rAFO0nP|5F0;OK0dfHm8!%nb@pP_>YO<eYjt0`eaN%+`$5vF)ej&4%kof;u;#t*%GP58p-oUi7};Ijo(^uD1?fy*|yl`l?s((bLx{hI<$)0H4{Y7<7-U7DoWt)84xrt5kN$z|}uO?M{{*@}WG4S9e*6?%F;Cu|UMO|H98Be}&zrlOLlp`Dx9r3(BirRfVQ&;gH$RE4rH+5q9}w*9!!C7pAeFh4p-8k*v>74d|1?%!Prbuv_+V!MsX%|PCzib>ofnAMl{20Q&;I+vX|F@pmtC7T!uwR&IxiTF3ih4ydGPx74D-pMWEBWkq^wot#<Y*@k%7XNikqEIQVFB8k4lplW9>-@9Py#$SoiCy|=Nb?_8Qnv!vy%1rqP1l02&4+J7i50Jq;`RN?BIX<nM-r6M{Ix9l7{}TQY~8!p_gX^1?ys2>+oNIyx)%FeUhM*&s|J?^{Zaux?CRct%zEA(ZPrV>th9+9`BYZD3{(z2k9cwon2niFM~Xv#>5=-IZ)O-ViPw}l<4&FMB}$=Ta#Yhnn$BEc#-d1*0KOal=EiKZ0?x%cE=gk-=V*Va=VX08Cz_i$POvRVuE^>61cL;G9w#0pzZ8_}g$*>NLZdXjTKW$^CfwCHWPihTa5|oibPKytvy8b)CTEi+q92Vqq<I(l(n7%^>3a7B2it<EjdVBCFtlg^e5y^(n7sWSu>k-{!30i?rU6_dhlG-Hm!K5sVYEzlsZRR#m0Hj;#Us;q#UJ_pUj(N?D0C^;^<r<o%VsERh(}!*fNUK@)9_BZi6}`y$>BwACzt%SBZVPs-YTiCDu!+JA_t>|VS(|?v%+vlTx3kG?=tznTKV|j9UncYnzuTGm1NTy^0}4plh`nglY#Jx;P2pM4TQ={s5Kxh)f&!_z-+oMISnIzMF6tU4_a@Y&jr{t*F8kSoJ1{ZNpOz(G0i=$LUw3kBRnvtfCudFU$g7f-YCvu>5|X(Y2x};(crZMR2?b|DHNI~mZ>~s1Q30lFc+Tjb+HVIw9}Cbzz|KJ23T-X<0XM?{*D_+|8uTQ{tPPA@@Te*rghszc~YX}(;ebb0zWN66qjQ9VO=Cnj)yAZ5zZTs$~CNfk?hu0<X>1`!+WmT5ejxL&Vv>1rIqy~x|3y13w}LPt~StS*&w7TrwXk2rjD2!(WK_k&R>nvjK5DZzpeTm0zB7BU_r0pUjoM3UKq#aUBJi*ey<a7N1NgJ%a8IYAi-Ij2$s5bsug24*adk?HjBmd-}oF{ckKWDyXk~V!R%WIJpiN6Gs{}AFbN9ziA5s9TuVcrol!XO#BG5A5M_(1$*a5{Na;=h&bs}I#@wj}P({zWl-~UQ0nP3s`_+TFhI>Gs6mdFdNJ*}@LZOSJEkksOTyXB|&ehgrMrExg9Y{-kC_&>3eWvTxRb92C<j%4?_Qn<0)|99}B>V%8KeQiJtwBU1Ke${gWIQ7CFaVw=`x|KFwouwwVhXQD)WN3dvKU6l&DC~wk~x3!Riz41ijG|j7Cla~wQy()`nS2JN(qB#HvLq$snN)N_Y`2@Yhm3-!PlF(e|@xeJ@hdb)DNvqAI?p{JZUWY(~LI1;uFLm5;7Hb>!XlW<SsZ*0gni#?}w-4Sf&O0^~HF0egkBK@g-*osx)c+`FuH_QnY}qOqNRsgRJEE0=W#E;;Ejk!QhqI39g>k>}h+N7_b--C)nzv%rP2&cHSaH=EAy$pe+KOL@sWqxl5W&T<3I?h=iLJB|V`60q<*KCW8PJPNuVqwaOjB2uu7AbI*gQqP%Q8c(EYqj>K~III5fO?1XZu2jg!nI=bKLOp9DBr89wp6CVVaOCAFQH~3!sDdoAfV7nP=!-rrL?L4+|AF<sHDngoKaf58GP}O)nJ;rp<BsJu9qmt6h=3+paB|+z1N5WVo9pOpyVbHq(APBc6zLon8XG?XT_bJb*T<_&!*scqqg0x%+$0Rg$>YcQ5@VPT(k~LU4t|YQ6yYkg0Di+KYJo<hUuFxQv<(@AlJ8O@pTA=yXNfBHFLN*IhCzv#XXEkCaL4~k|w&3c1jiRR{?($qorYnZo-RNoF(*nbiHk4n^@}I(?L=<+yV$-4A%kuFYFn5*R>T=15sltgO#4sQtFqs9&pr$9m+R0se5p;lz_!45km4hx*ob{(b@kc>nDe*>Iy)@6d9U&P7Cx5h>Ex5fvpRth*eR=7G;Nx!DHqvn;C3x+4hPt<})&oCy&h&Xd);juho}>3vMc{$0PcfQrAkZ>yZ0XPEFrBWl%UCU4JYcMhh<eBne$G}y{H3xiIZ1Wt$L6NbBou|m@3&vNo~P{Mk_Nf@iLFw1V7WCzK^Z~!N)B~A#f|}tgCSYX?YGTcOk%UNXZHBOPJ1T)QEU#e)4R#pd)K;lwL<p;xa~{yM@Vi<{q4v0u-mybRSErC*bO(`#fefd2zn|8*!v)mX))EM_tc+qrWLF-Ghz%74BZJ)WR?A9^W7&nx`dMPAe?YxPY{ZRFT0{aP{4-cXui+H*xl9<QAq~x+%<OxI1`m2ef3+i%&4||Pv)my>s`5~4B!&*=pp*?{|g4v2@F#~MqgEz*pSMy*7nP`(@^lr)OSSY22894b8{(Qa`#ARIt3epu`G3yqb>f}W9@Owe%f90`&SCU1QR>XU5-d`?VETIEu!ux&oJy5*&m?uR-tTO?)fUkfQrxmaG5>wgEugJZY)DE;c=;~kTST|+@3*y2c;jYC1+SFaVljSB+3CCdBhTe<wYRNh2L6Ss2c%l!sL|sfL8Bs_i*^dC@=fs@^uArEW9&9a+9)dgh&^6N;;)=n&M1y&kM9GD{Zm;?56K9g>`9Tj0KX2v&ZkOUkj#=Ye&oVZgXDMZaS4TV05xKD(}}x_YXysPkAy+bdlCg$>=i=u`%3=Y(p&$aK<j2Yh4ggMNbku>#U(~3fYI>5rW67iRX^R;(g4IWI2jjhw_6^`uAwedgjU5(5+m(!Pn-tq!Z(tJ9sPH-f$Z#6mHF%v7o3>8dY&lBVq*TBEK4{9Gmlx)Co<$s_z>#ZjS7Mqaz1xZjd1~s+MbE4Eeoi01hMW&0->&iYeQm$Q6%GBj?P3+(g$EY~c~Y#stySQ=?=g+V}>8zO>Rrv%Q4E(lD!(M{TR8-SAsE_2?WeVS$}Q-YPtVy1A_y*wgTL#vCrUm5So?FSG@%?6*E|)}^L8#5?G+fbep)UDJ`A3Xmy8{Rz}Um&ZGnj26oyzlJt#X4?f74eryCmz+VK%T;*ml80~k;MV?HPHxJ!j>ujX!t1WkOlY&cN#0%6SI$#JqG!4sdd_91kAlv~9|I9;iCGeXWt8ItY`r!|1p%EEvP(rZ8E<oAg49~j5IqR0Pe6#9F|O;~Aiw?V8vg?wGsoc?L#VB*EDpo!;{NCe&`nHHU9Nd{W7WjVYAH(3VP?awZfG9Y>P#9AM<UgSNp+vG&f8HywTF|lMz?{Oj;V=6?OCIR0sa4o;f$qp&}Whx3yorW<y`+_%Mtb1mI;7qS-GEcpau%SuU=4O^e;6bt=)7lvSS9Ti+#SX&&=yHg3-&Y9-xHG$#nNB0100ejNXP0CDVoE6s*Eh7J-r#eBEfP=B$aG9I<_(w3V>TT+^}^L+58<^vgvw+%Gi3=xL0hJpye<&TQGvGP9_9q8tAL3lJ$4tX$e`fT~dDxbq@f3<y4KvonK!1^)KB>`azg8G;|sB3fU_AI$?QMid##n+t^`yW2Plwq9#<lbkNpN!YvD5hKOx31W+P#vJvBtf%!)EJ^k>MAo4xno?*xe9OMkjBAVTcO_a8uk^Hw+9IB(FiBl)!Ul)o-|WO_g58i1`9h4x>7M{G$V_KA8GuQ>q5e&fOXpKhEjQiO71(30in9ZO%HLIQU_9%dbT;$zVZ<{9Hc^Qi*Zw2$Ld}xK)o-pUSL3&a<2Y(My(>Xe^hw1N>>nX^9a3wXkfzquR??Hjx&mf9g+xJj@(fj}1=1k6gcJOC|K`*{4xvp<yybYM=$70lh5>Nuh;z*{YK778-0Am_n#M%<b~RsUW}AxVg!WdM+))EY;wEg9KfP!mP4l80Xjx=MufE<wkAsV4je2FtAlHl|wMcl7$@eXIF+u2;3V(NwqfiCyeTaMr10&_>Ib%$h>r0$c)&oOM>+wpd7D<GIBg>~o2aJ6<4{S?oCwl0aMuEVX%hjF`+Z68)@{(D2@+R**G^F^eeK&YpyeE>emQDa<%NQHe99<}t;GnvQ#mDQX8GS4L>9G49MW6pn>>-Bp{8r&i;?rsjp8cx5n-YIpHF<FB68;U>+a4lSj;@d~m}sHAY|XnihBu?gpXH8EE-VX$AO(J1w<lTq&5iNJl0=*@-zmow{_h`Ms|Cu{8rAz)?gs3U7rY;HFeMEo?)e7X`mDF7i6|+#f$zVFHX28YoI1fr^1i$KVYG;=4#Xsv_seO9y==U3v;|*=*Tzyxo{ZM<A-F?(81&}^{oX?mN^c}$KnIB>U7cq%FBgD<)d80Ovbeu@;fV_qM{USCKKwi-*gm_Pts)gX2`~pNt5_GnV!J@zYDpB00oV3Zn$gJ*JT#8sgDq_B+JMi3MU`Ie_w2;K?xdnadqyjL7LGeKQ~vd}!pD>j%5P~V-UYP<Z@lc2ik2I$a;_9fRtbzk!|3*BNmPr35a9N)%$rjrLaT$f%MkR$Sb0L)XIuA-c*fi8^I$7l(4|}LdRq~N7JzupX?7V;@Jn_R<o#wYb;^Fs4wNOc1Gw0Djz3q!n}Odrf+O`#B9N%+iR0va_%I8_H_;_Aom9-&C~crs$0cS^g9m_NjPRDVyr&=zKknQ`&PzR8m`>ssC0z>_aig+(O=1xATDy^1ZzWU(Ka}-=epm9zw%tubh-IBs(<MZ;xheAGBxB_<AgEz6$3drcV(@SF<uaql?2M?IJ|B6ZVP|$i9h5~>v$AQuFP262#p>9KZrc-gtQ-tIU?hLI4gvl>R=h+FpDuLzGfCWULj)z<s3YM6gx%Jmk60U2q1<T!Z}%S;cwN<!PC|Me@B^kBiUuPAWZ0mG2TqQ#zd6Tj9!?$iahrYgUMsX{Qtf^D`G2DFRXloO!_!ck=oju(6uq*_D|-##m8@s{OBH^p-#vnk<+vCZ!+G)6K>!3*?m$%hMNF-@Zt1m~kC0X5_p^4A5dTVkL&KUUE;ux2ZOUEuN6ULSVxAw&qH2%40U?m3g(qyxr6T8{*=*SSdFTh9+$Cj(d24v!2d>%Pvie5}4NmdM^PP`*01EaXqeNn7|C}}bN9H2>lVZ5{7?@TI`33+1%Za8(qMq#ChXfwJIk>NF`BiCU9b#_EBJ%%vc6VGV=Xy}ufU<Luf95hVoy*o;R`JJTH-Lk)ZC&2w=f$Q;k|xHVU*Et1h$WLWwSgYQk^ONFuuAkee~+6c@5P!a|3Cx$S-I!Qd}BBGk5A~QNp>@t-?PA*iDBJrKNCDnoh?s9{!TNAp;+nPHE6(2R5~?}9FbqV)|~JaPQ+V<JGzu@nqH(lL>^yvsw_tE#FQ+x?^!c{o|1{Eg7sE|ta@em#9&l=McD%h&bJ+=*oiN}9h)c*%ltpXJe)Xc%V(?hEPo_8-c;j6pTLr*#ndVd1>qF;PRl+v!4^A1lNIm7!{n>S`=@&0BHB{qEsZf-QTvKVwccrLdbVSr;&d4)v?0P*9!+e(x*TpiL`Ua@Gt{mSO-P^y2%u~#tG(oxg^XT+WO`?32q7Zxp2p)Z&{&*e--U=}{(n%wpZE@^7Im9=^!H91E<lWoGv{ryEjZP08b*TXibz;g_RW@5Z^=}^$kWyBY}V#5W?~JUHk10}HZ}Y^#$K-MK85v+XGQx)>T0<NlVReLhU?bvC-=X@HJ$K_Y&1w>3N2l=<`wcc&1*i%G9*ygjy|@A!14I;JU#-&6fSlnRuZcLAM%bsn&OJE1#~g=CE@9sxUGsJS~ys7ix3iStk^)rQM(4Va&*v^T8WxuktHc<N(a-8)#cqJDtrYN`dFLMqZB1&4QwXmQ;FQ~$5cWyix_D#$aNREU=V-zZ*sx35?%_sf5ZaMDYh&`G(@@O(OlD`2D448>(5Wkexlx;A38v3Fy~D6VcWMzv74V#o!ozobi@h)tY{qOv<8O@FW{t&s=8gcRgmZA0!LQ;rbL0letUB^aJOdn<>(_t1$M7ScojP`9mq!LpYxH=ZwjX%%f{t1z{>_F{>_eq)!gYnDtjp1{b*{*gJ~NGsfldRCbF04?k`Zm(0qorrgs>F165pKuTJ;FqEoe=A}sp-G~LhegK;n)k8K@>vxK+i?%#toHZF6Mr@|Nsmz(4ItV|rG2U1(7sgMj&`9pnzu_m|YX9|77s13y4zaFD1BP4K=Hv9;#(N{uv;G)bU55*k9;bYGg&ieYnV{6Y)Dr5#Q>XPB`)fcPzDl7(|`OVF|%TmJ!4ig&_@Ua#`-*(uRR=AM2;ISV{hza39y|`gE8?uOYea*Sc+{Ey&&A^@J0})Bik{_j(FZD(!ddfg4tL?I5$?T6^^ST})bhCf1N35*<rNkIr`gTaTH)A)@qyx#4nETm;38m(+CmJ3Vu!{F~bBzZZe0nu+al49I*43L%S+i*cHX)5)e*5j77yFq3)!;DiXX(|LALMA9ymp~JqmsrEDhBc=xx_wuEwC04-7Mbk{1%raiF$9a9jxrnm@K$c3geT4MN?qB(NPp)Xty!*eAF#=CIEDNP%XD`5?var4Zfj*cG!Q<Pq_xpuwz%As@7MFr^g6bFO5mdBxX($znkCDOg$Sp%0BvVGAy9>di#muf-=LZ?6C;TV*<ZU&_+ojxthC621vt7m%A}8?k625p8-DCdTwxvo78|HhVy}i9yU#5Q`24l?*#?~JogRGYk84Q=A?Y587!DRi@)=@L&v_2PJM$Tw4i}VEv+>xuJ%i<Rx+7Nd>jdcCUfMoZsY=ZsAl#fEfG?&&d9ffJ1@Nx091ob=pdl+*-D4z-w(D@=kUK5q>B5T5q0JRa*r`hgQ8u^1O)eT(fCsFpLcB2{Fs&~V?7oRuAdpEsLwF>Ob_Zo#EWm>Z3{Cp?i2Xg2~bhsbZ$Hef*RZ%`HH|tsNrG?ZkojyvR%J?rAZT(W#2|e6&-oqByBQY3R$uY0N9V3OP3@a3v*~EXtd?mTB?_Mg|&WOH&Y;b&ev;K!5XJNbY+X>dCi|Otoir+@sM(G%PpGtyDGwUGVpk8>%GE~f3Xy7?wmQdj3rI^9WNxSe^2J>tY~i!F7FsB$I)fwM;GVeAd3ZqtTuk@$==us-&r|p+SX#g!x}Qhqv=uCj~&UxHo}aU6~BsVr)&7&u_Uo%$EdtLkO7m&h@ut)C5W}4uI!_Vm!F1Og{SC0TY(M7c^P;O22SC)3ZLg=?eoGZMipiZYfHh+08K_nf6*+AZc!ZL>tY}&LbLw>#6vy<9pV-Z8VfVTn=7Y6j*m^bTa*4bqtW<{JmpB)A{hkjm=`R+t8NzWj-abZHZF?BNlPc|T7hH*RlY&tHg3jmR)&KBc<^0WGP<PCuL&FART43)_?Wf?C|a~{#lP8hC<J@p{mtmWqCm&w;H=*jNvJq#1Az$u)W=ZCO8ea*@Hq~gaR`zQPW%QQ6T2}+!kK1B7B(L7zLa2pbz#i940zK4&7gS^`hN}dO1QW!%i-i*ZET1%J`jg8ui2CxY=Daia5U@)Mekn`Y^+R`mMrwlByefv@-t(^g1dDQ5QjTGO<jLtHEM~F^L}D}SR~jz_F+#(?MuWX@1+pt+$}G6w`ID<#U|zav>g<A@+5?5jE5GCG|6b@!{J%GAq!Biup(|#QLl+Y<7$1ApIt}1agqHPZ_Z+!Rn|#W@r}wT8T&sjyL?|2ZixwS+5c*|8=z}To%g2f#DLwj$hy=wZ+HlU8O5Uc&}LWbK9Ei+lAMnBh^^g#08rzY-kD=fK!g%a6pWQld;DI;FR>!07^w;ZVDxHaW)PM7AD(a;pw28(J(f7VK4xhp+*0!QT?@mBV|@Ssx6YzCN@VQ`00FZ~>9_{~Gr}`svBYQl0ssI200dcD'))
-  require(len(data)==121961 and max(data)==1)
+  data=lzma.decompress(base64.b85decode(b'{Wp48S^xk9=GL@E0stWa761SMbT8$j<7KToSX}@B?g&U^O|j1Bih4cwG!3~c`Rq4_d(glL6fJcfbdn)V2{b{OqGtnQHTe;xvtjb%$cq?wYV34UkX#wbb}r`GrVtb`6kSi!g@X!UF!z+U2-8i+Fw0YnhhUQFO}s@nfAK}uU3gY09h=s#LG`d+2NoBQ$E{~)CMJi?a*Oa9QrZ4@AhmgIPv0O|zSziMcAk3-uw}c&bdt35Qz4QSEK8C6B=url2f`1@!GA!j2Nc+Ch2nybfqyaGeY^CV%muBZ3Miufk~xs7vD8s&06<u<*+(WSnnnFP=Iubz)?QfEL3CXX<aFp`2!pqTb%io=bmnr9@0g$dZzq%3q-9aMKRCmoz!yMMJD6dv5@SP<G9DnEy3q6}Vxb@L8}8=&w#f?Rn=1vqxhUHbPjEi6BUeamrrgHfL_Wv^-@>nFva<y3;^+!~I`s+Ts6cF&!Lph9bYMAc__(Rg@UKvmTZ?5g+`C3FH*-eN>VhLD*s-GYMn_l`6nm)llj+P$tJ^(=;K2F5?jQ_1F_@uBFW=Yv0u$ar8i(FT16pT~3UM{J;3k#Udm5WyAK;LOGUSD-F%D=qTkzzm(h44QQFoYem6)CGrqkVmFXsfJ<<l<l=}I9|cnw$dX935wCH9r>Ufw9rzu!|aa#9^}8WsR_@8>2v$oV0F)<ohA;`1_K+jZMGmR`>~v8O6Wlpt%2G#|Tl1H`hDSw^M9*A6X+)WdYD8ZHRL>X}8$8L3eo1yV9Do8udO)7#SnPF$Icj>N<+=H>f?c@C>}CHi^BP4fWes6lG)fIFGZkip_&jhOm*GpR^{PJ8g)&kfdQg2jExPH2n%=P+7`903Xng6sTo1~7KqBaXD#w183SGO_b`=FREXUH$MXJbYN;0))i!d&Ixy$QtNo{K9QIq-)v+2IuDK<tP4i+PF2}^LO!lNkyE#4mB_ZV)T<`&2<bP^w;SG{!Bk;cnJ@9RG&X^GGc?(!7u<yu$;~2dc8UrsKvyVz_SJ>0ngZGD*^x|W&O#dhb;bu_jWJR=t*}bS@4pxRZw_+%O;ND=7@>j7sI=U2r)efp7ZXTFJ@cE%z#R{DY-ikKOnomG9J(6T();16r}5L4Irmw<P9Hz$DK70HVpQ(Gis9hF5B2dRbux9GJK$fHHB1;8@u1#q{NZ0UX!w~+neSl<)O{_KwZM}mFR?#FEg6pfX8ex=wB@GPjzBv2eJnAUwJLYs#4KNk@rbh*Wh1kGs<}(bMjY~U&fmSsS6tOrZIyC48c6myz2ay3JJ7s=z7Fm(jK?Kle6MyNyh);CQ<bnKjbp5*Ntxj(c3Q)z6K<!0fhyFiD|oEp2X|!c5O5wHG1>p*g;Vm&(>l?K4H$PQ2WReN%~C^J-TtPc1T6$G{rEO`)u8Q*36%iVFB_TdP*AE=yDbB!gP_T+(kj}J84eK4Y6`8q4p%6e6pkJ0RKUhAdlhUF?C|}U`KMv2Tgg^BTu^yT(RYNe6bwHQ8i8XTk#!e>D(<pwf*kY>>#UYF-PKp<s(yn-TT4k4R8>=Cc7!Xo)~Wc-{S~T6I}*n=eKr(JLuE!zDNC#@yq%%?N=mfxD!e(sGOyKOw9)DEKCrH&{^6H3-bJROs{pg(>&%V1QtE|Wl|h&l~sV;#MjI?V>=Q$m22jL%Pze=Q2TO;pTr!iR-WJRBOvt<>t}&d1qp<jDY>pg<>*#HwUt{kTH*lD<HFisjA_E}YE5m<MsyW)cD2NbYopCd;I(7DLffCy>~s|@zmKyaLGr!K#Ms5GUX~e?rON5*yk_Ts{(tE$#8?UPWBB)yRMUA<Z7Ldn2OI%Aw*Aizq1MEY^$-`_x=l2oF{!jDn86&>QG@i8q1EBs%k3R2f-8i6bweVI@{&FPFnYwR0<&>pc|Z$Ju_)Nz3a{RQ3+1KGx|)3hGMZ%cHmZq9#q>n7OBamMJrJ7XKm-mbr*%eoZ>|)(SH?h<e*XsJ-IijL1%?FK11dfjq8ypS_I7?ALOijz`+c{aE@9L2VKrI<Z-yoWh35}y&^dApFPIR(8Z&rj-VghNHxNYHF-nSanJo7~n}ild1l|-0Xy1fZDPsFVs^7Dg&8o$!Ah5ew&^4(ZuKcMG4&^Rr50e!?^_w{oTnwCSf>Q!2-niHh^hE%b1JH!m-|Mt?<`_c?62pcDY2Fiq4R>m6-(v;uBeX1p$62Daww@nev1Xg5cka?=SUomrGru$)vo+pg9daHFv`d|GGS~{G`H6svHZFZ%qL_w`jRUG|XV7Z?JLZ&Iv(gsMAZ%z7{HC6}%7Y5zNAV<GY$P2+0yBXMcsSX0Ksmn5dLN)EPUM+f>X4KNuy<5qgXVnH8tPQDp-Ad9SnwOZmA7gGTy86c!s#y8YZ2GJIPU`C(M=b%2!%RWdS!gy#n+GRa!3JiE!RBJ+!6jbXwX<d(+U1B<44XhgDMoTJfQIyWf6Q#SiQ)0^(@_a&zMgaT+jpa(3eIzhpnX-`%CIr@Lbw%w>noCg59It(nPA(fP=4{C}-djvOr%t#m*v&Ys<OFXLx&p(Mihn^s3V4lw*wyEEAF;6~q5aDl3T=P(v|DuMhb(>Hf{P*UD0?Oipin9<WfHVR<4c8grw#jmd_Oz3)aVoZ{wuOXtTjvfJ;d$&INYSkP3E*Byz$<(=W@9_3s6i+iD!-Yy#`$gfEe`Rkpu-gcJ)^@~AWD$c{S8oc_}$~@HH-iJy3m;~beMbT{s0`{O#5vC=fzbdcu&fo~V-7(^X5wUE((<js6zV}E`Lo|F>Ho~uDKI6DH3Sx3$x~%##T(gu*JH<Dx$#ELgsT|VNT|e5+_;f{kdYZrAt5UXGcgyO*=Ijd@U((rbp~`}c#nqt8XUS<4EowewHm7Q7?yD2HX2~pXQ1Zd%)QV*}-YL{vdh94Fx5`n<;Iu1x_SDg&rpA)pQ@4mk7V7~!4Z|D__u*zQ;t;jaa@MGFc==269SC^RTl7ls*qldSy4I=pL6{hM7+KEPor9saK)=UBz3=jQl*Of8`fei}V=?E6Q?E+~l?895$1q?Z{1pLk5g;%bkC<ZGGA8>V)XL|t=c^8^fw#t#mC09UnrdWi%1Uw#%5d#AAT2aLFxWToz<^-GXZc52oS)5y2m{T2YABp0Mh8Q3MAjU<C^C25Rp^g>F<J&>y<gubTxu)N|MEcO@hoho2|f-uKcllexF5`|AmO+Fg1G)-LV2e8g=|EW6K3UVw&oMfm;=uJf65PECYGE5$+W3`dIvQCJqO$Xk{>_e5dJ^yf1mG%U^b==$Bj{OVG2prHnN-{!YboS(Xx#n>Keb-%K%10<yI5zk73GuAL3Bhk4<wg21dXm2(BM<(OPaD6iLlcZAlzI^R=l1A;cD&Z492hk}jog`$&r4ffr8^7wBO)%8%T44i)$?8e?;(VNB_-y+o_at>HdsMlXB|$sWfC6Nk|3Dvw*-2~#0`orgLueWDO!4r@p;Hk4DpPjxhJvR0BkoD9(m$ou60)8B{dMx+6ALV@LDjBkqqJ||CilA`x!6WoZyNLLzsr+LMN9}!+F?jXp(<`NQX_}WRA5n_7}YD1s~jmJJ9J5;8863VL^p_tqRhiDUn5=6IxF+lzcdX%n&d=wg+6JEtdy|*%4`(=n$bE&q)o+!XDH-~DM{U*BRdAIAmshof=$<+^4^RiB|a4$2`9WIKHS`?WGf#B%~otTDJdkDDt7IIxll}2yqRT109O7nQ#m-3yejWxwNa47O+IG@-8_H3hrDC-YhXAw1UDpHyzX@+O5eJs?_r+X6NIP`%&^z>~xZ~HvSkOMM|Yt%7*5ustd)6-hs^#juji#;_4dP*6YLUX?H-?BXwhQQPjzrPzXACaiWs+;8+fR5vXULr5)*T2<Sd9PYTC_~b{gf;_^M&j4130Q0{q`0P&b=)qvQEm$|1IAmeHRvb;`cob$tZz<I-I)x7JOnxmJXhg!N-Uu=lRt@Xi!$7G9#AXZ?Z+_ZyAKO_IQ6Phg{}P#g|)-X0MRuOt0W4FjMjS_ep^f?pqlvod5#>5UUFgb8k*A_K*r8Jn>PX*$1L9Ge{HUxzjsS6vA;VhAW5<Zq0=MTbOytMDxm}O@CJc11eQT~Ct&L!cdA!Bm5cj(i`XI8!Jl_AVKYW`1HxjZ!Q8kbs+c|nQeHV!3@?h#t>X>(hUe8Nt{C2;;#X~rrB@C72p`&=K(dpp6AhZko~MT)n7Cwpz#W&*J*?G(euMXgW?P=jEfYu11j9ZxdJW`NP(`$X!ms8yQC&j2wWJ@N0Ft5tQ{@VB9YYn{2{M7Zk#3m1%FD51mNOaw{ZcbO0HRv+T;6q@Di_cMNuCVoJ5l?Xq8HcNj=xdhztRQf*x#Qb)E=Gfx>g8TCZj{%@23(HiV_kKyIT2ro%xw53yD3_ZisLk%1sb-O00~;E2otqlOTX+kf{pB{SWuOwFPgUyN)L^4(ui$$6d^%Ty7F_{~Z+Rw|;;-$5F2nX5^v{Kfz}9u_y4U57*WSSV5y5jO{~uY$l%BI|1r;or+f}x-<!ax*iNdrLwgndn69Z_!7<P6G#6q^_XtWXLdHJEc7X3eMGedw6CDsnPGJ00J+DtJzQ}@^<~Lh`2-EtaBYY#+-o`IqgkXFx{_ADFt9T-#9bcRHNkJj`&UwMRS8KeKCJ|lt-qOLpjKp)J4Q29bmra#(lZq(OL%+~x>%-~i~g`Y>aa{c8_Y`uMG~??o$Zd-S;8yENh4Pc=pxnO2fcVtiPkindh_K;$+sLCjPV&SrZr#AP*t??UR&xhaHB?TNeNOGLLATrY@Ijd-{GF1XkGO*`$!O#1jE=smwH#)Pt*$c<T7WCJ#EZz&POAX7Q;LGrNoue$k7c+GYNM*(c;k%EPJ=a=$>5<x5c)w{ZCLG*{_Bmk3ncGO-xcm<)N=GrG|uhi=b+XI?y0N-rWJ`JKes6j6NW}s3MF}wiD|WRW}%wMYJ86AI@ctTEgvT7UsH_Tesn~A7z~h^{>=bvHl-_&bT`>cYdkku^xIKJ0J)RwzS6E?MXmpw-;jZRZ{+d1gs1I<cHct`iUFqvX)cI2X?b%t?REt82$ZX^16m37nJ*CJ4_{><jEVO4NS#*(~MU)2U(dV4U1zq^qS0NShTY%E=7Is$C8fTg3gj2SN)>i3m@K!XTLXjF%HJJFAY;Xt4IYRKH_gVdy+8`8hIj<CQmSw7Iyqv#OmlxyucqfOQX3R&tI9fytRqM<Dr4jDJ2x@_Ngp6->7g8#TNDC%Tb|j^J!?u8P_G|o2x(<21R|YjQI5Z3c^Yb3F3?KL!=oYrW&zYDBznO4BDJDh}|cvin?@2s({P`x1e*r{RKD87c%iDI0>P(a~I>%`mf@Cio_L*VX~JVEo?T~>+2KWI-uLL@9Vho`f7q*lbiJm(Y|{z^b;A1(z7}6Bs~~%+7L1Owg;(lZ$Y6S+pf~dlpKvDX5o+o2Ouv+l~r+QIYFI?dF@jq@IT!vFna-ZMugwb^!WClsh>0k^i_r$+~g+Pk;@_;P!R)=+WUU5qRdkVmlIHH1mGuup{)_k6rpFax5)op%hgzygU2|FlS5x<WM-f?daQ1OSsw5h=50qskx-rQ=Spk0v)Z?sIIQb{!JUy^38nOZi3Quu*%v!tIn+9v1+K2ykqMj;sj0U1Oi+|BNayivb93ueWSV4jM5U)15QzVNpV-p!^_(14stbb|?oFI&lT~hNQ~S&{=k{cMVSwE%VS0|@8eIJfxX$GPo7$I>JDC3X4Mk8gXBaTPa~HcWr6z!VQ0!Rf_j;Q4;0`xwq>?X+(a8)DPr{!Vse$K-)t6w8rzeBq%kuqozTWbctq=r~t*L`r8<Nk(yIy-|N)kcWOK8E(*e2(;<T=6iQ_jXow4B)I^;-Wq<-h36HS(GFMBN_W7b4(liPW%lp=c=vj(6qp50BweQ2z{kv@_J>g;iwxaDQXMWg?pUWVPK@<x24ao!p!@y9&1;*Aco~?!I&CY5KAQ(<hV(8|+4d)#qOCtRQ`(U#KjPx)p<ro2`H|$Pu5qnOpSk-~M3m8MOzVMPAJtBBdX#hd7Y=mg^{4=+c2~oC$)7iFE%#3c!-ALPzNs_6V8QSgs~9r9I>DtgzP}YK1dETmbAgjqV%f4lb6cWI8r&ZC~;H90;V8r^d3>$RSn$8BnjBmk4ioGp5O;Hk#=oaXbLtYXKk{TO6-)Kni68c*`eZdGqA&DdH3RAauOUrNtdw&*O~9{Z#eG6|WO>O&Ty^(!twnUfgWK?1NjQPohD|B1(^5n?KQ1gM()piV2|w<tb4C9`;iU|Gt!>a{rB!_Rve7qfwLqurfGKl4BzxS>d!zr6@SiBS;iQXn)EVryx$kl_m3iVn4C&95a*wsRl1L$nGiaQ_Yrna$jF&;~hgO@vdT;(LbY;w!}4JcUTkd&k8}ev7Tlh1Gt7KRNndy?CPRMz80H*h~@h^q^tb=Pb}`PV$J$8=i&n6c_?u4k2WcFG;;N(8$2f{@s$_d@qmi<_<5fPO$_U7byXw#WXmnFmL?delFZXVPHJQ@{qp@wO8OtFR*x1eFZ_q2M)`r&)x<SEidR66Ec5n!GTfMBmA|gIA8R3q9X}hH;~FOtYh-=j1mUkN+Tq?d5>zS9*(MD!9c?u`Rph31eMQu+`W+=C^!5A&SVTqyzdKyKu7^Xb-tDC#Yz0FE{LZD@*(#!$p53DjP3Z;8GXO2fjVhHuMd=8V@EO^wBD&UKQ$+3cCJUywHET%>h}9W2qEzu5UYyKAlG?1Fx76*m7ekj)Pv*W3Y2PjMjGiDmU5oQ_Qr2VG-{#2j6B0|-h3&;AS$2K@57@eH8IEQ>ATL=Zj0bG36z;R?#Uhpk&C^%dxevu4bPe6JZ>~7fD}+lS%nkr)7~JGlXq*@;b0%@3*^Rk@rSieh0}xdJ!9iP^@8r4+?=QxU)HCtLV%;>0$#K8Xf^y-fxTf~d^R!PN==b|r<E$UhBUF!!<*+`(xHCo}F5nG@4xLuq^OL(eSWq^;Fx5m;I$3K|o=U6A7dAF++OM&23d3B8aIC?YKVQ9(>wr0*v&?0OiyC8HcX#eZ-~*QZ^r3#}WCn3qJoTdKT_}wq0Uk;J3wA|V`L<E6tK8YiV~X~Fm9PNl&P;>nV6^p#rCyTl$yAk_?!vMIn6Y4oaWYQ#A~Rn+ftnst-|v6Oj0JfD%9l1;N;X*v%Ol_*eC7OT7iS~9a%(zS@J<p`btm3l>_Nw9=0>OHYlC#3gMrMT1x}RF3=oRB-;Y9Fv@UE=-l?rK10jfmUP0Vml$3G6c;4Z7xDwQcS*>j$&Hnp4D?`ZU_erP78>_cR+ezlMcyH-7X2XD^ODv9loW7h?5WoY1J~135nZK+HH~h=1`N@Cy?LUs&b93lU^fmI!MSd>vZ&l#U?l^rYhX#3r!S(;tpDEq#-RtZB1C~U=sHiB*A~CG99A-+ABt5>-W#ByO(+oT3SQdScG(r$vnM5OK@QR9hPo_8mE0yp;no3o=irN?Yt(Kv2Z@Q>K{bv>5R=z@N2?dPGC46_S#;LMv%hcz{J2K<K#ClcQ){U%|Zyv1<+-jSHR=Hs$g7pY}Z73T2gCAuU3`<2$vk(V9THAgFuPq;6b@5`<F`Q(Xc;bg{H+Uaw=1%2kjd4eem@%Qw(%ykK$7}iBA0FeYdbiml7FWf5l4seQa38xAaFQD@0V<0EZ?$==_(Kxp``4u)%~V;L18t6kSOos_XWQNT!sKM8tUf0%U^0}Od26yhlmrvzD-N6RPXcq-YL#LKEo*c&I)h-G*{6{R7RiZ9(%c4rMEs7hG)S|Li`eO_lwvJ1;EveW!}ducPl9pk$aP3bjJZ?$8Ym&fW<=$KQUJb21@bSY3=}MzcEsPaekFYSW0KQ0RG;Enmhb=64Jz}K>w4@6uB(w9t|=@%*LfT0jfd}lZAI&rh=I@PlUsRr7ULbRt@b+`8CX>0KhfJ`eT=X-*@%WA<5IeHk-K9zl2GIB5@KifC7`pujL{73#7b>h215e#uOJMb01<f)js+sm(ZgD?n$&kfgj_9ow2>97ZYjseF#afEAAYs4Szy>O^L)<r9{0rd(%D?Mn-96EM%hP!QFV!?MAtY#FtRoHcSyYby#yow*kR?6hIq!oEO!?<+@+-juPhmIu;OpO=h@~`nBdf<N6Yv)uTVFE&0_Aw?!a&kpSY{?*GIe|3@un1s^3D5hI@trsHRaQkYhr7FO(z>DlY^Sof65vxB6StU05<9xl-vH_l!}rT4Y37a+uE3vPi^M49u)77@ygl!(K=@)@pk(+o?={U$ct;LgaG~pb3iEuc+@db|!*Uy;ieL@9SU!>Rmd*f(n9l{P<#p6(8*-;17LKAGUW57C?xW_xyf6fZ^zK%f*PlA2G3-`y=&a8C+e~V~f?zGX}=*uJ~cuT3c_E@OHo%rK{cE>nTK{gSl0zlPn}##vLU&YyB?~ZzQl+Bu*&RLI$^5-}J3+RUVwM*P!7Ucgp2)t8-8>D@Iuwj)UnHLd{`KNSxaQFg5k~mF@-&6UYbbz3g@nAU4;4kgR@k<V&Sd+3?;ZV%Eg5Co5h9@UBG4qNuUZxQXHDxXAVT*bKDt4Y2!>p}JUxDUj}{HE&CA0{L36R<`BG2L|4*-=3pLmVv~jn9;x_X$=peN#~ZIaT8sT#o7OmTbK=o?AhR}%t0+Ps0v7)nRIozw7~4x&nZ09$>?gt{L}p5s;t*HOn+H29r*jHjB9;T&_pQ{x1rFy5qZe=ts`KA1Wl&sh<ahV($mpoxXY3p{Z(`k2L%uSGEDVim&Q-ZBy`u`0>TS&(R5Z1$&63K5q|^ga?6<ZHjwL^f=bB>n@y`#*x}MhJgFg%OKRlSDZg`GI)k^ZEw^|)Ct3avZ|g>RkFX`bC~>vM2Px8+eXS<5-#8zi?EwNwnbUqBd<pGeJA6ec*H(=9ogNIlyg0w0yhoY%GF*X?uho&JR8pncGQ}42rik$8$yNdPt6P*7A3W<^fh1r3O@s?7QCMH&&>1%DwGYxo8hMNqlKs1~W|Hx0Hj3p;zVuFMw3TjS9B`sVBS0@iQ<^kusyibFGf2)qJjWn)ffo4Wx~{GzSR)tucR|UF6TU||5)l_v*RfiAoUW)H(Bq_*`guDW@|EgsXoJ~M={*U!6Sd!M)0|Pc?hE>s8(@PtBL#<WKl42(^51XzS~?ezam8CQQ+SW^UO*+9;*11V=a0v(Gi|iZH~0!NfLL}7Njjm+VLIiHDtkkU_s(#jvC;E$goan7#}V9N4=M!3tr`$xZVv!;P5comwxrQQA%W$Ty)FN#O#pigcUuR`Q060hamFVnR?5-ct4}H24Y|L#y7D<e2v1@1YJtuwOZWoSAY|8!c2ih2Z6OF@S?(R0p)CvH-X~M5S5Uq>+OmLbWUy)9Hk@2znBue+;zF#D7_B5_!=4F#4A!LaKu}I@brRWE=b~27ILgPvRno0do}>w}rq>%)mvod*63%V+3<hu(i#{)6-q?#TAnFhPWC5QRtnP^;Cpa)y`Q;_G6=N4qcU(xndQ~;rb7D({6v?}ZmBm#|WyHx@2|bVp+xl2*{zmR6e#6X-gkteoI6>_G<!qv9{HR~ACj_He&B15r94#k9EzMi~)8b2h$uDEL_T$woUPX@y3B@L`esqK*Gn8Z9*g5wAUpLhNMRzO_t~a<#i#3`8sH%s&(L6WtY#7a!MIaW=1_1u{e3QpNnuu*V2mwDyk`>PqmeIZ2E3VXPNe2;IckY`n5wIHxQe!bGl3N3Mvk{`-R*cZQciUw#!}I$jpTEkBG7Q5QctV|nrqSNZ`iauMIe(KQvmqPOH?s!*=cFAAI)-IvbybCkv_2wcL&sR(kc^G6{BuM20fs@-%WZ;;7wZ)PkOEI*ieUm`1|^jL1!MKYE1LNM3Ds4OL*_Ys9q;~jE?89u;R@$2E!b6Cz+x`WNz6c7VVs4!B=;)}L+`F$Zf(`Omjd(ar6)2sHx5;m*b>D-tyT=1@8D`Z)}m>lfo1U_rKUH`i;f}7<HO13&A~f_>|Ih1A<4iQ8Xd*8IF*y50TxCR2B`e+UBQSv!m3{rBZCUgKtbZ3ATj%Dy$rZ9efI=NLO@_Pzm(XG;Puc<w5nE{ogT6xNF17?&C5W<8S!Q2IOY>~?iM19OBKHCVGj;TCr-hHkYTfP=>s89RL42cRqKGx`c4sU$9Q2Zm%g#IaLm_-xJP^#moj=2o;%NTZ7@Rvy6^0=87u!>?C~T9@V~6{UsyO_`~+9r%hk}5X!Hg!**p}7|Ltlqdd(stU_ODe2lo!^;2ZgwpzLF^;5|C@8--&@5y8v-G6XvyiXi=5J>;e%B5Rs$#bCEl2Y}F7)4y~$R<2a6hnO9Ad1Z*_;#FWl+?bsT1MP*4LC6{J2Nm7Z;8wkGTdMNPY@Jos2BFyQTMF%e=@3#)0^XYNt&7aakNG%`%Ubs8xXUEyg>2~KGU?$H+ulsXbx3q~u&JAD*}!65wP_KM00w#O(ZQsvu|FdfbUtPEZp~U7Wpog;ftMJ{2}P4r#*Se>r8$!ir*MVc5QNp-o+9hr^C0)c87PAb4lIuLxRPx=93h@n)2A3XgUYuVDVc6CUyAJHczaL6e`W4La4^GPnxjtDA4|d64lStHIFDr7?+tRmkY|iawT0%j`=n-%t+Z5rv80kN%BRvaZ+x!_)J4;f%vHq$RKZ%0s*xr}ARA$j0uBL-p4dL34>QLhXq=TWv<qs#3XFJWaxXg?b?~+*oq<<(Hm2Tw?0o)Mu`A|eEg5fQc~<LTp0XC}m@;i-yO1AaW&c@lmOThb3u(x9_<lJwsChffL?y!j;Y97&i}^_dEK$}#HNhsOwkW4n^o`>!A7s==)<`?hs>KuU@26_`@sP3hJ&+NIno?FKB!3M4jx?YIOxU<;y635>Cw?MB*8LR4F+h$s1@q%{7M}fqBY>Lq7t%M0wW8leN#9^h*g7t5FA#1p*;;7SV&$Qk5+8^z!nm+3<^S=WJH%YXQL&GRursL*ljJ2mXoj_J&yaQXT@!wa`Zrt+yX3+1fN$tRUlJ~cxrG2HsaVqsFL`^_Hb0FbSfP+YitxYIr7E;_{Dp4LDUZD)lVyS<2wdP#Q5|C68F~Qw2IDK|`Ylu5_+U&^+gIagLoefK47}}UH|nR@wGJ1U;#8+Xb??@K<tn8m&Sa|wN{)9$(ar@%U7)j{%gM|U!_@|Od5m7UdQ1p&aWGU0tVl<gon4szN;pBvmMrnj@ij0>?_P6Kk00Uap-Y+dlet}H>CspYY{z?d>??bmEJsZb>vv6kV3yW|P~?g5r*hx8Ta@$5`<WBfePLo|=_9Z}c4O{PjE>6`xrb{1`tGCc+{`)eL>1+h)DfM1z#?%sTqojjv-eNLEvqoh*QKuXpn7yV;TSq@E>xFe7SlYtfcZP9AxIpKCE0<WjiZ=%K}FTXlcSTs%IMJoJO@G=>0w`F5&w@U)@+BU+>{g-$~G-@*&^IED{B}a#5%TO3SZuUHe9CoYMI#a*rySJ=+d-^3vE(>)#_qwbrUPH{lS!3{R}_KFp7mYM*Os9VR=<2Z8(+Ne8+#F3?tQ;A)3}IhsRaDQ3S6$iZ=XO5vr%1;lwS#_#z>-L=IYd<q$wZ%p{a~N48vRTB9gwF!Lr?Q6?ii;jbSp@zK6aYf+{{-haks%QWbtv)8if=F^Ne_=r#=8tCiZoZtR||MR}tw0R$;R5x3SMW#K|SCcz@C%s?GO#L5pe1rmb7p^T-aQbNQB40IE%xFngg-9yL$#c^6QH)}nt#8__uX`$G^;ty1R7u;h*GRrX0$WeV(D2)qW}ns1!(n}bjUEg<L|KsCGy-HpvGD-itNQZ_ESzz~r#t0EzEl~h$^}0Ozj6eBC`y~+jbKv!`^BJrCiouc1GsWKr+W7R+GyUTB>$nAqa;R#wUkA3rD8l_B;_pqj#9%=E9&=-j~o3_9Ip&#m@8+2#YclRqrV{J_I_j>f_|dIW>$@`)!^E^rqu6-#;b<gj%5u&p&QP_vV43b#^?LJPma;u>gFcrS^`+8)qRbe_+VoSF@JpmczIiHa2dPF!<7d-9u*-pn4pwousMByvR_=<$9kS?IiJBkpX}{EzBSk~p|fURl(iI8&ilgEMZTAJ=qeTlzDP<7D1#Rt)|RSkUaTUNK5I|l{g13v&3;2;v`SxK453O<MqFW&=Y9gT&eHf5Sp31<daS=&f4~d-Si86d86oG0z`!OU7R6SXP==hlXpQ}28OtHtVhv7sb0p&GS>x`17qwtohym4f^ySU)mj6`jbksv8XrW_LZjJZ#L=M3eWgFI$l-eB(sZNHK?%5N71c!m>r~n`d*dVPxdv|G#duhk%O<nKzDVKtwb@fuBebQ=m!InH|bE~?SsADzMU!AzBlzZ(L(-16&ig5o!tAY|0Mf)vIZ#@XVzO#y%Ei%zlJ<oy>XKhINd1Vq)12i$Db<uwC2Qg7Gm3HEdm_s8e&H)&nOWgBlCq4chtORv@f4MIveq9g$wdo}x1>VV=KfO2%IlH5Ol!ubwFzR<|mzgK(k|xYZN!4eqh><%PYkUdrl1PK-P><veaQRvEO`d@v=c(9?eionKd0WKq+h-OFYF&DVMG`)WEYqPWyo-tYkAu;?S=dOC?e0EZi_vnfJ3?a3x<<G2G6ms@&~_&G(IZ&XqK_U<g1PkH<oiwWuJyCyMkxo1@SCYGkT$F#3~M*b1%Z4sP^FG9aasOxuc7xib)CxCFzI3Wffidp7bc5oYolX_!)ec7B4!CNS$vCjPN1G|LFQM2Nw{)|`hxh!NrQ>8+P@vP>lL;HT$?ccNgN6%elp>>uZK+#V#^R<ELo<(%*caKG26VrZq@V&H`xEx>sSi6PaRc6uZk9_!M}H*&zt|eOR=VOAK2?vYdVa<Fw2=71pt~B7nUGrDCo>6LSH(_@&HOT1&qGu1@-O>BmAfCGPY4_wQrl9muGRW$~C3#7Y8g@Be(HAxm8s@q&<~22(ZqE9{pe1CgVLPC4$6+lv2K~t<GYc90d!t2Xxe<u8#xtoU<^mQZNPgBjZ;c>NKhW-~k~dmG9N#q4;rHVg0wlMAvXcs!+D^LU%bN9NZ>aywX9VV%nF*GJc1q36>hKFqy!_sm8Kq)5{d&y+Sh0#22S(j>(ld7B8AcgUgC3_{ZVS1B|+hgyPD?>1)ic-4>=`Y;hh*n|P&VJ4)sy!zbn%9@~6<%`F@Cjh|U~vQLY(@X(2ly4dQkx~qiN?CLPzlIR?<4AzP@M{99yQYe+xKy7CsODee+*D!pHCc&$s9t#A^jk=5q=G~jF+imbr)N9DJ=Ma5CTz?>hN|M0xdVsaszu+dx*00*RZA(hqM^6<3sVG~|Vqw%MNxR-+t}q%Rt|Uyw9&a_i<|BC|T}jvK{%f-nwKbmUD~oT6_GzxI>HUPbR-JCw2^(3M!dy7SXa0&RjCA|nmeNs%j)k3ZsfBXjyzWtOX>z2L3;C^sN<%+A<P5DAdvkUD$hq3vz!6U9)T})r-x>02RSf>90M7~N7kY1L!-|oTt{VncXVrHC5dsp}+pbMHnZ-NY))gKr1-)QiPJql9Av8h#1MmIjt#X0|9yYbtNrSYX@S#?>?(!|bM)Tqi;#Uo^=6Um=0x%;J7byH+GG$v~BmTF-{0dAgZAf!~KBbnbwzB@WJ;qc|22Ga>uiW}|6I_A!fgwW&*B`LwGD;5R);`$|!p0|sP&r7@1A{y^Es{#(P*}$QTmPq58NYfPw_M9Wyq5S%bwR&`2=BsboG0udg4rR{WQ$svg38UT720Y<NHKBHSv^b!>%>=s8gT(po6mp|%Udtbo?^clPX+gt=+$^04O*TF_ma<*O4A$G&?Z&UZM~)JW$?=mXU1Wpbyis&!O9d;`*kHY^61$K=uBUL^R0<`A&k?VY%vSu&=pmrmhRet-2X~>K8wI0o7R6Zx4N+<ITpRBo(3(Q;JIVw9bP-XZ3i_5&Rs@_9ej@)uhhi3pyeJJxgt8z3=LQG5FO)&d_Yr~1k!0mpjCbho$p6p*k!&pmE{jp7Xz$&gZ+7}_Sh&9`J-5JTR6%y;QNmz`lnm7;*~t^;@-S55)px9hTVR1i1ScPVEs;~^`dWKv?Qs~x@hF=IYFQmj&r8DHf3ugk{PDZg}>p6glGEhywd}!YJb=TrJFoyGT97q$4ZK3Du_PhbbO(2N%KgFP*;h)@3>Yu^+G<atis(~iQavx-V1C`@*~d2u|E@WcHuQmhrHV@rWV~_9gk(-I#=agW{VSI&6!rtu(-+eFlc~~931oU)_hS11}S*UU5<NZ$T4pb1enkpYcIV=V^|}W;mJPSYzu6b9G&WetK}F?p}QCV*((9gEZY_wav4ZkDN@1t0dBea;T!A$=jSVn*w8y71dhhvf9$f|eEkiA;nj}vS+5}0Aq0u|NQN=wHy<aSkzPdsGcq4yF5wcYDzqB6In{R$Y?)}MpGj`TBxv)%f~!7((NkG3j%Ze9A-EKSB!wJ%&M>o22xfF`$tPCfWI!Fl?M8T)dMNO?w=E_F8T*Xmp%HIN_#tTs?NtX=67O1JH*5u<gG%yWpW;PYF~@_+keB71Co{G>S0^wAyaxsdo?42HJ%WIf-}Q(&EvT4jUg``u%VWz{GY#I}vv#u=O7QmME$T#$gAD77MF_pO;Bk^tz5$xHCuLV@X2eQ8XXYqIi-p!;%*H~R_z`9n00Dac3g<PnfZ+_V;uOqyfRwpvOlFXwih$49n7DvsnY@LFXGZHOLEYs&iA+x7zP#r9@N)yK++^~gL|`IIR)n~;A0JE|kOY9q@hlKffbW$XU~J2wE-sw>IrNdQuxHmLc^~Hf>5nsT{fW!q*&tEZQi!4Y21t;J8s?KOM>rl84Q!{$Q=j4Ki32s(+ROb<E<pz+>#v#*{1T}jcM*cj<gjhMNL2{DJ4FZ`#5E3|-@3Stg`{_i$#CGginP((^ms{{L^KLoBkMn+=UaZs$?hEM5L-|DE*&oySZW3Ds%2mWu430&z&4&YX-ZN0=tQb*gI-YJKpKDGeP~11ql&Wel%SFFidL<o7n;2us=HbxuJ-XNaH*Gt2owXvyiSLg)?>j(U~to`Hyz@3=QYwumf;5LMDboWEa!1Iw6V?MzqjQwj7wL(K5dB_c6=W<EC44h?etc{{T7USTiM8UzXiyGByU!hp@uVjqqP-q`z)P%T))}U;oLg9e9s8=RHBSo^KFwF4H-t|a-0@?_sw?4C?8ZbwSgJTS?TGytZjtf_qICwBZJ<6pDg#Rk-w{oE6$N23FSp@D(9dRY1r)}TszuB=C5`*7RM|B=rk32A%^Gv!@8jp-%&Nng3Gb~TH()#-GBnzW5Ccb{L(j37ECaXMD_fYhYhuIsxq!o3OyY$Gl37sF-sKcxaLeU8#fOjqYRGg-lADNH08uEf=xt<?Y`(GkOuM&vBCXLt;ecECaG(XQ8Mo8;$k*ryg)v;^=iVz@EdFcm<l0897d#K=?Bjc>ahWia*pq+B9Ur3NV>oH*&*BN(rS8})l%1uF)NfI)ZSmdJcC02A+X0exupd&1)ZLF>qlJIN!~9^PA%$-2!3fp#kT@x+~CCS4s&3?L(>kFV1pqS-zVdgR{#0DjS_b&2Ej&&YU)mF+%C%)?KyuW16dXIx39cMy~|XN1B7l+W9wx=|N3XElwa%I!8N)}uOwxmgLVWUEQ_npgk!A-KI?P|6GlkvZto82>Qv2w3;h^^nBUNz7z0wp$OQ$Q=DfAr-n%C6g;!#Eldu73Xw=$=3pz{9WbLa8M{U3UKN4%8|6hOl)&qP-7`F8%!!Vm4u*tjw)ELWaVzMBwh*w7T2jZil*Y0+N;mi)p!O)FKB85&7AjBJ(YbxD{&(ra>+ehi8htv%7(_>*_tb9&y@xrKHnbC7ve$-b9#_GoMt-W}t5!^4|K~~AvH`p@gGdW%kCFkz_1)XbRHP!IWy`5I{HRQefVx84_h%qFdxTJH8q7AZ6`7UZ!KjNzs#01a*?E!6UymSF19^|5PyxZYdV0hO#_R1~pi>M>1&`IWLW;$c~wN#&+h@tuRIM-0n?y=i5;C9%KB=`7u5ekr9u3vBF`fh^QPQO<RBeq5JG`98s#i8sQRKogqMqr8-6}ca4GNN@v;FqC&2SBV)c6k1)y-|&ZpW1G<T+COu^?+tX^OQ(?T3qe9k-DJtc=?c~JQ?-mm<472eRGoeRj?Q`em?5ySSo(;x!{3E4ew8AVtk(!F`Nd^F1C+2ntz!8lbQVr_E2J8i!S_NV2R^Ec*%}FwOV?<Tx}gFUNHbA5L14<8ot{;QD;ocf7|!E54V+>c87Vc>$eN@<%|m|&K*;iG^K**;H%!%N$o1?qD)VX@@N!7BJxDr^S+ye%X;GGgLuvob>y}w4c2nj#NP$Ug(9O(Ps%mWfEpSmGF4S%<s5Uo^3ijea}$u)$N^?z;>NRdkJ`QgELR{U7hr(pcj^B{aLU?yrbHAD2gD<#B(XEFDvPtRSHSbozBb~M;`$urp5lU9=!`77yPA@<st<*%@o1Y}IL6Hrsb)2QxMJIkf}wRJ-=M5W%2W?*O>`7hLd@t&HAM%=*ADsQ6&m+DqbI@Lvwd3U_W4<e@ZH7gj3I;lVc^gSg;Mk=Vp7f*4l|ZN%JY5QVP>Mz$EXjiKy7?r`-@-GQ~{qPV1<+4!)^4(oo*S%EQzOF(DXAXKf{uU<58Q$QnC`s$)Q}pbbri#QGl&3<Tudq$1(9+6qkk_^cg(SCU93G33BDgB@C54x>{|h_3u{8NnP9veTNmtK8k~1*6pt2Y(m|qq)~S<uWmd3r*aesJ$bOE67|4kiH=x}+IXcC;tEkSxMuBMSTib9QJGL_o_aJ{()FzS7o0=&+K=*yYMijT^Lee@$TqAF<n$2*%thIifBc85H$F_k^%j}VDNG{_P_V^BcU$PNM*LGC<Z92S`%%V&WIQv;^Qga8U0LlEtw!6wE6lS!@N1NdF6vEY?smuw`q2hiqEEmrQBp&^p+oRpwYLk5M<cj~T3%n~)~(OM<b5O-W1|I4SoY_C<E+ziR2huqlLTq92vkStC%)nL|B6$t0sRcL<@b!@D||`Xmy)<L^cs#tow@1OO0EKaClJbBe2aoQrM(ylV3YES=C|<%YQIUz=(PHAQrP6{6uIqBh)K2P5oof!0!jjL9~9>mIS_M-uh@sOm!DUUB|y|o!<XrMi+HDRX#DQbUUzj@%VnD$$d>>@EHqH<u-*jHUysL8gpBVsJW;clDucgko85W5xQ++|6fF#OU+k(d_uCqKCM8<FmTW*TG~_^?O*ncDVtrRqrYEyMh9K<5+L<p!D}yenoRnKl1%;gB%cQiy+ri$70MX-5xkgCjz`7hwv;z{*0%NUuDEQdgy}kgP+n%zVn4iwR0_Zb3&Ah4;uoBtXLMI!V5)z>DQ*VB*x5ckxR5PSYzjAEBW?4@_7WWN+jG9B*l=(v(%WLxB<OdyDZI48p_6dY{Vra0_Q+jX63HDW=<E*d>Mj*AlTkl&ZQ*YNRQ&~Y9797(?yTwxnGR7A_`lKt^P3>RFIK9|<tk02qP*s#|ldMi+=tg^}*k28EBho*c>zuQU5AZ4X{4AwOVZ))jET{UBN<G<}+a^?b<pkYB5e<8IhPggLaWykHdrtL;!h2$FF}DbQp#`x9RPxfMH`%fMD8CCHdR8oWkf29b0={eEQrcg|WSvjY$TOlsvRHG_>Z|ki_{i$-?|yK<OQ{+zTR-pYQC`fAKu!XylM&3d+bxj?D(__3A30Npa{Df<9+i%Z@;{`$l;aNgQ{-FP%s;moTvKg?Bz39@<`H(OM_Fb$0kUoZ74wZ248#QEE#f54G!$Lsmm<#<xNj;6!S8X9)uaVjkL31a0Xpk(oGKQn*~&YCqN%r~X<Y|2pj^HB!k!X<2x|{HV03WjGdwx-YC}c0%&>dR5;gs{5jT6irk%@^Z1`25EFfNDZX%!mk%=*G7dOrrF^bKNJq?V4`?Er&HHzJ-KHW)7z`|2$DOpF9Rym|WYpV2j_CxxyVCb=wu*)Y?+_o`YkOAn0cX4@9y+Hz93-wwhm4}0O(%l>HOY)~b^@pu)uj4f?dRy1id52Y$5;@BDao;Vkn2sKtqouWgU4Zt#-Z~tp<WH#u<pRyNs!+a4JZT)DXP4&+y0bAqw~sGk_pdDaH5P(%T$dmI3NtQk_`_MTyjhIM^19QVw4SB_8J2X1<a(ntdp}#%qRBik)4R)Dx~s91G4#M(q6t?TsQg97h{0Bw>oQ`)%yAwl@<Q|HQ?Ld^U7d^^7phj|q#H|W(+rvUbHr8mbKm9%;?Ai-8FlEiH%EmR%j<ume$%-UNcAKSA3Fz8H4N|l0m1Fc*{Ec^5pR?`x8_t`bx1K@X{)OCiCB-T=OZD~OVslX1ENV6saMgD`AAw+iJ-fS&eMouR!Iz};>$hKA8{3cnTC|>cPZgqA^WRvJQiCxwf=0CxveX+T%e&3NoP6IzWhJJ#|4%#Lf-&cREanCB$*~6Y;)ZdHxW4?o~?4G^V*Hg->TK)y)Pl-1R1RInE>1po^P3EvOrJ}52`lP>s4QQL3=CDmF6$I#hP~8u5+>U^n4k6xhz7?M5NU%OA;n2rzd6KY3Y4c+zLR^R7d}3S}-{wX(*bP>yXgFc|EENI{g`7?Q+3E+u7H5Vc)jY+gG*ovhLKH9WCkwHObQ~kFRoUP)&t*u)4THK0^WP^u+F<!hC?}Svy?I5M^VF?Rw=?5|UvonT3N`C~<)H!SrvR!U_hE=p3yQL84Gx=lATqm$c|EWYrT^|9N47?)`H4C)cCem_2Y}%R*NJr7rf|cxil*7&Gt|u*3OBwWEJ&FE>{vZJsvZ^AEdU1-KM$`7@9WF~q|f@UW$h{C;V&LeG@__8?9B5A}+sPV86>9lRJ6sh0)P;ilwdGbAdijzqJ3)>rKzBF{0g2?*3Q`mK}9QFI^jiA2a0Js@AC{fD(3yC;Pc4rkA}<!;4g4-Ofzl$vLxvPD-4{O!M*MTrx)l1GW?BV5H2&7Pn;j|V99zAm@uAEb`dW3bn5P*$D+_8DI+@ZCpq!!PnR7zBjF-w+o>vYhts5Z_S8Jh#P+&!9bW^P?Up97dr-Dy!gq#!@*fp~UCL8iBgz;_1`VMbRf;UfeQC`A_5+3AC@JOgQbUz_{5JzB7*jhj-P}V^mbAzZTFiYKSwvYBr6vM*~aG@-k&wCFJkq%jAXvVzRg~gfEoh=#S?p-1&`2E^^>r%#hE94?TnCSJqRXS<0eYF;#x}A%oBw`Cc%wyS)WBOE>J4&zN3D2MtRzLok>WPA1j}fAc|1;r)(u8m47^vD{<9n0$tK7miSu8<s}HOidpp^C%_#l$Int;EWTI!cO=Pbc=*$m5u&VG253B->mm&O@8-6Esu-F*crO}ITKr6)Faju7*<0k34Rk#0mvRP?df_eqby%Oys!GlxEKo{lLd_+MWzb|LXH@B#Gv(uYreDbR@Isc$-#my_^_8-ymAnO;!56KZ)Sjc;CLwpx#+V!^FNsW{IcQK`ggl`Hsg_uV!7__YDI-1ei<_Q&5;rK@TBJ(2A}`{&vtrf0%hc400H!NuFDMoXY(Y!vBYQl0ssI200dcD'))
+  require(len(data)==222638 and max(data)==1)
   return iter(data)
 
 
-def partners(p,pay,mt,maxu,L,H,q,Q0,cut):
+def partners(p,pay,mt,rows):
   a,A=1009*C//10000,1030*C//10000
   @lru_cache(maxsize=65536)
   def rate(b,c,e,f):
@@ -3935,15 +3752,22 @@ def partners(p,pay,mt,maxu,L,H,q,Q0,cut):
     l,h=todo.pop()
     y,u,v=l
     Y,U,V=h
-    limit=maxu*C//1000-(522 if maxu==1310 else 580 if mt==225 else 587)*y//1000
-    r=2*limit
-    if u>limit or y>(2452 if maxu==1310 else 2765)*C//1000:continue
-    value=(q if y<=cut*C//1000 else Q0) if q>=Q0 else (Q0 if Y>=cut*C//1000 else q)
-    if r<0 or max(0,v,-V)*1000>1733*U or u*u+max(0,v,-V)**2>r*r:continue
+    norm=u*u+max(0,v,-V)**2
+    if max(0,v,-V)*1000>1733*U:continue
+    active=[]
+    for _,maxu,low,high,cc,cap,q,Q0,cut in rows:
+      limit=maxu*C//1000-cc*y//1000
+      if y>cap*C//1000 or u>limit or norm>4*limit*limit:continue
+      value=(q if y<=cut*C//1000 else Q0) if q>=Q0 else (Q0 if Y>=cut*C//1000 else q)
+      active.append((value,low,high))
+    if not active:continue
+    value=max(x[0] for x in active)
+    L=min(x[1] for x in active)
+    H=max(x[2] for x in active)
     replay=mt<=190
     if replay and next(CORNER_SPLITS):
       count+=1
-      require(count<190000 and max(j-i for i,j in zip(l,h))//8+1>=90)
+      require(count<500000 and max(j-i for i,j in zip(l,h))//8+1>=90)
       todo.extend(halve(l,h))
       continue
     x=2873*C//10000+L*y*y//(1000*C)-10
@@ -3958,9 +3782,10 @@ def partners(p,pay,mt,maxu,L,H,q,Q0,cut):
     count+=1
     if t<value*W:
       require(not replay)
-      require(s>=90 and count<190000)
+      require(s>=90 and count<500000)
       todo.extend(halve(l,h))
-  print('Success boxes',mt,q,Q0,count,flush=True)
+  print('Success boxes',mt,count,flush=True)
+
 
 def packing():
   global BISECT, CORNER_SPLITS
@@ -4298,7 +4123,7 @@ def packing():
   fan_check()
   asymmetric_fan()
   projected_fan()
-  oldface,failed=two_points(price,more,price2,rho,L,cost_per_half,eps,t,scale,after,lift)
+  oldface,edges,mean=two_points(price,more,price2,rho,L,cost_per_half,eps,t,scale,after,lift)
   total+=opposed_chords(price2,scale,t,rmax,rho,eps,L,lam2,penalty,cost,A0,A1,last,den,trim,a,b)
   # Extra charge at a fixed maximum level on a subset of the end band.
   rates=[v-1100 for v in [4771,4583,4389,4189,3982,3770,3550,3363]]
@@ -4367,24 +4192,15 @@ def packing():
   require(gapGain>Q(129037,10**12))
   print("Gap gain, lower trillionths",int(10**12*gapGain))
   total+=gapGain
-  low=high=Q(0)
-  a=2386015
-  for b,p,w,m,u,l,h0,q,z,k in [
-    (2801192,more,21600,225,1656,42,51,2400,1500,473),
-    (3205000,after,29850,200,1411,49,59,2700,2500,402),
-    (3633000,new_price(),26671,190,1233,57,67,3330,3450,305),
-    (last,prices59(),29716,185,1088,65,75,3700,3950,273)]:
-    partners(p,w,m,u,l,h0,q,z,k)
-    factor=2*lift*scale**3*(moment(b)-moment(a))/(10000*den**4)
-    if m==225:factor*=Q('.95')
-    low+=q*factor
-    high+=z*factor
-    a=b
-  partners(prices59(),29716,185,1310,64,76,2360,2360,0)
-  loose=oldface+2360*factor
-  print('Face alternatives in trillionths',*[int(t*10**12) for t in (low,high,loose,failed)])
-  require(min(low,high,loose,failed)>Q(13719360,10**12))
-  faces=4*Q(13719360,10**12)
+  motion=price_motion(more,after,scale,lift,den,last,moment)
+  alts=[edges[95],mean]
+  for e,bonus in [(66,0),(72,edges[66]),(79,edges[72]),(95,oldface)]:
+    values=motion[e]
+    print("Match and extra",e,*[int(x*10**12) for x in values+[bonus]])
+    alts.append(min(values)+bonus)
+  print("Six face alternatives, lower trillionths",*[int(t*10**12) for t in alts])
+  require(min(alts)>Q(16650000,10**12))
+  faces=4*Q(16650000,10**12)
   print("Lifted survival sum before faces, lower trillionths",int(lift*total*10**12))
   total=lift*total+faces
   beta=total*(4*P/3)*eps*12/(Q("1.414214")*(L+error))
@@ -4392,7 +4208,7 @@ def packing():
       int(10**12*beta/(1+beta)))
   print("Reciprocal deficit, upper thousandths",int(1000*(1+beta)/beta)+1)
   require(next(BISECT,None) is None and next(CORNER_SPLITS,None) is None)
-  ceiling=Q(12977,12978)
+  ceiling=Q(12806,12807)
   require(1/(1+beta)<=ceiling)
   print(json.dumps({"interval":["4000/4671",str(ceiling)]}))
 

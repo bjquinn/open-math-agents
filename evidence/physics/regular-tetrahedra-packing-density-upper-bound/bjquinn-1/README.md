@@ -3,14 +3,14 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{12977}{12978}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{12806}{12807}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/12978$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/12807$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Section 5.48 raises the proposed minimum empty fraction from $1/13190$ to $1/12978$. It uses a single spin for each matched pair at four scales, a sharper estimate on the volume inside a corner, and an additional test of the central region of a failed face. The full geometric reduction still needs independent review.
+**Update.** Section 5.49 raises the proposed minimum empty fraction from $1/12978$ to $1/12807$. Four coverage tests separate well-aligned faces from pairs that also expose a low edge. The full geometric reduction still needs independent review.
 
-**Reading guide.** Sections 1–4 establish the local estimate, with refinements through Section 5.46. Sections 5.1–5.8 set up the global count. Subsequent sections record replacements to the original estimates. The present face calculation in Section 5.48 uses the coordinates and two length adjustments of Section 5.47 and supersedes its payment. The [previous revision](https://github.com/bjquinn/open-math-agents/commit/fa4de2007e2db48dc33aff97443ba3c7e2b6eea4) retains the longer change history.
+**Reading guide.** Sections 1–4 establish the local estimate, with refinements through Section 5.46. Sections 5.1–5.8 set up the global count. Later sections record replacements. Use Section 5.49 for the face sum, with the corner coordinates and changes to trim from Section 5.47 and the volume integral and prices of Section 5.48. The [revision 74 files](https://github.com/bjquinn/open-math-agents/commit/7f639c12d0ea220d57d969dbc8ea52b15b78067a) include the superseded walk estimates in Sections 5.19, 5.20 and 5.23 and the old numerical checks for **tracked_gain**, **reserved_gain** and **layered_gain**. Those checks are omitted here. References to old program outputs and their totals in earlier sections describe the changes at that stage. A claim in a subsequent section replaces the previous one only in its stated scope.
 
 **Previous changes.** Section 3 measures how the occupied directions change across several concentric spheres. Section 4 uses these stronger local bounds and a tangent estimate to enlarge the balls used to test a nearby face. Section 5 retains an extra band near each end of an edge with weight one quarter. The smaller measuring balls in the band permit two separate overlap bounds, one for the local charge and another for the integrated error. Section 5.1 bounds how many broad faces from other tetrahedra can approach a shifted vertex. This allows different weights in the first sphere test. The calculation retains the correction from revision 25. In Section 5.4 the earlier program could substitute the enlarged cone estimate for the first two-plane term in inclusion-exclusion. That substitution was invalid. The program now takes the minimum of independent upper bounds, includes a direct check at zero thresholds, and uses a shorter cone when the apex is the nearest point. The revised code keeps those independent estimates.
 
@@ -1930,62 +1930,7 @@ $$
  \sum_j d_j+.41\Gamma\le 4(.0763)+.132001.
 $$
 
-#### A distinct last body would overlap the first
-
-Use the ideal-to-actual motions and the distance comparison to the terminal center from Section 5.10. In particular the arms in increasing index order have upper bounds $(0,.385,.642,.428,.029)$. In the following formula $b_j$ denotes the bound on $\ell_{4-j}$. We obtain
-$$
- D_c\le D(\gamma)=.04537+5(.642\cdot .00001+.00003)+4(.0763)+.132001+
-              \sum_{j=0}^4(b_j-.41)\gamma_j .
-$$
-
-For a support direction making angle $\sigma$ to the nearest outward face normal of a body, the support is at least $r_{\rm in}+G(\sigma)$, where
-$$
- p(x)=.288675(x-x^3/6)-.205x^2/2,\qquad
- G(s)=\min\{.135,p(\min(s,.70))\}\quad(s\ge0).
-$$
-Indeed the incircle lower bound from Section 5.10 has increment $r_{\rm in}(\cos\sigma-1)+a\sin\sigma$ with $a=1/\sqrt{12}$. Up to $.70$ this is at least $p(\sigma)$. From $.70$ to $\theta$ the exact increment is concave and exceeds $.135$ at both endpoints, using $\sin\theta>.9428$. The polynomial $p$ is concave and increasing on $[0,.70]$, and $p(.70)>.135$. Hence $G$ is nondecreasing and concave, with $G(0)=0$. In particular $G(s)+G(t)\ge G(s+t)$, by applying concavity at the two fractions of $s+t$.
-
-If the first and last bodies are distinct, use opposing support directions along a separating normal. As in Section 5.10 the angles to the two nearest normals satisfy $\sigma_1+\sigma_2>1.099-\Gamma>0$. Thus
-$$
- D_c\ge .408+G(1.099-\Gamma).
-$$
-Subtract $D(\gamma)$ from this lower bound. The result is concave on the entire box $[0,.183]^5$, so it is bounded below by its minimum at the 32 vertices. The checker evaluates them as rationals. All differences exceed $.0038$, a contradiction.
-
-#### The walk cannot return to the same body
-
-If the last entrance is the initial exit, uniqueness at that face forces body 4 to be body 1, giving a three-step return. The entrance on that shorter return differs from its first exit, since otherwise two consecutively linked bodies would coincide. We therefore have a cycle of length $m=3$ or $5$ with distinct entrance and exit at every occurrence, including closure. With $s$ the norm of the sum of actual exit normals, the cyclic shift estimate of Section 5.10 gives
-$$
- s^2\ge m^2\frac{1/3-.00001-c_m}{1-c_m},
- \qquad c_m=\cos(2\pi/m).
-$$
-Consequently $s>2$ for three steps and $s>.93$ for five. Each actual center increment differs from $2r_{\rm in}$ times its exit normal by at most $d_j+.00004$. The three-step case is impossible since $.408\cdot 2>3(.132001+.00004)$. In the five-step case closure and (22) require
-$$
- .408(.93)<\sum_j d_j+5(.00004)\le4(.0763)+.132001-.41\Gamma+5(.00004),
-$$
-so $\Gamma<.15$.
-
-We now use the **directions** of the spins. The unit vector along the common ideal edge is denoted by $e_0$. By the motion factorization in Section 5.10, the linear part $A$ of $L_5$ is a product of five spins about ideal face normals perpendicular to $e_0$, interleaved with five rotations through angles $\alpha_j\le .00001$. This follows by multiplying $L_j^{-1}L_{j+1}$ in the initial ideal frame. Thus the five spin axes are measured in one ideal configuration.
-
-The ideal last body is the initial one rotated about the edge by a rotation with linear part $Q$, angle below $.13$ and cosine $241/243$. If the actual last body equals the initial one, $AQ$ permutes its centered vertices. The motion of a unit vector under $AQ$ has length at most $.15+.00005+.13<1$ by telescoping. The centered vertices have norm less than one and mutual distance one. Each must be fixed, so $A=Q^{-1}$.
-
-On the other hand, deleting the five small tilts from $A$ changes its action on any unit vector by at most $.00005$, by telescoping products of isometries. Apply the remaining spins to a unit vector initially in $e_0^\perp$, in their order of action. After spins of total magnitude $v$ its component along $e_0$ has magnitude at most $v$. A spin of magnitude $g$ about an axis in $e_0^\perp$ fixes the component on that axis and rotates the other two components. Thus the projection into $e_0^\perp$ changes by at most
-$$
- (1-\cos g)+v\sin g\le g^2/2+vg=((v+g)^2-v^2)/2.
-$$
-Summing, the projected displacement under $A$ is at most $\Gamma^2/2+.00005<.012$. But $Q^{-1}$ moves the same vector within that plane by $\sqrt{2(1-241/243)}>.012$. This contradiction proves the claim in the return case too.
-
-#### Counting and volume
-
-Complete the partial injection on the finite state set to a permutation by matching its missing inputs to its missing outputs in any order. Give weight 2 to a state exiting at an unlinked face, 1 to a state crossing a unilateral pair, and 0 to a reciprocal crossing. Five consecutive states have total weight at least 2. This is immediate if an unlinked face occurs, and otherwise follows from the five-transition claim. Every state occurs five times over all such windows, including repetitions. Each unlinked face supplies three states of weight 2. Each unilateral pair supplies six states of weight 1. Thus the total weight is exactly $6f$, with $f$ the number of failed faces. It follows that
-$$
- 24N\le5(6f),\qquad f\ge4N/5.
-$$
-
-Use the four payments in Section 5.12, whose minimum the program checks to be greater than $1426300/10^{12}$. Each is still used at most once per failed face. No new region is added to those payments. In (15) **replace** the previous total contribution $.000000564$ by
-$$
- \frac45\frac{1426300}{10^{12}}=\frac{1141040}{10^{12}} .
-$$
-The other terms from Sections 5.13 through 5.18 are unchanged. This gives the earlier endpoint $17081/17082$ by the same finite-family estimate, dilation and large-volume limit.
+The rest of this historical walk estimate is in the linked revision 74. The final face sum does not use this count.
 
 ### 5.20. Projecting the walk and tracking one vertex
 
@@ -2009,58 +1954,7 @@ For the first row, in $(.0867-.395\gamma)(.866-.28\gamma)$ minus the polynomial 
 
 In particular the actual face centroids are less than $.151$ apart. The point $.001$ outward from the centroid of either face along its normal again has depth between $.0009$ and $.0011$ at the other face. Indeed the absolute signed distance of either centroid to the opposite plane is at most $.000043$, and the normal displacement contributes $.001\cos\alpha$ inward. The projection of this point is within $.152$ of the opposite centroid, so the other three inward margins exceed $.9428(a_0-.152)-.0011>0$. Thus uniqueness, the edge correspondence and partial injection used in Section 5.19 still hold.
 
-#### A common projection controls the effect of every spin
-
-Consider five transitions with at most one unilateral occurrence. Keep $L_j,X_j,C_j$ of Section 5.10. Write $M_j$ for the linear part of $L_j$, $E_0$ for the midpoint of the ideal edge, $e_0$ for a unit vector along it, and $\Gamma=\sum_j\gamma_j$. Define
-$$
- s=\sum_j d_j\le 4(.0867)+.150001-.395\Gamma,\qquad
- b=5(.00005+.642\eta).
-$$
-Suppose the last body is distinct from the first. Let $w$ be a unit separating direction pointing from first to last. Put
-$$
- t_i=|w\cdot M_i e_0| \quad(i=0,5), \qquad \bar t=(t_0+t_5)/2 .
-$$
-Both endpoint pairs $L_i(E_0\pm e_0/2)$ lie on their respective bodies. Separating them requires
-$$
- \bar t\le w\cdot(L_5 E_0-E_0).
-$$
-
-For either fixed point $Y=E_0$ or $X_5$, telescope $L_{j+1}Y-L_jY$. In the ideal frame $L_j^{-1}L_{j+1}=(B R_F) S$. Write $A_j$ for the linear part of $B R_F$, and $U_j$ for the spin in $S$. The tilt and centroid motion together cost at most $.00005+.642\eta$ per step since $|Y-C_j|<.642$. The slide costs at most $d_j$. The spin chord before applying $M_j A_j$ has length at most $\gamma_j$ times the distance of $Y$ to the spin axis. Its direction, up to sign for a nonzero chord, is the image of $e_0$ by **half** the signed spin. Indeed both $Y-C_j$ and the spin axis direction lie in $e_0^\perp$. Their cross product is parallel to $e_0$, and the chord direction is the tangent at the middle of the swept arc.
-
-Consider the path of unit vectors starting at $e_0$ and ending at $M_5 e_0$. In step $j$ go from $M_j e_0$ to $M_j A_j e_0$ by the partial tilts, then to $M_j A_j U_j e_0=M_{j+1}e_0$ by the partial spins. The total length is at most $\Gamma+5\eta$. Each transformed chord direction occurs up to sign on this path. At a point on it the absolute projection on $w$ is at most $t_0$ plus the length already traveled, and at most $t_5$ plus the remaining length. Averaging gives a common upper bound
-$$
- V=\min(1,\bar t+(\Gamma+5\eta)/2).
-$$
-The spin arm for $E_0$ is $1/\sqrt{12}<.289$, so the endpoint inequality implies
-$$
- \bar t\le s+b+.289\Gamma V,\qquad
- V\le \min\left(1,\frac{s+b+(\Gamma+5\eta)/2}{1-.289\Gamma}\right).
-$$
-Here $0\le\Gamma<1.095$ keeps the denominator positive. Using the other fixed point $X_5$ gives, with the same $V$,
-$$
- w\cdot(L_5 X_5-X_0)\le .04537+s+b+V\sum_{j=0}^4\ell_{4-j}\gamma_j. \tag{24}
-$$
-
-The two opposing supports give a lower bound on the **same projection**. Section 5.19 gives $.408+G(1.099-\Gamma)$ since $\theta-.13-5\eta>1.099>5(.219)$. A second lower bound is
-$$
- .707-.613(.13+5\eta+\Gamma).
-$$
-Indeed the width of a unit regular tetrahedron in every direction is at least $1/\sqrt2$. For the four projections $x_i$ of its centered vertices, $\sum x_i=0$ and $\sum x_i^2=1/2$. This follows by taking vectors $(\pm1,\pm1,\pm1)/\sqrt8$ with positive sign product. With $l,h$ the least and greatest projections, sum $(h-x_i)(x_i-l)\ge0$ to get $-4hl\ge1/2$, so $(h-l)^2\ge1/2$. The change of one support under the relative rotation is at most the circumradius $\sqrt{3/8}<.613$ times the angle bound.
-
-To compare with (24) use $\Gamma$ intervals $[i/1000,(i+1)/1000]$ for $0\le i<1095$. Use the left endpoint in the bound on $s$ and the right endpoint $H$ in all other occurrences of $\Gamma$. The spin sum in (24) is bounded by
-$$
- \sum_{j=0}^4 b_j\min(.219,\max(0,H-.219j)),\qquad
- (b_0,\ldots,b_4)=(.642,.428,.385,.029,0).
-$$
-This fills the largest arm first. Moving spin from a smaller coefficient to an unsaturated larger one cannot decrease the sum. The larger of the two lower bounds exceeds the upper bound by more than $.004$ on every interval, a contradiction.
-
-#### A return and the face count
-
-The same-body argument of Section 5.19 applies with the following changes. Use $1/3-\eta$ in the cyclic estimate. The resulting lower bounds on the normal sum are still $2$ and $.93$. Each center step differs from $2r_{\rm in}$ times its exit normal by at most $d_j+.00006$, since $.00005+.205\eta<.00006$. Three steps cannot close because $3(.150001+.00006)<2(.408)$. For a five-step return,
-$$
- .408(.93)<s+5(.00006)\le4(.0867)+.150001-.395\Gamma+5(.00006)
-$$
-forces $\Gamma<.31$. The vertex permutation is again trivial because $.31+5\eta+.13<1$. The projected motion of a unit vector perpendicular to the ideal edge is at most $.31^2/2+5\eta<.05$ under the actual correction, while the required inverse rotation moves it by $\sqrt{4/243}>.05$. This excludes the return. The permutation count of Section 5.19 now proves $f\ge4N/5$ for the **changed** test.
+The rest of this historical walk estimate is in the linked revision 74. The final face sum does not use this count.
 
 #### Measuring one failure at several scales
 
@@ -2289,56 +2183,7 @@ for reciprocal or unilateral links respectively. Here and below the scalar $B$ i
 
 Suppose there are five transitions with at most one unilateral occurrence. Write $\Gamma=\sum\gamma_j$ and $s=4A+B-t\Gamma$. The sum of slide lengths is at most $s$. If the last body equals the first, the three-step return alternative of Section 5.19 is impossible by $3(B+.00006)<.816$. The five-step alternative still requires $.408(.93)<s+5(.00006)$, forcing $\Gamma<.38$. The permutation of the vertices must still be trivial. The projected motion in the plane perpendicular to the ideal edge is at most $.38^2/2+5\eta$, less than the required $\sqrt{4/243}$. This excludes a return.
 
-#### A bound on any selected part of the path
-
-Suppose instead that a unit direction $w$ separates the first and last bodies. Use $e_0,E_0,M_j,\bar t$ and the path of unit vectors of Section 5.20. Include the partial tilts and partial spins, parametrized by **angle turned**, starting at $e_0$. Its parameter length $D$ is at most $\Gamma+5\eta$. The speed is at most one since each partial rotation acts on a unit vector. For $p(x)$ the absolute scalar product with $w$ at parameter $x$, the two endpoint bounds give
-$$
- p(x)\le\min(t_0+x,t_5+D-x)
-       =\bar t+D/2-|x-x_*|,\qquad x_*=(t_5+D-t_0)/2.
-$$
-Write $V=\bar t+(\Gamma+5\eta)/2$. On any union of subintervals of total length $z$ we have
-$$
- \int p(x)\,dx\le z V-z^2/4. \tag{25}
-$$
-Indeed the integral of $|x-x_*|$ is minimized by the interval of length $z$ centered at $x_*$, even allowing points outside the path. Moving any omitted mass inside that interval to the outside costs at least as much as it saved.
-
-For $Y=E_0$ or $X_5$ the velocity of its spin displacement in a given step is along the current transformed edge up to sign, with speed the corresponding arm length. This follows by differentiating the rotation of $Y-C_j$ about the ideal exit normal, since both vectors are perpendicular to $e_0$ before the spin. The subsequent tilt in the factorization acts on both this velocity and the edge. Thus the spin contribution to the projected displacement is at most the arm times the integral of $p$ over that spin.
-
-Use $b=5(.00005+.81\eta)$ as an error bound, allowing also the tilt of a slide when needed below. For $E_0$ every arm is less than $.289$. Using both edge endpoints exactly as in Section 5.20, and (25) on all spin intervals, gives
-$$
- \bar t\le s+b+.289(\Gamma V-\Gamma^2/4),\qquad
- V\le\frac{s+b+(\Gamma+5\eta)/2-.289\Gamma^2/4}{1-.289\Gamma}.
- \tag{26}
-$$
-For $X_5$, order the steps by their arm upper bounds
-$$
- (a_1,\ldots,a_5)=(.642,.428,.385,.029,0).
-$$
-Apply (25) to the union of the first $k$ spins in this ordering, whose total length is at most $z_k=\min(\Gamma,kg_0)$. The function $zV-z^2/4$ is increasing through $\Gamma$ since $V\ge\Gamma/2$. Expressing the weighted sum by successive differences, we obtain the upper bound
-$$
- \sum_{k=1}^4(a_k-a_{k+1})(z_k V-z_k^2/4). \tag{27}
-$$
-
-#### Project the slides in pairs
-
-Pair steps $0,1$ and steps $2,3$. In a pair use the first slide after the two reflections, so it is parallel to the entrance plane of the intermediate body. Use the second slide before its small tilt, so it is parallel to that body's exit plane. Both are expressed in physical coordinates with the appropriate $M_j$. The error from the second replacement is at most $B\eta$ and is covered by $b$ since $.642+B<.81$. The spin terms still use the tilted directions.
-
-Let $n,m$ be the outward normals of the two planes in that body, with $n\cdot m=-1/3$. Their common edge direction $e$ is on the path. The orthogonal vectors $n+m,n-m$ have squared lengths $4/3,8/3$. They span $e^\perp$, so
-$$
- (w\cdot n)^2+(w\cdot m)^2\ge \tfrac23(1-(w\cdot e)^2)
- \ge\tfrac23(1-V^2)_+ .
-$$
-A slide bounded by $d_*$ in the plane of $n$ contributes at most $d_*\sqrt{1-(w\cdot n)^2}\le d_*(1-(w\cdot n)^2/2)$. Use its slide upper bound, which is at least $A-t\gamma_j$ even on a unilateral step. In each pair the smaller of the two upper bounds is at least $A$ minus $t$ times the sum of those two spins. Summing and retaining nonnegativity, the total projected slide bound improves from $s$ to
-$$
- s-\tfrac13(1-V^2)_+(2A-t\Gamma)_+ . \tag{28}
-$$
-We used the unreduced $s$ in (26), so no bound here relies on itself.
-
-#### Comparison and count
-
-Add $.04537+b$ to (27) and (28) for the upper bound on $w\cdot(L_5 X_5-X_0)$. Use the lower bounds of Section 5.20. For $\Gamma\ge1.099$ use just $.408$ for the first one, by the two inscribed balls. The second bound from the minimum width still applies.
-
-Use intervals $[l,h]$ of length $.001$ from zero to $5g_0=1.180$. Use $l$ for the slide budget and the subtracted square in (26), and $h$ for the other explicit occurrences of $\Gamma$, including the positive part in (28). The computed upper bound on $V$ is at least $h/2$, so the substituted quadratic in (27) is increasing throughout $[0,h]$. The lower bound exceeds the upper bound by more than $.004$ on all 1,180 intervals. This excludes the distinct-body case. The partial-injection count of Section 5.19 now gives $f\ge4N/5$ for this new test.
+The rest of this historical walk estimate is in the linked revision 74. The final face sum does not use this count.
 
 #### New payments
 
@@ -4662,6 +4507,107 @@ $$
  \phi_T\le\frac{12977}{12978}.
 $$
 
+### 5.49. How much of the face is covered
+
+Replace the entire face payment of Section 5.48. Keep its three-plane integral, its four level ranges and their tests, and the accounting up to the face term. The new observation is that an imperfect match can pay **twice**. A face across the gap restricts deletion at the three corners. If its projection falls short of the next larger central triangle, an actual edge of that same face is low over the original face. This allows a second estimate using the body on the other side of the gap. The separation argument below checks the accounting across the whole family.
+
+#### Six alternatives
+
+Start again with positive separation and fix any face $F$ of body $i$. Take $C'=F_{.095}$ and $H=.000009$. Use the first applicable alternative.
+
+1. There is a point on a foreign edge, including its ends, over $C'$ at height in $[0,H]$. Use the new edge computation at depth $.095$ below.
+2. No such edge exists and no downward facing foreign triangle covers $C'$ in projection with all heights in $[0,H]$. Apply (29) to $C'$ and the same 37 layers as in Section 5.48. Equality of the first inset with $C'$ is allowed. Every layer price is unchanged since $H<.001\rho$. The lower bound on the integral scales by $9/8$.
+3. Otherwise choose such a covering triangle $G$. Its slope norm is at most $H/(\sqrt3/2-3(.095))<.000016$ by the width argument of Section 5.22. Take the **smallest** $e$ among $.066,.072,.079,.095$ for which the projection of $G$ contains $F_e$. This gives the last four alternatives.
+
+In the third step, the affine height over any point of $F_{.066}$ is at most
+$$
+ .000009+2(.095-.066)(.000016)<.0000105.
+$$
+Indeed the radial contraction onto $C'$ toward the common centroid moves each point by at most twice the difference in inset depths. Where the projection is present the height is positive, by continuity along the segment from the centroid and separation. For $e=.072$ or $.079$, take a segment to a missing point of $F_{.066}$ or $F_{.072}$ respectively. Its exit from the projection gives the required low edge point over that larger triangle. For $e=.066$ we use only the corner estimate.
+
+If $e=.095$, the original test of Section 5.23 at $.079$ must fail. Indeed the center of the body with face $G$ is within $.192$ of the reflection of the center of $i$ in $F$, by the slide bound $2(.09500001)$ below, the reflection error $.00005$ and the normal error $.000021$ times the inradius. Any competing witness of success at $.079$ is also within $.192$ by Section 5.47. The centers are closer than $.384<2\sqrt6/12$, so the inscribed balls force equality of the bodies. The two faces of that body would have outward normals differing in angle by at most $.000042$, hence are the same. That contradicts the missing projection. We may therefore use the entire old failure argument at its original heights and insets.
+
+#### The corner estimates
+
+In the order of the four level ranges in Section 5.48, the entries are lower bounds in ten-thousandths on the sum for three corners, for spins below and above $.04$. Use the same column at all levels, with either choice at equality. A zero needs no test. The factor $.95$ is still applied to the first range.
+
+| Inset | First | Second | Third | Fourth | Smaller total in trillionths |
+|---|---:|---:|---:|---:|---:|
+| .066 | 2980 / 2830 | 3500 / 3500 | 4000 / 4080 | 4375 / 4375 | 16650739 |
+| .072 | 2680 / 2220 | 3020 / 2860 | 3630 / 3710 | 4040 / 4130 | 14990524 |
+| .079 | 2400 / 1500 | 2700 / 2500 | 3330 / 3450 | 3700 / 3950 | 13719369 |
+| .095 | 0 | 0 | 1200 / 1200 | 2500 / 2500 | 5745239 |
+
+Use Sections 5.47 and 5.48 with the actual inset $e$. The angle bounds $g$ in order are $.182,.206,.236,.318$. The support estimate gives
+$$
+ T\le e+10^{-8}-s\gamma,\qquad
+ s=(.288675-e)(1.732(1-g^2/6)-g/2)>.29
+$$
+after excluding $\gamma\ge g$ by monotonicity as before. The corner distance bound of the old relaxed row applies throughout. Each tuple in **price_motion** gives, in order,
+$$
+ 1000e,\ 1000U,\ 1000l,\ 1000h,\ 1000c,\ 1000y_{\max},
+ \ 10000q_{\rm small},\ 10000q_{\rm large},\ 1000y_* .
+$$
+The program checks all the rational inequalities of Section 5.48, now using $y_{\max}$ in place of the common upper cutoff on $y$. For equal prices the threshold $y_*$ is unused.
+
+For each range **partners** makes a single subdivision. Each tuple faces the same slide and spin exclusions as in Section 5.48. An empty list of remaining tuples discards the box. Otherwise use the smallest remaining $l$, largest remaining $h$ and largest required price. These enlarge the coordinate intervals and strengthen the demand for every possible tuple. The starting bound $U<1.732$ still gives $|v|\le\sqrt3 U<3$. The four counts of boxes passing the exclusions, including those then split, are 23060, 66383, 84387 and 138251. Sum the contributions by the moment formula of Section 5.47.
+
+#### The extra payments
+
+Use **edge_terms** at a point on a foreign edge at depth at least $u/1000$, for $u=66,72,95$. Use only the one point chosen for that face. Its height is at most $.0000105$. Check clearance at the following indices, in increasing order, where index $j$ means scale $j/1000$.
+
+| $u$ | Indices for obstruction | Lower bounds for the cases in order, then all clear, in trillionths |
+|---|---|---|
+| 66 | 25 | 1865691, 1750328 |
+| 72 | 25 | 3071339, 2997135 |
+| 95 | 13,16,19,22,25,27,30,35 | 17928539, 17248214, 16932302, 16979406, 17178633, 17401349, 18151212, 19197875, 17615429 |
+
+At the first obstructed index $j$, include the clear-ball integral through the **previous listed index**, or zero if none. If all are clear, take this integral through the last listed index. Clearance at a given index implies clearance at every smaller one. Indeed the shifted point moves by $D$ times the change of scale with $D=359/1174<1$, so obstruction persists as the scale increases.
+
+For the integral use Section 5.27 at radii $R_j=.694j/1000$ with the summation by parts of Section 5.22. The gross rates in thousandths at the indicated indices are as follows.
+
+* At depth $.066$, use $56,52,48,46,44,38,32,27,22,19$ at $11,14,17,19,20,21,22,23,24,25$.
+* At $.072$, use $69,60$ at $19,25$.
+* At $.095$, use **face_rate**$(j)+48$ at $11$ and $13$ through $35$.
+
+For $w=u/1000$ take lower bounds $m_0=(w-R_j)/\rho$ and $s_0=(2w-R_j)/\rho$ on a side distance and a pair sum, rounded down to thousandths, capping the latter at 3. As before round $(.000012+R_j)/\rho$ upward. For $m<1$ use the enlarged **central_boxes** of Section 5.30. The truncation at $z=4$ respects the sum bound since $2s_0-m_0<4(1.73205080)$. For $m\ge1$ both distances are at least one. Thus we can pass $\max(2,s_0)$ as the sum bound to **pair_boxes**.
+
+Here the lower distance can be $.810$ instead of $.838$. We verify the exclusions explicitly. The vertex in the face at the intersection of two sides is at distance at least $s_0\ge1.910$, since the sum of the corresponding inward distance gradients has norm one. This excludes even the largest vertex allowances, including the change in Section 5.28. The opposite vertex is excluded by altitude. The end band reaches at most $2.10(435/1174)<.779$ in these units. The second family, short-radius correction and additional balls of Sections 5.17 and 5.18 all have reach at most $.51$. Edges leaving the face are excluded by the normal-depth test of Section 5.11. The remaining main-edge calculation still uses the two trims of Section 5.30. The fourth plane is beyond $2.68$ by the same nearest-side coordinates. Other body margins stay positive in the clear ball since $.9428w>R_j$. Its void lies outside the base, within the region of integration, so this is still a lower bound on exactly the same remainder.
+
+For an obstruction at a listed index fix its shifted vertex as in Section 5.22. It is foreign to $i$ since $(1+D)j/1000<w$. Read the corresponding row of **tables** in **edge_terms** from left to right. From $j$ advance in steps of two ending with a shorter step if necessary at 38, then use endpoints 41, 44, 46, 48, 50, 52, 54, 56, always skipping $(41,42]$. Stop with the last entry. Use **arc_boxes** with $p=u/h$ in the interval ending at $h$. The projected foot stays inside the face since its displacement at level $r$ is at most $r\le.056<w$. The other three margins are positive by $.9428w>.056$. The shifted point is therefore outside the base by at least $Dr/3$, using its inscribed ball. The largest margin is beyond the spheres by $3(2.6)(.056)<.816$. The height error is below $.002$ in units of the level. These facts justify the same displacement and chord bounds. The last level is no later than 2800000, before the end of the pure IA range.
+
+Apply Section 5.21 to the entries $1000v$. Use $v$ through 38 and $.95(v-.051)$ thereafter. For $u=95$ at $j\le25$, append just the late row with that same index from Section 5.48. Multiply the entire resulting saved length by $1.212278$. Keep the original coefficient for the clear-ball integral.
+
+For the match at $.095$, use instead **two_points** with the old inset $.085$ and the old height $.000008$. The preceding failure proof applies unchanged. Apply the same multiplier to the primary saved lengths, including their late rows, in both the $.085$ and $.079$ calculations by Section 5.28. Retain all clear-ball terms, the second-point term and the clipped mean with their previous coefficients. The three alternatives give at least 11913975, 11062600 and 15862050 trillionths respectively. This usage of the older failure proof requires no condition on the height of the new covering face beyond those already stated.
+
+#### Disjoint accounting
+
+Index each deletion saving by the true vertex label, the other body being tested and the level. Two low-edge claims with the same index must use the same face of the tested body, since it is the unique face with nonpositive margin at the shifted point. We use one choice per face, with the second point of Section 5.24 separated as in Section 5.27. Likewise for a fixed body, the void integrals on two distinct faces cannot overlap by the signs of the margins. At a single face we use just one integral scheme. Those integrals use a separate remainder. Two corner claims on the same ordered pair coming from different faces are impossible since $2(.192)<2/3$, the separation between the two reflected centers.
+
+For a coincidence of a corner and a low-edge index, let $v$ be the corner of $F$ and let $x$ be the low edge point above a face of the body with face $G$. If $b$ is the obstruction scale then $|x-v|\le(1+D)b$. For every allowed claim we have one of the following pairs of bounds for projected depth $w$ and scale $b$.
+$$
+ (w\ge.066,\ b\le.025),\qquad
+ (w\ge.072,\ b\le.025),\qquad
+ (w\ge.079,\ b\le.037).
+$$
+The first includes the old second point at $b\le.022$. In particular
+$$
+ .9428w-.000012-.00005>1.306b,\qquad
+ .09500001+1.306b+.00005<2w .
+$$
+If the face at $x$ differs from $G$, use the first inequality for the distance from the plane of $G$ as in Section 5.47. Otherwise the sum of the two indicated signed side distances at $v$ is bounded by
+$$
+ T+(1-\cos\gamma)/\sqrt3
+ \le .09500001-.29\gamma+.289\gamma^2\le.09500001 .
+$$
+At the projection of the reflected $x$ it is at least $2w$. Its unit gradient and the reflection error give a contradiction by the second inequality.
+
+Thus for the four covering cases add respectively zero, the depth $.066$ payment, the depth $.072$ payment or the old failure payment with the increased saved lengths to the corresponding corner total. Each of the six alternatives gives more than $16650000/10^{12}$ per face. The per-body term is now $66600000/10^{12}$ in place of $54877440/10^{12}$. There is no multiplier on the combined result. The rest of the transfer, separation limit and passage to upper density are unchanged. The reciprocal deficit is less than $12806.117$, giving
+$$
+ \phi_T\le\frac{12806}{12807}
+$$
+for arbitrary rotations and translations.
+
 ## 6. Reproduction and rounding
 
 **Replay of the subdivision.** For Section 5.46, the two parts of **read_splits** contain 850,573 and 840,474 entries. For the calls to **region** after **late_test**, **CAP_STEPS** contains 381,706 entries. There are 234,747 immediate bisections. The verifier still runs the geometric exclusions first, inserts both closed children at each split and checks every remaining terminal inequality. The verifier rejects missing or unused instructions. The integer arctangent calculation uses the quotient and remainder of the same division. In **tensor_deriv**, for $i\le j$ the larger squared endpoint is $i^2$ if $-i\ge j$ and $j^2$ otherwise. The smaller squared distance to zero is $i^2$ if $i>0$, $j^2$ if $j<0$ and zero otherwise. The same comparisons apply to the ordered interval $[p,q]$.
@@ -4670,7 +4616,7 @@ The arrays **FOUR**, **LATE** and **tests** are JSON data compressed with LZMA i
 
 A separate stream of 2,174,516 bits stored as bytes in **read_bisections** schedules subdivisions in **affected_edges**, **paired_edge_boxes**, **band_test** and **gap_test**, in execution order. A one requests immediate bisection. Both closed children go back on the stack. A zero requires the ordinary local proof to succeed. There are 1,094,969 requested bisections. The geometric exclusions, midpoint rules, tests and integer rounding are unchanged. In **affected_edges** the lower rounding of $q$ can only be applied when $q<H$, and it preserves that inequality. Hence the subdivision choice is the same before and after rounding. Stream exhaustion before the end, unused data at the end or a failed leaf test prevent acceptance.
 
-The last three calls to **partners** use a separate **corner_splits** stream of 121,961 bits, of which 64,979 request immediate subdivision. Both children are checked as before. After the geometric exclusions a zero requires the price test to pass on the whole box. The stream must be exhausted exactly. The first two calls still try the inequality before deciding to split. The cached evaluations in **joint_region** also apply to earlier rows. For the last angle of **evaluate**, **angle_only** computes the first component of **parts** using identical integer operations.
+In **partners** the last two calls use **corner_splits**, a stream of 222,638 bits. There are 113,767 requests for immediate subdivision, with both closed children checked. The geometric exclusions come first. A zero requires the entire remaining box to satisfy the test, and the stream must be exhausted exactly. The first two calls decide directly by the inequality. The cached evaluations in **joint_region** also apply to earlier rows. For the final angle in **evaluate**, **angle_only** computes the first component of **parts** with identical integer operations.
 
 **Corner calculation.** For fixed $M\ge0$, $\sqrt{(X-Y)^2+M}-X-Y$ is nonincreasing in each coordinate separately by the triangle inequality. Thus the maximum of this term uses the two lower endpoints. Subtracting the integer $X+Y$ commutes with flooring, and the remaining rounding is monotone. The other candidate for the maximum still uses both upper endpoints. In the interval products we select endpoints by the sign of the multiplier.
 
