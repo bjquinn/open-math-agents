@@ -1176,7 +1176,11 @@ def affected_edges(price,h,mt,pay,credit,extra=0,small=0,broad=0,whole=False):
             need2=z2//8+max(0,w-b)**2
             Z=max(Z,w-b+108595*isqrt(need2)//43500)
             Z=max(Z,isqrt((108595**2-43500**2)*(z2//8+(108595**2-43500**2)*w*w//(4*108595**2)))//43500)
-        q=(816*Z//1000 if extra else 81649658*Z//100000000)-divup(X+Y,2)
+            # At the first contributing position from either end, either
+            # the smaller ratio applies or the coordinate is at least 2.28.
+            mid=min(228*C//100,587*190*isqrt(need2)//43500)
+            Z=max(Z,w-b+mid)
+        q=81649658*Z//100000000-divup(X+Y,2)
         v=radial(X,Y,h,True)
         need=pay*v+divup(credit*W*L,2*C)
         if broad==-1:
@@ -1223,7 +1227,7 @@ def ends(price,h,pay,credit,extra,mt,weight,end):
     # Distances below are in units of rho. Only visit bodies with
     # positive length in the extra band near one endpoint.
     require(mt==122*C//100 and weight==210 and end==159)
-    require(pay==3030 and credit==1910 and extra==50)
+    require(pay==3030 and credit==1911 and extra==50)
     n,d=435,1174
     require(2*n<d and (d-n)*mt>76*d*C//100)
     u,v=n*n,d*d
@@ -1254,7 +1258,7 @@ def ends(price,h,pay,credit,extra,mt,weight,end):
         midEnd=min(U+b,divup(hiT**2*U+hiT*(1+isqrt(max(0,loT**2*U*U-(hiT**2-loT**2)*z2))),hiT**2-loT**2))
         w0=max(0,min(midEnd,MAIN_START_54)-210*C//100)+max(0,high-MAIN_START_54)
         w1=min(right,end*C//100)-left
-        q=816*Z//1000-divup(X+Y,2)
+        q=81649658*Z//100000000-divup(X+Y,2)
         vol=radial(X,Y,h,True)
         need=pay*vol+divup(credit*W*(1000*w0+weight*w1),2000*C)
         if Z<=144*C//100:
@@ -1315,7 +1319,7 @@ def expanded_edges(H,mt,credit,weight,price):
             if r0>=(C//4)**2:
                 b=isqrt(C*C-r0)+1 if r0<C*C else 0
                 slack=(occupied(price,-x0,y0,z0)-3030*volume_cost(-x1,y1,z1,80*C//100)
-                       -divup(1910*W*b,C))
+                       -divup(1911*W*b,C))
                 if 20*C*slack>=63*W*w and 2000*C*surface(-x,y,z,H)>=120*W*w:
                     paid+=1
                     continue
@@ -1436,7 +1440,7 @@ def second_layer(price):
         q=81649658*z//C-divup(X+Y,2)
         Q1=divup(81649659*Z,C)-(x+y)//2
         V=volume_cost(-X,Y,Q1,80*C//100)
-        req=3030*V+divup(1910*W*w,8*C)
+        req=3030*V+divup(1911*W*w,8*C)
         if z*z+r2<=(143*C//100)**2:req+=50*W
         if z*z+r2<=(75*C//100)**2:req+=105*W
         req+=divup(W*w2,2*cap)
@@ -1489,7 +1493,7 @@ def central_boxes(price2,mn,ax,sm,ppm,enlarged=False):
                         tail=min(SS,Z+b,divup(tt*tt*Z+old,tt*tt-dd*dd))
                         bound+=max(0,tail-front)
                     w=min(2*b,bound)
-        net=F-3030*V-divup(1910*W*w,2*C)
+        net=F-3030*V-divup(1911*W*w,2*C)
         if net*100>=ppm*W:continue
         require(count<100000)
         stack.extend(halve(lo,hi))
@@ -1614,8 +1618,8 @@ def central_gain(price,more,price2,rho,L,K,eps,t,scale):
     cases=[prism,corner,tail+caps[19],caps[26]]
     print("Prism, corner, mixed and large ball, lower trillionths",
           *[int(x*10**12) for x in cases])
-    require(min(cases)>Q(1426300,10**12))
-    return Q(4,5)*Q(1426300,10**12)
+    require(min(cases)>Q(1425500,10**12))
+    return Q(4,5)*Q(1425500,10**12)
 
 
 def projected_fan():
@@ -1715,7 +1719,7 @@ def tracked_boxes(price,more,left,h,blocked,gain):
 
 def tracked_gain(price,more,price2,rho,L,K,eps,t,scale):
     # Retain the geometry and rounding tests for the earlier two radii.
-    require(central_gain(price,more,price2,rho,L,K,eps,t,scale)==Q(1141040,10**12))
+    require(central_gain(price,more,price2,rho,L,K,eps,t,scale)==Q(1140400,10**12))
     inset=Q('.075')
     height=Q('.000001')
     top=height+Q('.000020')
@@ -1772,8 +1776,8 @@ def tracked_gain(price,more,price2,rho,L,K,eps,t,scale):
     print("Tracked corner boxes",count)
     print("Prism, first obstruction and all clear, lower trillionths",
           *[int(x*10**12) for x in cases])
-    require(min(cases)>Q(3204000,10**12))
-    return Q(4,5)*Q(3204000,10**12)
+    require(min(cases)>Q(3203800,10**12))
+    return Q(4,5)*Q(3203800,10**12)
 
 
 def pair_boxes(price2,mn,ax,sm,ppm):
@@ -2446,7 +2450,7 @@ def layered_gain(price,more,price2,rho,L,K,eps,t,scale):
 
 
 def reserved_gain(price,more,price2,rho,L,K,eps,t,scale):
-    require(tracked_gain(price,more,price2,rho,L,K,eps,t,scale)==Q(2563200,10**12))
+    require(tracked_gain(price,more,price2,rho,L,K,eps,t,scale)==Q(2563040,10**12))
     # Preserve the two alternatives for IA using .05 of a large remainder.
     require(Q('.001')>=max(Q('1.001'),Q('1.0008'))-1)
     require(20*Q('.05')==1 and Q('1.001')*20>1)
@@ -2710,7 +2714,7 @@ def paired_edge_boxes(price,amax,boost,ep):
         q=81649658*z//C-divup(X+Y,2)
         Q1=divup(81649659*Z,C)-(x+y)//2
         V=volume_cost(-X,Y,Q1,80*C//100)
-        req=3030*V+divup(1910*W*w,8*C*10000)+divup(W*w2,2*cap)
+        req=3030*V+divup(1911*W*w,8*C*10000)+divup(W*w2,2*cap)
         if z*z+r2<=(143*C//100)**2:req+=50*W
         if occupied(price,-x,y,q)>=req:continue
         if max(X-x,Y-y,Z-z)<3 or count>1250000:
@@ -2788,7 +2792,7 @@ def band_test(price,ep,amax,rows):
         q=81649658*z//C-divup(X+Y,2)
         Q1=divup(81649659*Z,C)-(x+y)//2
         V=volume_cost(-X,Y,Q1,80*C//100)
-        req=3030*V+divup(1910*W*w,8*C*10000)+divup(W*w2,2*cap)
+        req=3030*V+divup(1911*W*w,8*C*10000)+divup(W*w2,2*cap)
         if z*z+r2<=(143*C//100)**2:req+=50*W
         if occupied(price,-x,y,q)>=req:continue
         if max(X-x,Y-y,Z-z)<3 or count>1250000:
@@ -2872,7 +2876,7 @@ def gap_test(price,ep,rows):
         q=81649658*z//C-divup(X+Y,2)
         Q1=divup(81649659*Z,C)-(x+y)//2
         V=volume_cost(-X,Y,Q1,80*C//100)
-        req=3030*V+divup(1910*W*w,8*C*10000)+divup(W*w2,2*cap)
+        req=3030*V+divup(1911*W*w,8*C*10000)+divup(W*w2,2*cap)
         if z*z+r2<=(143*C//100)**2:req+=50*W
         if occupied(price,-x,y,q)>=req:continue
         if max(X-x,Y-y,Z-z)<3 or count>950000:
@@ -3207,9 +3211,9 @@ def packing():
     require(Q(".81649658")**2<Q(2,3))
     affected_edges(price,h,mt,pay,10008,small=small,broad=broad)
     # Test II at a void point. Use the same sign convention as test I.
-    price2=[(r*C//100,k) for r,k in [(122,410),(160,2000),(188,1280),
-            (215,3210),(236,1320),(251,3330),(268,1480)]]
-    pay2,credit2,extra=3030,1910,50
+    price2=[(r*C//100,k) for r,k in [(122,412),(160,1990),(188,1277),
+            (215,3211),(236,1330),(251,3320),(268,1490)]]
+    pay2,credit2,extra=3030,1911,50
     h2,mt2=80*C//100,210*C//100
     require(price2==sorted(price2) and all(k>0 and r>3*h2//2 for r,k in price2))
     require(sum(k for r,k in price2)==10000+pay2)
@@ -3383,7 +3387,7 @@ def packing():
                 bill+=27*tiny*(span+Q(1,last))
         return common*bill
     cuts=sorted({z*r for z in (a_out,b_out,c_in) for r in [0,Q(k0,last),Q(v,last),1]})
-    require(extra==50 and G==Q('.191') and lam2==Q('.303'))
+    require(extra==50 and G==Q('.1911') and lam2==Q('.303'))
     for close,fund in [(False,50),(True,155)]:
         peak=max(cap_sum(x,close) for x in cuts if (x<=b_out if close else x>=b_out))
         budget=2*rho*fund/(10000*G*(1+lam2))
@@ -3452,7 +3456,7 @@ def packing():
     print("Extra cost and allowance, outward millionths",
           int(cost*10**6)+1,int(allowed*10**6))
     require(outer==Q("1.8")*rho and Q("1.7")*outer>T*rho)
-    require(Q(".8")*outer>max(d,dsmall,rho) and G==Q(".191") and lam2==Q(".303"))
+    require(Q(".8")*outer>max(d,dsmall,rho) and G==Q(".1911") and lam2==Q(".303"))
     cost_per_half=lam2*eps/(t*h2)**3*2*outer
     require(cost_per_half*(1+lam2)<Q(".00063")*L)
     error=cost_per_half/Q(".153")
@@ -3573,7 +3577,7 @@ def packing():
     print("Packing deficit in units of 1e-12, rounded down:",
           int(10**12*beta/(1+beta)))
     print("Reciprocal deficit, upper thousandths",int(1000*(1+beta)/beta)+1)
-    ceiling=Q(14931,14932)
+    ceiling=Q(14923,14924)
     require(1/(1+beta)<=ceiling)
     print(json.dumps({"interval":["4000/4671",str(ceiling)]}))
 

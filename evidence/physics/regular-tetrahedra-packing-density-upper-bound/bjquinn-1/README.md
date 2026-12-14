@@ -3,12 +3,12 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{14931}{14932}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{14923}{14924}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/14932$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/14924$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** The proposed minimum empty fraction increases from $1/14940$ to $1/14932$ for arbitrary orientations and translations. Section 5.30 uses the three normals at a corner to limit wide faces. It now adds three sets of points near the corner. Each point can belong to the interior of only one neighboring body. The geometry and its connection to the arithmetic still require independent review.
+**Update.** The proposal increases the minimum empty fraction from $1/14932$ to $1/14924$ under arbitrary rotations and translations. Section 5.31 changes the seven weights that limit how often the same empty space can be counted. It gives the final parameters and the recomputed face estimates. Numerical evaluations involving the old test II in Sections 5.1–5.30 describe the previous stages. Use Section 5.31 for the current calculation. The geometry and its connection to the arithmetic still require independent review.
 
 **Earlier update.** The proposed minimum empty fraction increases from $1/15214$ to $1/14988$ for arbitrary orientations. See Section 5.29 for all new parameters and their effect on earlier estimates. The proof keeps more of each edge by bounding pairs of short chords together, tests nearby faces at five widths and adjusts the charges for overlapping measurements. The geometric argument and its connection to the arithmetic still need independent review.
 
@@ -3056,6 +3056,63 @@ $$
 There are twelve ends of edges per tetrahedron and four vertices, each charged for twice the test radius times the price. The increased price applies at every changed level even where trimming stops at $m_2$. Use the first moment formula in Section 5.29 with the split at $\lfloor D_*m_2/1.85\rfloor=3698871$. Over 448467 levels, in trillionths, the gross improvement is at least $4072997$ and the cost is at most $1494148$. After the multiplier $g_+$ the improvement is at least $2869936/10^{12}$, using the unrounded sums. The comparison and limit of Sections 5.28 and 5.8 give
 $$
  \phi_T\le\frac{14931}{14932}.
+$$
+
+### 5.31. A tighter bound for repeated measurements of one void point
+
+This section gives the final parameters of test II and supersedes the numerical evaluations involving that test in Sections 5.1–5.30. The two shifted-vertex tests, the radii, the trims, the whole-edge and short-edge weights, the vertex thresholds and the edge-ball bound are unchanged. The verifier runs the new comparison throughout. The effect therefore includes measurements at every level.
+
+#### Replacing the seven weights
+
+At a void point use the same radii in units of $\rho$. Replace the sphere sum in Section 5.1 and its edge coefficient by
+$$
+ F^{\rm II}=.0412F_{1.22}+.1990F_{1.60}+.1277F_{1.88}+.3211F_{2.15}
+             +.1330F_{2.36}+.3320F_{2.51}+.1490F_{2.68},
+ \qquad G=.1911 .
+$$
+These are positive weights summing to $1.303$. The volume coefficient remains $\lambda_2=.303$, with $h_2=.80$. Thus the summation giving (9) applies with $L=2\rho/.1911$. The former coefficient $.191$ is replaced by $.1911$ on the length term in every use of test II, including every remainder. This does not change the unrelated side-distance entry $.191$ of the table in the face argument.
+
+#### A bound for the first contributing coordinate
+
+In **affected_edges** for test II, use the notation of Section 5.3, with distances in units of $\rho$. Consider the positive main length $w$ when no end band contributes. From either endpoint, let $s$ be the infimum of the coordinates that contribute, $Z$ the axial coordinate of the projection of the void point, $z$ the perpendicular distance, and $b=\sqrt{1-z^2}$. All contributing coordinates are in $[s,Z+b]$. Consequently
+$$
+ Z-s\ge w-b,\qquad
+ u=\sqrt{z^2+\max(0,w-b)^2}\ \le\sqrt{z^2+(Z-s)^2}.
+$$
+For $s<2.28$ take a sequence of contributing points tending to $s$ from within the part below $2.28$. The middle bound of Section 5.30 implies $u\le(43500/(587\cdot190))s$. For $s\ge2.28$ the coordinate itself suffices. In both cases
+$$
+ Z\ \ge\ w-b+\min(2.28,\ (587\cdot190/43500)u).
+$$
+This remains true for a disconnected set of contributing coordinates. Use the maximum with the existing bounds, separately from either endpoint. The integer comparison uses a lower bound for $z^2$, an upper bound for $b$, and the lower endpoint of $w$. Integer square roots and division are rounded down. In **affected_edges** and **ends**, use $.81649658$ as a lower bound for $\sqrt{2/3}$ on the nonnegative axial projection, since $3(.81649658)^2<2$. For the main interval $Z\ge2.10-b+w>0$, and in **ends** use the positive lower bound in Section 5.3.
+
+#### Retaining the other payments
+
+The nonedge, end-band, second-family, paired-chord, extra-band and gap checks all use the new weights. The enlarged-ball comparison subtracts $.303V+.1911 b_0$ in its remainder test. The code also recomputes the face remainders, the cone bounds and the allowances for active vertices. For the three tiers in Section 5.28 the following pairs bound cost from above and allowance from below, in billionths,
+$$
+ (8097278,9160404),\quad(7392441,7472961),\quad(1605087,2410632).
+$$
+
+Every earlier numerical lower bound for a face payment that depends on test II is replaced by the checks below when used in the final comparison. All the rates and subdivisions in those checks are fixed. In order, the minima in the four intermediate comparisons, rounded down in trillionths, are
+$$
+ 1425607,\qquad 3203874,\qquad 4607386,\qquad 5869362 .
+$$
+In Sections 5.19 and 5.20 use $1425500$ and $3203800$ as lower bounds before multiplying by $4/5$, giving $1140400$ and $2563040$ in the same units. The checks for Sections 5.21 and 5.22 still give more than $4607000$ and $5865000$ before multiplication. These successive estimates replace one another.
+
+For the final paired comparison of Section 5.30 the last five entries are at least
+$$
+ 11771077,\quad12055114,\quad12302235,\quad12517120,\quad11702888 .
+$$
+The minimum over all paired rows is at least $10198286$ at index 16. The deeper and mean alternatives give at least $10367039$ and $15862050$. All three exceed $10190000$, so the final term remains $S_F=8152000/10^{12}$. It is the only face term added at the end.
+
+#### Density
+
+Keep $K,E,E'$ of Sections 5.8 and 5.28 with $\kappa=1.104$. The constant $K$ is independent of $G$. The program checks
+$$
+ (1+\lambda_2)K<.00063L,\qquad E<.00315L,\qquad E'<.000418L.
+$$
+For a comparison with the former calculation, put $c=1910/1911$. Then $L$ and $J=L/(2p(1+\lambda_2))$ both change by the factor $c$. Thus the term $JS_2$ in the surviving-length sum changes by that factor too. The other terms of that sum and $S_F$ remain fixed. Apply the same final inequality and limit of Sections 5.28 and 5.8 using the new totals. The reciprocal of the guaranteed empty fraction is below $14923.765$, giving
+$$
+ \phi_T\le\frac{14923}{14924}.
 $$
 
 ## 6. Reproduction and rounding
