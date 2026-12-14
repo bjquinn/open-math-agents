@@ -3,12 +3,14 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{14898}{14899}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{14781}{14782}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/14899$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/14782$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Section 5.32 increases the proposed minimum empty fraction from $1/14924$ to $1/14899$ for arbitrary rotations and translations. Four pieces in one of the difficult local configurations would require more than a full circle. Eliminating that configuration strengthens both the four- and five-piece estimates. The final parameters, new subdivision rules and changes to earlier calculations are in Section 5.32. Earlier numerical results are retained to explain the intermediate bounds.
+**Update.** Section 5.33 increases the proposed minimum empty fraction from $1/14899$ to $1/14782$ with all orientations and translations allowed. It uses the curvature of the measuring sphere to reduce an overlap allowance and gives the final rank tests, four-neighbor comparisons and density estimate. Earlier numerical tables describe intermediate results.
+
+**Previous update.** Section 5.32 increases the proposed minimum empty fraction from $1/14924$ to $1/14899$ for arbitrary rotations and translations. Four pieces in one of the difficult local configurations would require more than a full circle. Eliminating that configuration strengthens both the four- and five-piece estimates. The final parameters, new subdivision rules and changes to earlier calculations are in Section 5.32. Earlier numerical results are retained to explain the intermediate bounds.
 
 **Previous update.** The proposal increases the minimum empty fraction from $1/14932$ to $1/14924$ under arbitrary rotations and translations. Section 5.31 changes the seven weights that limit how often the same empty space can be counted. It gives the final parameters and the recomputed face estimates. Numerical evaluations involving the old test II in Sections 5.1–5.30 describe the previous stages. Use Section 5.31 for the current calculation. The geometry and its connection to the arithmetic still require independent review.
 
@@ -3237,6 +3239,101 @@ $$ \gamma=.001738/.001559,\qquad \kappa=1.104,\qquad g_+=1.114790. $$
 The verifier checks $1<g_+\le\gamma$ and $(g_++\kappa)^2\le4\gamma\kappa$. The first-family vertex costs are at most $8111212,7405162,1607849$ in billionths, respectively. The allowances from Section 5.31 are at least $9160404,7472961,2410632$ in the same units. For the second family $1.114790(403962)<482126$ suffices. The additional integrated cost still uses $\kappa=1.104$.
 
 The lifted survival amount before face terms is at least $755579515$ in trillionths. The face term is $8152000$ in these units. Using the same denominator as in Section 5.31 gives a reciprocal deficit below $14898.405$, hence at least $1/14899$ empty in the large-volume limit. The boundary passage is unchanged. This applies to arbitrary rotations and translations throughout.
+
+### 5.33. A smaller overlap on each exterior sphere
+
+The final estimate in this section uses $\varepsilon_+=.001752$ in (3). Retain the four- and five-piece results in Section 5.32. The changes are to the exterior correction in Section 4.3, the rank and cap tables, the four-neighbor test of Section 4.5, one entry range in Section 4.6 and the final multiplier in Section 5.28. All numerical bounds below on empty volume are lower bounds unless stated otherwise.
+
+#### The curved strip
+
+Use the notation of Section 4.3, in units of the subball radius. Keep the preliminary estimate on the overlap with the artificially extended cap. In orthonormal coordinates $n,e$ and their common perpendicular write
+$$
+ n\cdot X=q+H,\qquad y=e\cdot X,\qquad z=X_\perp,\qquad
+ b_*=\sqrt{1-q^2}.
+$$
+On the exterior sphere of radius $u>1$ the possible overlap satisfies
+$$
+ 0<H\le D(y-b_*),\qquad 0<L\le b_*,\qquad q\le Q\le DL .
+$$
+These properties use the same $D$ and $L$ as in **spill_cost** in Section 4.3. Here $D>0$ because the upper entry bound $h$ is positive. The total overlap is bounded by this one strip since all included pieces other than the artificially extended cap are mutually disjoint up to null sets.
+
+Put $W_0=u^2-1$. We need only consider $|z|\le\sqrt{W_0}$ since $(q+H)^2+y^2\ge q^2+b_*^2=1$. At fixed $z$ write $w=W_0-z^2$ and $f=\sqrt{b_*^2+w}$. Move on this latitude by increasing angle $\alpha$ from the point with coordinates $(n\cdot X,y)=(q,f)$, towards larger $n\cdot X$. Use only the arc with $y>0$. There $H$ increases and $y$ decreases. Thus the portion with $0\le H\le D(y-b_*)$ is an initial interval. Throughout it
+$$
+ f^2-y^2=H(2q+H),\qquad
+ 2q+H\le D(y+b_*)\le D(y+f).
+$$
+In particular $f-y\le DH$. Hence
+$$
+ \frac{d}{d\alpha}\big(H-D(y-b_*)\big)
+ =y+D(q+H)\ge f+Dq\ge f.
+$$
+The expression being differentiated begins at $-D(f-b_*)$ and is nonpositive on the whole interval. Its angular length is therefore at most
+$$
+ \frac{D(f-b_*)}{f}=\frac{Dw}{f(f+b_*)}.
+$$
+
+For a rational lower bound on that denominator take
+$$
+ c=1+\frac{L}{L+u},\qquad A_0=2L^2 .
+$$
+Since $L\le b_*\le f\le u$, we have
+$$
+ f(f+b_*)=2b_*^2+w+\frac{b_*w}{f+b_*}\ \ge\ A_0+cw .
+$$
+On $0\le w\le W_0$ use the chord
+$$
+ \frac{1}{A_0+cw}
+ \le\frac{1}{A_0}\left(1-\frac{cw}{A_0+cW_0}\right).
+$$
+After clearing positive denominators the difference is $c^2w(W_0-w)\ge0$. The normalized spherical area element is $d\alpha\,dz/(4\pi u)$, as the parallel radius cancels the factor from the slant of the sphere. For integration from $-\sqrt{W_0}$ to $\sqrt{W_0}$ the two polynomial integrals are
+$$
+ \int w\,dz=\frac43 W_0^{3/2},\qquad
+ \int w^2\,dz=\frac{16}{15}W_0^{5/2}.
+$$
+Thus the **total** possible overlapped fraction is at most
+$$
+ E_{\rm curved}=\frac{D W_0^{3/2}}{6\pi u L^2}
+ \left(1-\frac{4cW_0}{5(2L^2+cW_0)}\right).
+$$
+This replaces $E$ in Section 4.3. In this derivation $L$ was the actual rational lower bound chosen by the verifier from the beginning. The program evaluates the positive correction factor with that same $L$ using rational arithmetic. It retains the previous upward rounding for $D$ and $\sqrt{W_0}$ and the lower bound on $\pi$. No monotonicity of the correction factor as a function of the rounding is needed.
+
+#### Revised comparisons for the edge measurement
+
+Use five passes with thresholds $.001590,.001710,.001735,.001738,.001752$. The rule for **plus_sides** stays the same, always using the preceding threshold at the two side balls. Keep $k=1.174$, $t=.870$, $d=.359$. The final pass suffices for all comparisons that do not use the side balls.
+
+In Section 4.2 the four radii are now
+$$
+ .125(1.007),\quad .173(1.007),\quad .244(1.010),\quad .426 .
+$$
+The third rank bound including the two side credits is at least $.001752515$. Use these separate factors wherever Section 4.3 invokes Section 4.2. The cap table uses $z=1.016$ up to and including the row ending at 75 and $z=1.010$ thereafter. The two ranges overlap at the transition. In the row from 225 to 244 use radius $485z/1000$ instead of $486z/1000$. Every rank factor used for the first three neighbors is at most $z$, so the existing divisions by the tabulated radius still round in the safe direction. In particular the last entry bound for the changed row is at most $244/485<.507$. For the last three rows the lower bound on cap distance is at least the third rank radius. Keep the affine estimate in Section 5.32. All convex exclusions, exterior radii and coverage checks are repeated. The 55 comparisons use 77,383 rectangles and each exceeds $.001752$ after side credits. The central numbers printed by the code precede those credits.
+
+In Section 4.5 use $.089,.136,.215,.330$ for the four entry bounds. The corresponding missing-entry estimates are at least
+$$
+ .001786376,\qquad .001757472,\qquad .001752834,\qquad .001757016 .
+$$
+Here the fourth estimate uses $H=.702$, $m=2$, $D=.023$ in (A4). For the four early wedges apply (A4) directly with this value of $D$ to the last volume credit in each test. In particular, for a volume radius $l\le.815$ and lower bound $s$ on entry of the last wedge, use the maximum with zero over $m=1,2,3,4$ of
+$$
+ m t_0\left(.023t_0^2-\tfrac34(t_0-s)_+^2\right),
+ \qquad t_0=\lfloor 10^8\min(l/m,1.042s)\rfloor/10^8.
+$$
+The zero choice needs no invocation of (A4). For each positive choice use (A4) at $H=mt_0$ and monotonicity of the unnormalized empty volume out to $l$. There is a single such credit per volume atom. Omit the previous adjustment based on $.0226$ in Section 5.32. The new **LATE** tree starts at $[0,330],[0,215],[0,136]$ in thousandths and uses 89 for the first entry after ordering the first pair. All other rules for the traversal and the reference inequalities are unchanged. The 86 terminal comparisons over 967,504 rectangles give at least $.001752078$.
+
+In Section 4.6 allow $.247$ for entry three, retaining $.126,.175$ for entries one and two. Use $.331$ as before in the later fourth-entry comparison, since $.330$ is already forced there. Keep the remaining comparisons of Section 5.32, including its fifth-slot adjustment. Over 9,151 rectangles the lower bound is still at least $.001795805$. This finishes (3) with the increased threshold.
+
+#### Final ratio
+
+In Section 5.28 use
+$$
+ \varepsilon=.001559,\qquad \gamma=.001752/.001559,\qquad
+ \kappa=1.104,\qquad g_+=1.123709.
+$$
+The same checks give $1<g_+\le\gamma$ and $(g_++\kappa)^2\le4\kappa\gamma$. In billionths the three first-family vertex costs are at most $8176107,7464407,1620713$. The corresponding allowances are at least $9160404,7472961,2410632$. For the second family $1.123709(403962)<482126$ suffices. The integrated charge is unchanged since $\kappa$ is unchanged.
+
+In trillionths the lifted survival sum before face terms is at least $761624613$ and the face term is $8152000$. All other terms in the final ratio are as in Section 5.32. The reciprocal deficit is less than $14781.414$, giving
+$$
+ \phi_T\le \frac{14781}{14782}.
+$$
+The finite-family count and limiting argument are unchanged, with all rotations and translations allowed.
 
 ## 6. Reproduction and rounding
 
