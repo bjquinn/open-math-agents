@@ -131,6 +131,22 @@ def parts(n,m):
   return a,a-n*root//m
 
 
+def at_root(n,k,d):
+  if k<=0:return PI if n<0 else 0
+  if not n:return PI2
+  u=-n if n<0 else n
+  a=atan_scaled(d//u) if k<=n*n else PI2-atan_scaled(u*S2//d)
+  return PI-a if n<0 else a
+
+@lru_cache(maxsize=96)
+def pair_angles(x,y,r):
+  # Both arcs have the same squared discriminant.
+  a=-x-3*y
+  b=-y-3*x
+  k=8*(r*r-x*x)-a*a
+  d=isqrt(k*S2) if k>0 else 0
+  return at_root(a,k,d),at_root(b,k,d),d
+
 def evaluate(x,y,r,solid):
   # Return 2*pi*S times either sphere fraction or unnormalized solid.
   if x<=-r or y<=-r:
@@ -142,12 +158,13 @@ def evaluate(x,y,r,solid):
     return PI*(2*r**3+3*u*r*r-u**3)//(2*C**3)
   H=r*r-x*x
   K=r*r-y*y
-  a,b=parts(-x-3*y,8*H)
-  c,d=parts(-y-3*x,8*K)
+  a,c,z=pair_angles(x,y,r)
   g=angle_only(-r*r-3*x*y,9*H*K)
   surf=PI-g+(x*a+y*c)//r
   if not solid:
     return surf
+  b=a-(-x-3*y)*z//(8*H)
+  d=c-(-y-3*x)*z//(8*K)
   return (2*r**3*surf+x*H*b+y*K*d)//(2*C**3)
 
 
@@ -164,10 +181,12 @@ def derivative(x0,x1,y0,y1,r,solid):
   H1=r*r-(0 if x0<=0<=x1 else left)
   lo=-x1-3*y1
   hi=-x0-3*y0
-  a,b=parts(hi,8*(H0 if hi>=0 else H1))
-  c,d=parts(lo,8*(H0 if lo<0 else H1))
   if solid:
+    a,b=parts(hi,8*(H0 if hi>=0 else H1))
+    c,d=parts(lo,8*(H0 if lo<0 else H1))
     return ((b-100)*3*H0//(2*C*C) if b>100 else 0),(d+100)*3*H1//(2*C*C)+1
+  a=angle_only(hi,8*(H0 if hi>=0 else H1))
+  c=angle_only(lo,8*(H0 if lo<0 else H1))
   return ((a-100)*C//r if H0 and a>100 else 0),(c+100)*C//r+1
 
 
@@ -266,7 +285,7 @@ def bonus_value(z,r,rate=23000):
   return best
 
 
-late_eval=lru_cache(maxsize=256)(evaluate)
+late_eval=evaluate
 late_deriv=lru_cache(maxsize=768)(derivative)
 
 
@@ -324,9 +343,7 @@ def firstmoment(x,y,r):
   if x>=r:
     return 0,(r*r-y*y)*PI//(2*r*r)
   K=r*r-y*y
-  a=parts(-x-3*y,8*H)[0]
-  b=parts(-y-3*x,8*K)[0]
-  z=isqrt(max(0,8*H-(x+3*y)**2)*S2)
+  a,b,z=pair_angles(x,y,r)
   return (8*H*a+(x+3*y)*z)//(16*r*r),(8*K*b+(y+3*x)*z)//(16*r*r)
 
 
@@ -417,17 +434,16 @@ def tensor_rotate(x,y,z):
 @lru_cache(maxsize=256)
 def tensor_value(x,y,r):
   if x<=-r or y<=-r or min(x,y)>=r:return 0,0,0
-  def arc(x,y):
-    if abs(x)>=r:return 0,0,0
-    H=r*r-x*x
-    A=parts(-x-3*y,8*H)[0]
-    d=isqrt(max(0,8*H-(x+3*y)**2)*S2)
-    return ((-4*x*H*A)//(12*r**3),
-      2*x*(8*H*A-(x+3*y)*d)//(96*r**3),
-      (2*r*r-4*x*x)*d//(96*r**3))
-  a=arc(x,y)
-  b=tensor_rotate(*arc(y,x))
-  return tuple(v+w for v,w in zip(a,b))
+  a,b,d=pair_angles(x,y,r)
+  rr=r*r
+  den=96*r*rr
+  def arc(x,y,A):
+    if x>=r:return 0,0,0
+    m=(rr-x*x)*A
+    return -32*x*m//den,2*x*(8*m-(x+3*y)*d)//den,(2*rr-4*x*x)*d//den
+  u,v,w=arc(x,y,a)
+  f,g,h=tensor_rotate(*arc(y,x,b))
+  return u+f,v+g,w+h
 
 def rotated_bounds(ab,cd,ef):
   a,b=ab;c,d=cd;e,f=ef
@@ -439,7 +455,8 @@ def rotated_bounds(ab,cd,ef):
 def tensor_deriv(i,j,k,l,r):
   if j<=-r or i>=r or l<=-r:return ((0,0),)*3
   a,b=late_deriv(i,j,k,l,r,False)
-  i=max(i,-r);j=min(j,r)
+  if i< -r:i=-r
+  if j>r:j=r
   require(i<=j and k<=l)
   rr=r*r
   e=i*i if i>0 else j*j if j<0 else 0
@@ -452,9 +469,9 @@ def tensor_deriv(i,j,k,l,r):
   # a..b encloses A*C/r, u..v encloses D*C/r^2.
   xx=((3*e-rr)*(a if 3*e>=rr else b)//(3*rr),
     (3*f-rr)*(b if 3*f>=rr else a)//(3*rr)+1)
-  yy=(((rr-3*f)*(a if rr>=3*f else b)-3*r*max(q*u,q*v))//(6*rr),
-    ((rr-3*e)*(b if rr>=3*e else a)-3*r*min(p*u,p*v))//(6*rr)+1)
-  xy=(-max(j*u,j*v)//r,-min(i*u,i*v)//r+1)
+  yy=(((rr-3*f)*(a if rr>=3*f else b)-3*r*q*(v if q>0 else u))//(6*rr),
+    ((rr-3*e)*(b if rr>=3*e else a)-3*r*p*(v if p<0 else u))//(6*rr)+1)
+  xy=(-j*(v if j>0 else u)//r,-i*(v if i<0 else u)//r+1)
   return xx,yy,xy
 
 def tensor_corners(x0,x1,y0,y1,x,y,ds,slot):
@@ -1370,7 +1387,7 @@ def local_shell(scale):
   tensor_value.cache_clear()
   tensor_deriv.cache_clear()
   momentgrad.cache_clear()
-  late_eval.cache_clear()
+  pair_angles.cache_clear()
   late_deriv.cache_clear()
   # Edge nearest point. Check the vertices of the triangle (p,w).
   require(3*Q('1.155')**2>4)
@@ -1634,8 +1651,7 @@ def priced_surface(x,y):
     return PI*(C+x)//C
   H=C*C-x*x
   K=C*C-y*y
-  a=angle_only(-x-3*y,8*H)
-  b=angle_only(-y-3*x,8*K)
+  a,b,_=pair_angles(x,y,C)
   g=angle_only(-C*C-3*x*y,9*H*K)
   return PI-g+(x*a+y*b)//C
 
