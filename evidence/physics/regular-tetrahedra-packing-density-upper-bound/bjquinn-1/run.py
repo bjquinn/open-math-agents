@@ -105,9 +105,12 @@ require(S < 5*1024**5)
 S2=S*S
 AT3=3*S2
 PI2=PI//2
+require(S%1024==0)
+AT_STEP=S//1024
+AT_SIZE=1024*S
 def atan_scaled(t):
-  k,z=divmod(1024*t,S)
-  r=z*S//(1024*S+k*t)
+  k,z=divmod(t,AT_STEP)
+  r=z*AT_SIZE//(AT_SIZE+k*t)
   return TAB[k]+r-r*r*r//AT3
 
 
@@ -168,6 +171,10 @@ def evaluate(x,y,r,solid):
   return (2*r**3*surf+x*H*b+y*K*d)//(2*C**3)
 
 
+@lru_cache(maxsize=2048)
+def endpoint_angle(n,m):
+  return angle_only(n,m)
+
 def derivative(x0,x1,y0,y1,r,solid):
   # Range for the partial in x, with the 2*pi multiplier included.
   if x0>=r or x1<=-r:
@@ -185,8 +192,8 @@ def derivative(x0,x1,y0,y1,r,solid):
     a,b=parts(hi,8*(H0 if hi>=0 else H1))
     c,d=parts(lo,8*(H0 if lo<0 else H1))
     return ((b-100)*3*H0//(2*C*C) if b>100 else 0),(d+100)*3*H1//(2*C*C)+1
-  a=angle_only(hi,8*(H0 if hi>=0 else H1))
-  c=angle_only(lo,8*(H0 if lo<0 else H1))
+  a=endpoint_angle(hi,8*(H0 if hi>=0 else H1))
+  c=endpoint_angle(lo,8*(H0 if lo<0 else H1))
   return ((a-100)*C//r if H0 and a>100 else 0),(c+100)*C//r+1
 
 
@@ -404,9 +411,10 @@ def momentcorners(x0,x1,y0,y1,x,y,ds,slot):
       h+=t*q
       for z,ix in ((momentgrad(x0,x1,y0,y1,r),0),(momentgrad(y0,y1,x0,x1,r),4)):
         for j in (0,2):
-          u,v=z[j:j+2]
-          g[ix+j]+=min(t*u,t*v)
-          g[ix+j+1]+=max(t*u,t*v)
+          u,v=t*z[j],t*z[j+1]
+          if u>v:u,v=v,u
+          g[ix+j]+=u
+          g[ix+j+1]+=v
     def square(a,b):
       return 3*(a*a+b*b)-2*a*b
     root=isqrt(3*square(l,h))
@@ -474,6 +482,17 @@ def tensor_deriv(i,j,k,l,r):
   xy=(-j*(v if j>0 else u)//r,-i*(v if i<0 else u)//r+1)
   return xx,yy,xy
 
+def corner_limits(center,g,s,t,pad):
+  # Same two derivative endpoints, selected by the signs of displacement.
+  a=1 if s<0 else 0
+  b=1-a
+  c=7 if t<0 else 6
+  d=13-c
+  u,v,w=center
+  return (u-pad+(g[a]*s+g[c]*t)//C,u+pad+1+(g[b]*s+g[d]*t)//C,
+          v-pad+(g[a+2]*s+g[c+2]*t)//C,v+pad+1+(g[b+2]*s+g[d+2]*t)//C,
+          w-pad+(g[a+4]*s+g[c+4]*t)//C,w+pad+1+(g[b+4]*s+g[d+4]*t)//C)
+
 def tensor_corners(x0,x1,y0,y1,x,y,ds,slot):
   out=[0]*4
   for rec in ds:
@@ -494,25 +513,24 @@ def tensor_corners(x0,x1,y0,y1,x,y,ds,slot):
     for rr,j in items:
       r=rr*(C//10000)
       coeff=sign*3*j
-      for t,d in enumerate(tensor_value(x,y,r)):center[t]+=coeff*d
+      a0,a1,a2=tensor_value(x,y,r)
+      center[0]+=coeff*a0
+      center[1]+=coeff*a1
+      center[2]+=coeff*a2
       for q,grad in ((0,tensor_deriv(x0,x1,y0,y1,r)),(6,rotated_bounds(*tensor_deriv(y0,y1,x0,x1,r)))):
-        for lo,hi in grad:
-          if coeff<0:lo,hi=hi,lo
-          g[q]+=coeff*lo
-          g[q+1]+=coeff*hi
-          q+=2
+        (a0,b0),(a1,b1),(a2,b2)=grad
+        if coeff<0:a0,b0,a1,b1,a2,b2=b0,a0,b1,a1,b2,a2
+        g[q]+=coeff*a0
+        g[q+1]+=coeff*b0
+        g[q+2]+=coeff*a1
+        g[q+3]+=coeff*b1
+        g[q+4]+=coeff*a2
+        g[q+5]+=coeff*b2
     u,v,w=center
     root=isqrt((u-v)**2+32*w*w)
     useZ=-3*(u+v)>root
     for ix,(s,t) in enumerate(((x0-x,y0-y),(x0-x,y1-y),(x1-x,y0-y),(x1-x,y1-y))):
-      limits=[]
-      for k,h in enumerate(center):
-        a0,b0,c0,d0=g[2*k],g[2*k+1],g[6+2*k],g[7+2*k]
-        if s<0:a0,b0=b0,a0
-        if t<0:c0,d0=d0,c0
-        limits.append((h-24000+(a0*s+c0*t)//C,
-                 h+24001+(b0*s+d0*t)//C))
-      (i,j),(k,l),(e,f)=limits
+      i,j,k,l,e,f=corner_limits(center,g,s,t,24000)
       if slot==who:
         if useZ:adj=j+l
         elif root==0:adj=-((i+k)//2)
@@ -592,28 +610,28 @@ def mix_corners(x0,x1,y0,y1,x,y,ds,slot):
       q0+=j*h0
       for z,ix in ((momentgrad(x0,x1,y0,y1,r),0),(momentgrad(y0,y1,x0,x1,r),4)):
         for n in (0,2):
-          u0,v0=z[n:n+2]
-          dvec[ix+n]+=min(j*u0,j*v0)
-          dvec[ix+n+1]+=max(j*u0,j*v0)
-      for t,d in enumerate(tensor_value(x,y,r)):center[t]+=coeff*d
+          u0,v0=j*z[n],j*z[n+1]
+          if u0>v0:u0,v0=v0,u0
+          dvec[ix+n]+=u0
+          dvec[ix+n+1]+=v0
+      a0,a1,a2=tensor_value(x,y,r)
+      center[0]+=coeff*a0
+      center[1]+=coeff*a1
+      center[2]+=coeff*a2
       for q,grad in ((0,tensor_deriv(x0,x1,y0,y1,r)),(6,rotated_bounds(*tensor_deriv(y0,y1,x0,x1,r)))):
-        for lo,hi in grad:
-          if coeff<0:lo,hi=hi,lo
-          g[q]+=coeff*lo
-          g[q+1]+=coeff*hi
-          q+=2
+        (a0,b0),(a1,b1),(a2,b2)=grad
+        if coeff<0:a0,b0,a1,b1,a2,b2=b0,a0,b1,a1,b2,a2
+        g[q]+=coeff*a0
+        g[q+1]+=coeff*b0
+        g[q+2]+=coeff*a1
+        g[q+3]+=coeff*b1
+        g[q+4]+=coeff*a2
+        g[q+5]+=coeff*b2
     U,V,H=center
     direction=1 if slot==who else -1
     tau,d,v,w,rest=witness(direction*U,direction*V,direction*H,K*(3*p0-q0),K*q0)
     for ix,(s,t) in enumerate(((x0-x,y0-y),(x0-x,y1-y),(x1-x,y0-y),(x1-x,y1-y))):
-      limits=[]
-      for k,h in enumerate(center):
-        a0,b0,c0,d0=g[2*k],g[2*k+1],g[6+2*k],g[7+2*k]
-        if s<0:a0,b0=b0,a0
-        if t<0:c0,d0=d0,c0
-        limits.append((h-square+(a0*s+c0*t)//C,
-                 h+square+1+(b0*s+d0*t)//C))
-      (i,j),(k,l),(e,f)=limits
+      i,j,k,l,e,f=corner_limits(center,g,s,t,square)
       g0=dvec
       l0=p0-linear+(min(g0[0]*s,g0[1]*s)+min(g0[6]*t,g0[7]*t))//C
       l1=p0+linear+1+(max(g0[0]*s,g0[1]*s)+max(g0[6]*t,g0[7]*t))//C
@@ -904,7 +922,8 @@ def joint_region(h, g, low, high, atoms, bnd, delta, cap=False, price=0, earn=0,
     ex=momentcorners(x0,x1,y0,y1,x,y,dirs,line_slot) if dirs else (0,0,0,0)
     tx=tensor_corners(x0,x1,y0,y1,x,y,tensors,line_slot) if tensors else (0,0,0,0)
     fx=mix_corners(x0,x1,y0,y1,x,y,pairs,line_slot) if pairs else (0,0,0,0)
-    val+=max(dx[i//2]+dy[i%2]+ex[i]+tx[i]+fx[i] for i in range(4))
+    val+=max(dx[0]+dy[0]+ex[0]+tx[0]+fx[0],dx[0]+dy[1]+ex[1]+tx[1]+fx[1],
+         dx[1]+dy[0]+ex[2]+tx[2]+fx[2],dx[1]+dy[1]+ex[3]+tx[3]+fx[3])
     if val*W<=2*(PI*bnd-abs(bnd)):
       continue
     require(cue is None)
@@ -1389,6 +1408,7 @@ def local_shell(scale):
   momentgrad.cache_clear()
   pair_angles.cache_clear()
   late_deriv.cache_clear()
+  endpoint_angle.cache_clear()
   # Edge nearest point. Check the vertices of the triangle (p,w).
   require(3*Q('1.155')**2>4)
   for p in [Q(0),t]:
@@ -1675,9 +1695,7 @@ def surface(a,b,c,H):
   if x<=-H:
     return 0
   def F(u,v):
-    if min(u,v)>0:
-      return radial(-u,-v,H,False)+W*(u+v)//(2*H)
-    return radial(u,v,H,False)
+    return two_planes(u,v,H)
   if z>=H:
     return F(x,y)
   t=x+y+z
