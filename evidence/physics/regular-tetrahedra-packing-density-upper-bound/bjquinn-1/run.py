@@ -2001,18 +2001,38 @@ def expanded_edges(H,mt,credit,weight,price):
       return 0
     b=1+isqrt(C*C-d//8)
     if Z>=H:
-      return 2*b
-    q=2*Z+X+Y
-    u=divup((1225 if q>=0 else 1224)*q,2000)
+      # All clips below take the full chord in this branch.
+      u=5*C
+    else:
+      q=2*Z+X+Y
+      u=divup((1225 if q>=0 else 1224)*q,2000)
     w=max(0,min(2*b,u+b-mt))
     L=max(0,min(2*b,u+b-67*C//100))
-    return w+divup(weight*(L-w),1000)
+    # Combined upper contribution from the second family
+    sh=0
+    if d<8*(7*C//12+1)**2:
+      v=1+isqrt((7*C//12+1)**2-d//8)
+      sh=divup(137*max(0,min(2*v,u+v)),16*1911)
+    h1=max(0,min(2*b,u+b-12666*C//10000))
+    h2=max(0,min(2*b,u+b-132*C//100))
+    h3=max(0,min(2*b,u+b-135*C//100))
+    return divup(55*L+665*w+160*h1+60*h2+60*h3,1000)+sh
   require(1225**2*2>3*1000**2>1224**2*2 and mt>C)
   require(weight==55)
   stack=[([-C,-C,-C],[0,C,H])]
   count=0
   paid=0
-  require(H==158*C//100 and credit==164 and mt==11666*C//10000)
+  require(H==158*C//100 and credit==168 and mt==11666*C//10000)
+  # Section 5.52. Distance in units of 1.80*rho, mass relative to the full ball.
+  mul=Q(5100,5076)
+  for end,cutoff,bound in [(12666,190,720),(13200,185,880),(13500,185,940)]:
+    t=Q(end,10000)*Q('1.80')
+    if cutoff==190:require(t<Q('2.28'))
+    require((mul*t*Q(435,587)*100/cutoff)**3< Q(bound,1000))
+  require(Q('.67')*Q('1.8')<Q('1.22') and Q('1.1666')*Q('1.8')<Q('2.10'))
+  require(2*Q('1.05')/Q('1.8')==Q(7,6))
+  require(Q(4,1)/Q('.1911')*Q('.0137')/64==Q(137,16*1911))
+  require(55+665==720 and 720+160==880 and 880+60==940 and 940+60==1000)
   while stack:
     lo,hi=stack.pop()
     x,y,z=lo
@@ -3852,7 +3872,7 @@ def packing():
   affected_edges(price2,h2,mt2,pay2,credit2,extra)
   ends(price2,h2,pay2,credit2,extra,122*C//100,210,159)
   # Test III for the convolution error. More than one edge can contribute.
-  expanded_edges(158*C//100,11666*C//10000,164,55,price2)
+  expanded_edges(158*C//100,11666*C//10000,168,55,price2)
   H,h,mt=Q(H,C),Q(h,C),Q(mt,C)
   lam,g=Q(pay,10000),Q(credit,10000)
   mt2,T,G=Q(mt2,C),Q(price2[-1][0],C),Q(credit2,10000)
@@ -4102,8 +4122,8 @@ def packing():
   # vertex exceeds sqrt(3), one line is at least sqrt(3)/2 away.
   require(Q("1.733")**2>3 and Q(5,2)*kappa<3)
   require(3*(Q("1.733")+1-Q("1.1666")+Q(".055")*(Q("1.1666")-Q(".67")))<5)
-  error=kappa*cost_per_half/Q(".164")
-  require(error/L<Q(".003524"))
+  error=kappa*cost_per_half/Q(".168")
+  require(error/L<Q(".003441"))
   print("Convolution error over L, upper millionths",int(error/L*10**6)+1)
   require(Q("1.414214")**2>2)
   # A second, smaller family of measuring balls on all six edges.
@@ -4219,15 +4239,14 @@ def packing():
   require(factor*S2>Q(2402500,10**12))
   print("Joint short family, lower trillionths",int(factor*S2*10**12))
   total+=factor*S2
-  # At most 34 bodies can supply short centers within 1.05 rho.
-  reach=h2+p2/rho
-  H=Q('5.7')
-  require(reach==Q('1.05') and (reach+H)*rho<Q('.408'))
-  require(35*omega*(1-reach/H)**2>1 and 4*reach*rho<Q('.816'))
-  bill=kappa*cost_per_half*factor*rate*34*3*reach*rho/(64*outer)
-  require(bill/L<Q('.000155'))
-  print("Additional error over L, upper billionths",1+int(bill/L*10**9))
-  error+=bill
+  # The short convolution is included edge by edge in expanded_edges.
+  # At most three half-chords in short units. For the long ones the
+  # far vertex case gives length <= 2+1+1 by applying the pair test twice.
+  addon=3*Q(7,6)*Q(137,16*1911)
+  require(max(4,3*(Q("1.733")+1-Q("1.1666")+Q(".055")*(Q("1.1666")-Q(".67"))))+addon<5)
+  require(Q('1.05')*rho==p2+h2*rho and n2*4==last)
+  require(factor*rate/64==Q(137,16*1911))
+  print("Both families included in the enlarged chord calculation")
   motion=price_motion(more,after,scale,lift,den,last,moment)
   alts=[edges[95],mean]
   for e,bonus in [(66,0),(72,edges[66]),(79,edges[72]),(95,oldface)]:
@@ -4244,7 +4263,7 @@ def packing():
       int(10**12*beta/(1+beta)))
   print("Reciprocal deficit, upper thousandths",int(1000*(1+beta)/beta)+1)
   require(next(BISECT,None) is None and next(CORNER_SPLITS,None) is None)
-  ceiling=Q(12743,12744)
+  ceiling=Q(12740,12741)
   require(1/(1+beta)<=ceiling)
   print(json.dumps({"interval":["4000/4671",str(ceiling)]}))
 

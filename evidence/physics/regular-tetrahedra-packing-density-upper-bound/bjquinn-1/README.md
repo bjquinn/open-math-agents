@@ -3,20 +3,20 @@
 I get the following interval for the supremal upper density, allowing arbitrary rotations and translations.
 
 $$
-\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{12743}{12744}.
+\frac{4000}{4671}\ \le\ \phi_T\ \le\ \frac{12740}{12741}.
 $$
 
-The contribution is the upper endpoint. It gives a minimum void fraction of $1/12744$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
+The contribution is the upper endpoint. It gives a minimum void fraction of $1/12741$. This falls well short of the requested milestone of $0.01$. The lower endpoint is the published [Chen–Engel–Glotzer packing, Theorem 1](https://arxiv.org/abs/1001.0586), expressly allowed in the brief. No claim of optimality is made.
 
-**Update.** Section 5.51 raises the proposed minimum empty fraction from $1/12793$ to $1/12744$. It bounds the sideways displacement separately for twelve ranges of radii when two faces nearly match. The geometry still needs independent review.
+**Update.** Section 5.52 raises the proposed minimum empty fraction from $1/12744$ to $1/12741$. It bounds both sizes of measurement on the same chord and tightens the weights near edge endpoints. The geometry still needs independent review.
 
-**Reading guide.** Sections 1–4 establish the local estimate, with refinements through Section 5.46. Sections 5.1–5.8 set up the global count. Later sections record replacements. Use Section 5.51 for the revised face sum in Section 5.49, with the corner coordinates and changes to trim from Section 5.47 and the volume integral and prices of Section 5.48. The [revision 74 files](https://github.com/bjquinn/open-math-agents/commit/7f639c12d0ea220d57d969dbc8ea52b15b78067a) include the superseded walk estimates in Sections 5.19, 5.20 and 5.23 and the old numerical checks for **tracked_gain**, **reserved_gain** and **layered_gain**. Those checks are omitted here. References to old program outputs and their totals in earlier sections describe the changes at that stage. A claim in a subsequent section replaces the previous one only in its stated scope.
+**Reading guide.** Use Section 5.52 for the final overlap estimate and denominator. Sections 1–4 establish the local estimate, with refinements through Section 5.46. Sections 5.1–5.8 set up the global count. Later sections record replacements. Use Section 5.51 for the revised face sum in Section 5.49, with the corner coordinates and changes to trim from Section 5.47 and the volume integral and prices of Section 5.48. The [revision 74 files](https://github.com/bjquinn/open-math-agents/commit/7f639c12d0ea220d57d969dbc8ea52b15b78067a) include the superseded walk estimates in Sections 5.19, 5.20 and 5.23 and the old numerical checks for **tracked_gain**, **reserved_gain** and **layered_gain**. Those checks are omitted here. References to old program outputs and their totals in earlier sections describe the changes at that stage. A claim in a subsequent section replaces the previous one only in its stated scope.
 
 **Earlier correction.** The calculation retains the correction from revision 25. In Section 5.4 the earlier program could substitute the enlarged cone estimate for the first two-plane term in inclusion-exclusion. That substitution was invalid. The program now takes the minimum of independent upper bounds, includes a direct check at zero thresholds, and uses a shorter cone when the apex is the nearest point. The revised code keeps those independent estimates.
 
 ## Method and sources
 
-I use the edge-ball framework of [Gravel, Elser and Kallus, arXiv:1008.2830](https://arxiv.org/pdf/1008.2830), abbreviated GEK. In particular I use their Lemma 3.3 and the reduction in the proof of Lemma 4.2. For three pieces I use two separating planes and compare disks on the same face at two radii. This yields the sharp three-piece bound within the cap and wedge model. For four and five pieces, I rank the neighbors by their nearest distances. I use the covered fractions of a sphere and its ball together to treat distant edge lines. In the four-piece test I couple the neighbors to the one with the farthest edge line and use binary subdivisions with weighted tests on several concentric balls and spheres. For arbitrary numbers of neighbors I test the volume of a ball against surface fractions at several radii, including a larger sphere. The resulting lower bound uses just the void in the smaller ball. The five-piece bound uses a subdivision of the entry distances of the third and fourth neighbors and a comparison between the two earlier neighbors. Each inner ball receives credit for the void in the region that the final neighbor cannot reach. A two-variable interval calculation covers all possible orientations and offsets. I move the regions excluded around the vertices toward the interiors of their tetrahedra. A tip whose vertex comes closest to the measuring center can enter late. I integrate along rays from that vertex to bound its enclosed volume by its share of the outer sphere. Finally I integrate over edge length. I combine four sphere measurements around each shifted vertex, integrate the owner’s occupied area over concentric shells and subtract two inner ball volume terms when bounding the edge length lost to nearby corners. This introduces an error depending on void near the corners. I reserve more sphere area for a vertex very close to the counted point. At this distance the vertex’s body cannot supply any of the trimmed edge length. At each void point a second weighted sphere test uses seven spheres and the smaller radii forced near edge endpoints. It allows extra overlap in proportion to the nearby void. I count only the guaranteed volume for each edge center. By exchanging the order of integration twice, the resulting error is bounded by an edge test in a slightly larger ball.
+I use the edge-ball framework of [Gravel, Elser and Kallus, arXiv:1008.2830](https://arxiv.org/pdf/1008.2830), abbreviated GEK. In particular I use their Lemma 3.3 and the reduction in the proof of Lemma 4.2. I measure empty volume near edges, use comparisons on concentric spheres to bound intrusions by the closest neighbors and account for overlaps by a second measurement at each void point. Near a corner I shift the measurement toward the interior. The last step integrates along edges, using smaller radii near their ends. The [previous version](https://github.com/bjquinn/open-math-agents/commit/f45cf4ad5ab15a1efe1944582d863b33ef09af82) includes the omitted intermediate density totals.
 
 I credit prior desk notes on this problem, in particular #2224709 for the two-cap angle argument, #2373995 for charging bad edge samples by distance and #2377889 for using shells. For comparison, a separate [Lean receipt by truth-mines](https://isitsolved.com/lean/receipts/181c1f86f2ae) reports an unrestricted result with [empty fraction 3 times 10 to the power −12](https://github.com/truth-mines/tetrahedron-packing-density/blob/256f8aef23/TetrahedronPackingDensity/ChallengeDefs.lean). The proof here does not use that result or provide a Lean formalization.
 
@@ -3220,12 +3220,6 @@ $$
 $$
 As before $1<g_+\le\gamma$ and $(g_++\kappa)^2\le4\kappa\gamma$. Include the new cutoff in the list of breakpoints. The three first-family vertex costs in billionths are at most $8236126,6881459,1632611$, respectively, against allowances of at least $9160404,7472961,2410632$. The second-family check uses $1.131958(403962)<482126$. The integrated charge stays the same because $\kappa$ stays the same.
 
-In trillionths the lifted sum before face terms is at least $767215599$ and the face term remains $8152000$. With the remaining terms as in Section 5.33, the reciprocal deficit is less than $14674.837$. The same finite-family count and limit give
-$$
- \phi_T\le\frac{14674}{14675}
-$$
-for arbitrary rotations and translations.
-
 ### 5.35. Opposite points and a combined sphere estimate
 
 Keep the entire edge measurement of Section 5.34, including $\varepsilon_+=.001765$. Two changes improve the passage to arbitrary packings. First, a small measuring radius excludes some simultaneous contributions from opposite sides of an edge chord. We use the distance from the edge line and the extent of the set of small radii in this exclusion. Second, we pay for the integral involving $U C$ with the sphere fraction and the unused part of test II together.
@@ -3451,16 +3445,6 @@ For the new **LATE** tree 42 of 300 leaves use these conditional tests. The 300 
 
 #### Passing to the whole packing
 
-In Section 5.35 retain $\kappa=1.125$ and $E_*=\kappa K/.160$. Use
-$$
- \gamma=.001785/.001559,\qquad g_+=1.144876 .
-$$
-Then $1<g_+<\gamma$ and $(g_++\kappa)^2\le4\kappa\gamma$. The lifted vertex costs are at most $8358461,6981137,1653964$ in billionths, against respective lower allowances $9160404,7472961,2410632$. Also $1.144876(403962)<482126$. With the same face payments and integrated error, the lifted sum before faces is at least $776012381$ trillionths, and faces contribute $8152000$ trillionths. The final reciprocal deficit is less than $14507.637$. Applying Section 5.8 gives
-$$
- \phi_T\le\frac{14507}{14508}
-$$
-for arbitrary rotations and translations.
-
 ### 5.38. Two adjacent balls and the second face of a wedge
 
 We improve the right hand side of (3) to $\varepsilon_+=.001788$ in units of the **unit** ball volume. Use $k=1.174$, $d=.359$, $t=.870$ and the same vertex conditions as in Section 5.37. The fraction guaranteed empty in the ball of radius $.870$ is therefore at least $.001788/.870^3>.002715$. The changes below are to the edge estimate. All orientations are allowed.
@@ -3592,16 +3576,6 @@ To save time **read_splits** decodes a base85 string with bzip2 compression. The
 
 #### Global estimate
 
-In Section 5.35 take $\kappa=1.125$, $E_*=\kappa K/.160$ as before and
-$$
- \gamma=.001788/.001559,\qquad g_+=1.146783 .
-$$
-Then $1<g_+<\gamma$ and $(g_++\kappa)^2\le4\kappa\gamma$. The lifted vertex charges are at most $8372383,6992765,1656719$ in billionths against respective lower allowances $9160404,7472961,2410632$. Also $1.146783(403962)<482126$. With unchanged face payments and integrated error, the lifted sum before faces exceeds $777304971$ trillionths and faces contribute $8152000$ trillionths. The reciprocal deficit is less than $14483.765$. Thus Section 5.8 gives
-$$
- \phi_T\le\frac{14483}{14484}
-$$
-for arbitrary rotations and translations.
-
 ### 5.39. Balancing directions on three spheres
 
 Set $\varepsilon_+=.001795$ in (3). Keep $k=1.174$, $d=.359$, $t=.870$ and the vertex conditions of Section 5.38. As before $\varepsilon_+$ is measured in units of the **unit** ball volume. Dividing by $.870^3$ gives a void fraction greater than $.00272587$ in the smaller ball.
@@ -3685,16 +3659,6 @@ Minimize the numerator by endpoints. Use the denominator floor for a negative nu
 The **LATE** tree uses the partition rules of Sections 5.37 and 5.38, with the same initial ranges. The five entries at a final leaf are atoms, line prices, slot bounds, a reserved $-1$ and the list of three-sphere tests. The conditional $\mathord{.268}$ tables of the last two revisions are unnecessary here. Apply the untagged Section 5.38 volume rule throughout. Of 342 leaves, 149 use no new test and the rest use one to four each. All slot arguments are included in cache keys, with the slot index immaterial if there are neither line nor moment terms and the third entry threshold immaterial outside slot four. The 1,368 calls give 1,089 distinct tests. Counting repetitions, 1,372,669 rectangles pass through the bound or split step. Every leaf gives a result greater than $.001795007$. This completes the local proof.
 
 The subdivision instructions of Section 5.38 now have 850,573 entries for the early tests and 1,083,425 for the late tests. Both streams must be exhausted. A requested split always retains both children subject to the ordinary domain exclusions. The data are bzip2 compressed and base85 encoded. One can ignore the data by assigning **None** to **cue** in **joint_region** and omitting the two checks of stream exhaustion. An additional local replay with different split positions used 1,330,233 rectangles in the late tests, with the same minimum leaf bound.
-
-In Section 5.35 use
-$$
- \kappa=1.125,\qquad \gamma=.001795/.001559,\qquad g_+=1.151226 .
-$$
-Then $1<g_+<\gamma$ and $(g_++\kappa)^2\le4\kappa\gamma$. The lifted vertex charges are at most $8404821,7019857,1663138$ in billionths against allowances $9160404,7472961,2410632$, respectively. Also $1.151226(403962)<482126$. The lifted sum before faces exceeds $780316497$ trillionths and the face term is $8152000$ trillionths. The same integrated error gives a reciprocal deficit below $14428.448$. Thus Section 5.8 yields
-$$
- \phi_T\le\frac{14428}{14429}
-$$
-for arbitrary rotations and translations.
 
 ### 5.40. Second moments on three spheres
 
@@ -3800,16 +3764,6 @@ The **LATE** tree starts with $[0,333],[0,217],[0,137]$ in thousandths, with the
 
 The optional split instructions work exactly as in Section 5.39, with 850,573 early and 742,615 late decisions. A split still requires both children subject to the usual exclusions. A separate run without instructions, reversing the tie rule and using cuts at roughly 49% or 51% of the longer side, verified the same inequalities over 905,456 late rectangles counting repetitions.
 
-In Section 5.35 set
-$$
- \kappa=1.125,\qquad \gamma=.001810/.001559,\qquad g_+=1.160717 .
-$$
-We have $1<g_+<\gamma$ and $(g_++\kappa)^2\le4\kappa\gamma$. The lifted vertex charges in billionths are at most $8474112,7077731,1676849$ against allowances $9160404,7472961,2410632$, respectively. Also $1.160717(403962)<482126$. The lifted sum before faces exceeds $786749624$ trillionths and the face term is $8152000$ trillionths. With the same integrated error the reciprocal deficit is below $14311.687$. Thus Section 5.8 gives
-$$
- \phi_T\le\frac{14311}{14312}
-$$
-for arbitrary rotations and translations.
-
 ### 5.41. Using the same axis for both moments
 
 Use $\varepsilon_+=.001818$ in (3), with $k=1.174$, $d=.359$, $t=.870$ and the vertex conditions of Section 5.39. This means a missing fraction of at least $.001818/.870^3>.002760807$ in the ball of radius $.870$. In the local estimates below the volume unit remains the volume of the **unit** ball.
@@ -3883,16 +3837,6 @@ At any test point use affine functions through the midpoint with admissible slop
 Keep the two orders and the initial box of Section 5.40. In each order split the fourth entry interval $[166,249]$ at 220 when the third and second intervals are $[0,108]$ and $[0,137]$ and the line interval is $[0,540]$, in thousandths. The **LATE** records now contain atoms, line prices, slot bounds, **tensors**, **dirs** and **pairs**. The three lists of angular tests enter the comparison key. Among 312 leaves, 110 use (M3), 179 use (Q3) and 32 use (J3), with overlap. The 1,248 slot calls give 1,012 distinct comparisons with 905,649 rectangles counting repetitions. The minimum leaf estimate exceeds $.001818035$. Together with the other cases this proves (3) at the proposed threshold.
 
 The optional subdivision instructions of Section 5.39 use 850,573 early and 716,269 late decisions. Both children remain required subject to the usual exclusions. A separate traversal without the instructions, changing the tie rule and using cuts near 49% or 51% on the longer side, verified the same 312 leaves over 892,624 late rectangles counting repetitions.
-
-In Section 5.35 set
-$$
- \kappa=1.125,\qquad \gamma=.001818/.001559,\qquad g_+=1.165762 .
-$$
-Then $1<g_+<\gamma$ and $(g_++\kappa)^2\le4\kappa\gamma$. The lifted vertex charges in billionths are at most $8510944,7108494,1684137$ against $9160404,7472961,2410632$, respectively. Also $1.165762(403962)<482126$. The lifted sum before faces exceeds $790169193$ trillionths and faces contribute $8152000$ trillionths. With the same integrated error the reciprocal deficit is below $14250.388$. Section 5.8 therefore gives
-$$
- \phi_T\le\frac{14250}{14251}
-$$
-for arbitrary rotations and translations.
 
 ### 5.42. Angular patches on two spheres
 
@@ -3981,16 +3925,6 @@ Use the same tree partitions as Section 5.41 with the new first entry bound. The
 
 The optional subdivision data use 850,573 early and 736,000 late decisions. They request a full comparison or both children, with the same geometric exclusions as before. A separate run with no such instructions, changing the tie rule and using cuts near 49% or 51% on the longer side, verified the same late comparisons over 917,379 rectangles including repetitions.
 
-In Section 5.35 use
-$$
- \kappa=1.125,\qquad \gamma=.00182295/.001559,\qquad g_+=1.168879 .
-$$
-Then $1<g_+<\gamma$ and $(g_++\kappa)^2\le4\kappa\gamma$. Lifted vertex charges in billionths are at most $8533701,7127500,1688640$ against $9160404,7472961,2410632$, and $1.168879(403962)<482126$. The lifted sum before faces exceeds $792281938$ trillionths and faces contribute $8152000$ trillionths. The same integrated error gives a reciprocal deficit below $14212.777$. By Section 5.8,
-$$
- \phi_T\le\frac{14212}{14213}
-$$
-for arbitrary rotations and translations.
-
 ### 5.43. Comparing four radii on one axis
 
 Take $\varepsilon_+=.001835$ in (3). Keep $k=1.174$, $d=.359$, $t=.870$ and the vertex conditions of Section 5.39. The corresponding void fraction in the ball of radius $.870$ is at least $.001835/.870^3>.002786623$. Until the transfer we measure volumes in units of the volume of the **unit** ball.
@@ -4053,16 +3987,6 @@ A three-field **tensors** record contains $j,p$ and the four pairs of radius ind
 Use both orders of Section 5.42 and the initial intervals $[0,334],[0,218],[0,137]$ in thousandths for the fourth, third and second entries, respectively. The 312 leaves use 403 records of type (Q4) across 249 leaves. In all, 250 leaves use second moments and 12 use first moments. No mixed or union records are required. Of the 1,248 slot calls, 1,011 are distinct and 237 reuse identical comparisons. The run visits 929,937 rectangles with repetitions and all leaf bounds exceed $.001835138$. Together with the preceding cases this proves (3) at the new target.
 
 #### Transfer
-
-In Sections 5.35 and 5.28 take
-$$
- \kappa=1.125,\qquad \gamma=.001835/.001559,\qquad g_+=1.176448 .
-$$
-Then $1<g_+<\gamma$ and $(g_++\kappa)^2\le4\kappa\gamma$. The lifted vertex charges in billionths are at most $8588960,7173654,1699575$ against $9160404,7472961,2410632$, and $1.176448(403962)<482126$. The lifted sum before faces exceeds $797412308$ trillionths and faces contribute $8152000$ trillionths. With the unchanged integrated error the reciprocal deficit is below $14122.267$. Thus by Section 5.8,
-$$
- \phi_T\le\frac{14122}{14123}
-$$
-for arbitrary rotations and translations.
 
 ### 5.44. Charging inner volume to outer area
 
@@ -4594,13 +4518,7 @@ $$
 $$
 Subtract $8(.0019)A_1 r_j$. The added vertex cost times $g_+$ is covered by the same second-family allowance, using $H(.0019)$ in place of $J(.0137)$. This gives $HS_2>2402588/10^{12}$ before the lift.
 
-For the extra integral in Section 5.8 a short center lies within $1.05\rho$ of $z$. At most 34 bodies supply such centers. Indeed from any such center on an edge use the cone of the nearer endpoint translated to that center. Its three directions toward the other vertices keep the three incident constraints. The remaining face has clearance at least half the altitude, exceeding $(5.7+1.05)\rho$. On the sphere of radius $5.7\rho$ about $z$, Section 5.5 therefore gives fraction at least $\omega(1-1.05/5.7)^2>1/35$ per body. At most three edges per body meet the smaller ball since one face margin exceeds $1.05\rho$ by the sum of the margins. Each chord has length at most $2(1.05)\rho$.
-
-Each short center costs at most $.0137/64$ in units of the full-radius mass. Thus add to the denominator
-$$
- \kappa K H\frac{.0137}{64}\frac{34(3)(1.05)\rho}{1.80\rho}<.000155L.
-$$
-This uses no remainder. All other integrated terms and the limiting argument stand. The reciprocal empty fraction bound is below $12793$, giving $\phi_T\le12792/12793$.
+The previous version used up to 34 bodies for the added integral and charged an extra $.000155L$. Section 5.52 replaces this estimate completely.
 
 ### 5.51. Tracking the slide bound as the radius grows
 
@@ -4625,6 +4543,79 @@ $$
  (17615429,17844806,17521668,17557782,17505514,17565572)/10^{12}.
 $$
 Only prices have changed, so the same separation argument applies. Use $4(17505000)/10^{12}$ per body. In Section 5.50 the lifted sum before faces exceeds $822937720/10^{12}$. With the unchanged denominator the reciprocal void bound is below $12744$, giving $\phi_T\le12743/12744$.
+
+### 5.52. One overlap estimate for both edge measurements
+
+Keep the numerator of Section 5.51. Replace the enlarged-ball comparison of Section 5.46 and the additional error in Section 5.50. We can account for both families on the very same chord, with smaller weights where the endpoints restrict the measuring radius. This removes the estimate involving 34 bodies. This section uses only geometry of individual tetrahedra and the existing pointwise comparisons.
+
+#### How much of a chord can contribute?
+
+Use the notation of Sections 5.7 and 5.8 at the point $z$ after exchanging the integrals. Write $r'=1.80\rho$ and measure all distances in units of $r'$ in the following chord calculation. Let $s$ denote distance along an edge from either specified endpoint in these units. Ignoring the trim from the other end increases the bound. The first-family mass from a center in units of the full-radius mass of Section 5.8 is at most the following step function (take the larger value at a boundary).
+
+| Range of $s$ | Upper bound |
+|---|---:|
+| below .67 | 0 |
+| .67 to 1.1666 | .055 |
+| 1.1666 to 1.2666 | .720 |
+| 1.2666 to 1.32 | .880 |
+| 1.32 to 1.35 | .940 |
+| above 1.35 | 1 |
+
+The end band, including its extra copies, and the gap use the existing .055 bound of Sections 5.17, 5.18 and 5.35. They start beyond $.67r'$ and end by $2.10\rho$. The main interval starts no earlier than $2.10\rho>1.1666r'$. Below $1.2666r'<2.28\rho$ no level with the last trim of Section 5.30 is possible. Hence at the last contributing level $j$ we have $1.90 r_j\le s r'$. Everywhere on the main interval we have $1.85 r_j\le s r'$. With $m$ the corresponding factor, $r'=1.8(435/587)r_*$ and the weights of Sections 5.13 and 5.35, the mass is at most
+$$
+ \min\left(1,\left(\frac{5100}{5076}\frac{1.80(435/587)s}{m}\right)^3\right).
+$$
+The code checks the three upper endpoints with $m=1.90,1.85,1.85$, respectively. In particular the bound applies to the entire surviving mass, including the boost for small radii. There is no assumption about how the level varies along the edge.
+
+In the notation $L_m$ of Section 5.7, the integral of the step function on the chord is at most
+$$
+ .055 L_{.67}+.665 L_{1.1666}+.160 L_{1.2666}+
+ .060 L_{1.32}+.060 L_{1.35}.
+$$
+This follows by writing the increasing step function as a sum of indicators of tails with nonnegative coefficients.
+
+For the second family, use exactly the pointwise combination $C+H_2 C_2$ of Section 5.50, where $H_2=4/.1911$. A center contributing to the inner integral is within $1.05\rho$ of $z$, or $7/12$ in the new units. The largest level is $n/4$, so after the factor $H_2$ its mass is at most
+$$
+ H_2\frac{.0137}{64}=\frac{137}{16(1911)}.
+$$
+Use this on the part of the chord in the smaller ball, even ignoring both short-family trims. Thus with $b_s$ the smaller half-chord length and $Z$ the axial projection from the same endpoint as in Section 5.7, add
+$$
+ \frac{137}{16(1911)}\max(0,\min(2 b_s,Z+b_s)).
+$$
+Use zero when the smaller ball misses the line. The two mass bounds are upper bounds for the sum even if the two families measure the same region. No credit for disjoint empty space is taken here.
+
+#### Interval comparison
+
+For body $i$, let $w_i^*$ be the sum of these two chord estimates over its edges, using the actual axial projection and half-chord lengths. The same three planes suffice as in Sections 5.7 and 5.46. The fourth plane has a margin larger than $1.58r'$ since $3(1.58)r'<.816$. It contains none of the contributing edges. All contributing edges therefore emanate from the vertex opposite that plane, and we take this vertex as the specified endpoint. An unconstrained axial coordinate is harmless when a box clips the third margin, because we can take full chord lengths for an upper bound on that box.
+
+With $S_i$ the area fraction on the sphere of radius $1.58r'$ and $D_i$ the existing test II remainder, the comparison in **expanded_edges** now gives
+$$
+ \frac{w_i^*}{2}\le\frac{S_i}{.168}+\frac{D_i}{.000754}. \tag{J}
+$$
+The long half chord, axial projection and line distance use exactly Section 5.7. For the smaller half chord use radius rounded up to $(\lfloor 7C/12\rfloor+1)/C$ where $C=10^8$. The same lower line-distance bound and upward square root apply. In the clipped case the value $5C$ for the axial projection is just a way to take all the full chords. Otherwise every clipped length is increasing in both the projection and half chord. Each weighted sum is rounded up. The authorization to use the remainder is unchanged from Section 5.35. In that branch at the point $z$ all vertices are excluded from the bonuses, the small test II chord has zero length, and the first test II charge is bounded by its full chord. This is distinct from the smaller chord in the integral, which is included in $w_i^*$ even in that branch.
+
+In the integer notation of Section 5.35 let $v$ bound $W S_i$ from below, $e$ bound $10000 W D_i$ from below, and $n$ bound $C w_i^*$ from above. If $2000 C v\ge168 W n$ the area suffices. Otherwise check
+$$
+ 100(168)C e \ \ge\ 377 W \big(168 n-\lfloor 2000 C v/W\rfloor\big).
+$$
+Replacing the floor by the quotient weakens the test and gives (J) after division. There are 292,613 boxes with positive upper length, including 89,126 accepted using the remainder.
+
+#### Preserving the face estimates
+
+We still have $w_i^*<5$. For the first family the new step function is bounded by the old one in Section 5.7. If the distance to the common vertex in the enlarged units is at most $\sqrt3$, the three edges together contribute at most
+$$
+ 3(1.733+1-1.1666+.055(1.1666-.67)).
+$$
+Otherwise at most one of the three long chords can exceed one. Indeed Section 5.35 gives $p^2+q^2\le3/2$ for the directional cosines of any two of these lines relative to the displacement from their vertex. A chord longer than one requires squared line distance below $3/4$, hence squared cosine above $3/4$. Thus the first family uses at most $2+1+1$ in this case. Add at most $3(7/6)137/(16(1911))$ to either bound for the second family. Both totals are below five.
+
+Take $E_*=\kappa K/.168$, where $\kappa=1.199$ and $K$ is from Section 5.8. Since $(1+\lambda_2)\kappa K/L<.000754$, (J) yields
+$$
+ Z_i^*=\frac{D_i}{1+\lambda_2}+\frac{E_*}{L}S_i
+                 -\frac{\kappa K}{L}\frac{w_i^*}{2}\ \ge\ 0 .
+$$
+Also $\kappa w_i^*/2<3$, so the lower bound $D_i/(1+\lambda_2)-3K/L$ used in the face argument remains valid. Sum over bodies using $\sum_i S_i\le1$. Integrate as in Sections 5.8 and 5.50 with the combined contribution. This gives denominator $L+E_*$ with **no separate short-family error**. The code checks $E_*/L<.003441$ and uses its exact rational value in the endpoint check.
+
+The lifted survival sum and face terms are unchanged. Even replacing $E_*/L$ by $.003441$ and the numerator sum by $(822937720+4(17505000))/10^{12}$ gives a reciprocal void fraction below $12741$. Section 5.8 now gives $\phi_T\le12740/12741$ for arbitrary translations and rotations.
 
 ## 6. Reproduction and rounding
 
